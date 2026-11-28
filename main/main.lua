@@ -138,20 +138,17 @@ function Scrap2:GetItemName(id)
 end
 
 function Scrap2:Print(channel, text)
-	local i = 1
-	local chat = _G['ChatFrame' .. i]
-	local channel = 'CHAT_MSG_' .. channel
+	local info = ChatTypeInfo[channel]
+	local event = 'CHAT_MSG_' .. channel
 
-	while chat do
-		if chat:IsEventRegistered(channel) then
-			if chat.MessageEventHandler then
-				chat:MessageEventHandler(channel, text, '', nil, '')
-			elseif ChatFrame_MessageEventHandler then
-				ChatFrame_MessageEventHandler(chat, channel, text, '', nil, '')
-			end
+	local i = 1
+	local frame = _G['ChatFrame' .. i]
+	while frame do
+		if frame:IsEventRegistered(event) then
+			frame:AddMessage(text, info.r, info.g, info.b, info.id)
 		end
 
 		i = i + 1
-		chat = _G['ChatFrame' .. i]
+		frame = _G['ChatFrame' .. i]
 	end
 end
