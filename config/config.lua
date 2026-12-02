@@ -4,7 +4,7 @@ local panel = LibStub('Sushi-3.3').ScrollingOptions('|Tinterface/addons/scrap/ar
 	     :SetBackdrop {atlas='Scrap2BackdropTemplate', padding={top=2,bottom=3,right=2,left=2}}
 	     :SetFlow('HORIZONTAL', 'HORIZONTAL')
 	     :SetChildren(function(group)
-			group:Add('Card', 'Welcome Screen', 'Learn how Scrap works and set basic settings.', 'Interface/Icons/INV_Misc_Book_07', 'VERTICAL')
+			group:Add('Card', 'Welcome Screen', 'Learn how Scrap works and change basic settings.', 'Interface/Icons/INV_Misc_Book_07', 'VERTICAL')
 			group:Add('Card', 'Window', 'Manage automatic actions, item lists, and tags.|n|cff808080Enter |cffa0ff00/scrap|r to open.|r', 'Interface/Addons/Scrap/art/scrap-big', 'VERTICAL')
 			group:Add('Card', 'Key Bindings', 'Set shortcuts for tagging or destroying items.', 'Interface/Addons/Scrap2/art/keyboard', 'VERTICAL')
 		end)
