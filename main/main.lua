@@ -19,6 +19,7 @@ function Scrap2:OnLoad()
 	SLASH_Scrap1 = '/scrap'
 	SLASH_Scrap2 = '/scrap2'
 
+	SettingsPanel.CategoryList:HookScript('OnShow', function() C.AddOns.LoadAddOn('Scrap2_Config') end)
 	if AddonCompartmentFrame then
 		AddonCompartmentFrame:RegisterAddon {
 			text = 'Scrap2', keepShownOnClick = true, notCheckable = true,

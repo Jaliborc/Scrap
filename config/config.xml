@@ -1,0 +1,97 @@
+<Ui>
+	<Frame name="Scrap2BackdropTemplate" virtual="true">
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture parentKey="TopLeft" atlas="Options_InnerFrame">
+					<Size x="16" y="16"/>
+					<Anchors>
+						<Anchor point="TOPLEFT"/>
+					</Anchors>
+					<TexCoords left="1" right="0.98" top="0" bottom="0.03"/>
+				</Texture>
+				<Texture parentKey="TopRight" atlas="Options_InnerFrame">
+					<Size x="16" y="16"/>
+					<Anchors>
+						<Anchor point="TOPRIGHT"/>
+					</Anchors>
+					<TexCoords left="0.98" right="1" top="0" bottom="0.03"/>
+				</Texture>
+				<Texture parentKey="BottomLeft" atlas="Options_InnerFrame">
+					<Size x="16" y="16"/>
+					<Anchors>
+						<Anchor point="BOTTOMLEFT"/>
+					</Anchors>
+					<TexCoords left="1" right="0.98" top="0.97" bottom="1"/>
+				</Texture>
+				<Texture parentKey="BottomRight" atlas="Options_InnerFrame">
+					<Size x="16" y="16"/>
+					<Anchors>
+						<Anchor point="BOTTOMRIGHT"/>
+					</Anchors>
+					<TexCoords left="0.98" right="1" top="0.97" bottom="1"/>
+				</Texture>
+
+				<Texture atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.TopLeft" relativePoint="BOTTOMLEFT"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.BottomLeft" relativePoint="TOPRIGHT"/>
+					</Anchors>
+					<TexCoords left="1" right="0.98" top="0.03" bottom="0.97"/>
+				</Texture>
+				<Texture atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.TopRight" relativePoint="BOTTOMLEFT"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.BottomRight" relativePoint="TOPRIGHT"/>
+					</Anchors>
+					<TexCoords left="0.98" right="1" top="0.03" bottom="0.97"/>
+				</Texture>
+
+				<Texture parentKey="TopMiddleLeft" atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="BOTTOMLEFT" relativeKey="$parent.TopLeft" relativePoint="BOTTOMRIGHT"/>
+						<Anchor point="TOPRIGHT" relativePoint="TOP"/>
+					</Anchors>
+					<TexCoords left="0.98" right="0.64" top="0" bottom="0.03"/>
+				</Texture>
+				<Texture parentKey="TopMiddleRight" atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativePoint="TOP"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.TopRight" relativePoint="BOTTOMLEFT"/>
+					</Anchors>
+					<TexCoords left="0.64" right="0.98" top="0" bottom="0.03"/>
+				</Texture>
+				<Texture parentKey="BottomMiddleLeft" atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.BottomLeft" relativePoint="TOPRIGHT"/>
+						<Anchor point="BOTTOMRIGHT" relativePoint="BOTTOM"/>
+					</Anchors>
+					<TexCoords left="0.98" right="0.64" top="0.97" bottom="1"/>
+				</Texture>
+				<Texture parentKey="BottomMiddleRight" atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="BOTTOMLEFT" relativePoint="BOTTOM"/>
+						<Anchor point="TOPRIGHT" relativeKey="$parent.BottomRight" relativePoint="TOPLEFT"/>
+					</Anchors>
+					<TexCoords left="0.64" right="0.98" top="0.97" bottom="1"/>
+				</Texture>
+
+				<Texture atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.TopMiddleLeft" relativePoint="BOTTOMLEFT"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.BottomMiddleLeft" relativePoint="TOPRIGHT"/>
+					</Anchors>
+					<TexCoords left="0.98" right="0.64" top="0.03" bottom="0.97"/>
+				</Texture>
+				<Texture atlas="Options_InnerFrame">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.TopMiddleRight" relativePoint="BOTTOMLEFT"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.BottomMiddleRight" relativePoint="TOPRIGHT"/>
+					</Anchors>
+					<TexCoords left="0.64" right="0.98" top="0.03" bottom="0.97"/>
+				</Texture>
+			</Layer>
+		</Layers>
+	</Frame>
+
+	<Script file="config.lua"/>
+</Ui>
