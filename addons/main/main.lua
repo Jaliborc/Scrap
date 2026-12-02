@@ -45,7 +45,7 @@ function Scrap:OnLoad()
 	end)
 	
 	Scrap_Sets, Scrap_CharSets = self.sets, self.charsets
-	if (Scrap_Sets.tutorial or 0) > 0 then
+	if (Scrap_Sets.tutorial or 0) > 0 and SettingsPanel and SettingsPanel.CategoryList then
 		SettingsPanel.CategoryList:HookScript('OnShow', function() C.AddOns.LoadAddOn('Scrap_Config') end)
 	else
 		C.AddOns.LoadAddOn('Scrap_Config')
@@ -83,7 +83,7 @@ function Scrap:ToggleJunk(id)
 	local junk = self:IsJunk(id)
 
 	self.junk[id] = not junk
-	self:Print(format(junk and L.Removed or L.Added, select(2, C.Item.GetItemInfo(id))), 'LOOT')
+	self:Print(format(junk and L.Removed or L.Added, select(2, C.Item.GetItemInfo(id)) or ('item:' .. tostring(id))), 'LOOT')
 	self:SendSignal('LIST_CHANGED', id)
 end
 
@@ -117,19 +117,27 @@ function Scrap:DestroyCheapest()
 		local _, family = C.Container.GetContainerNumFreeSlots(bag)
 		if family == 0 then
 			local item = C.Container.GetContainerItemInfo(bag, slot)
-			local _,_,_,_,_,_,_, maxStack, _,_, price = C.Item.GetItemInfo(item.itemID) 
-
-			local value = price * (item.stackCount + sqrt(maxStack - item.stackCount) * 0.5)
-			if value < best.value then
-				best.bag, best.slot, best.item, best.value = bag, slot, item, value
+			if item and item.itemID then
+				local _,_,_,_,_,_,_, maxStack, _,_, price = C.Item.GetItemInfo(item.itemID)
+				if price and maxStack and maxStack >= 1 then
+					local stackCount = item.stackCount or 1
+					local value = price * (stackCount + sqrt(max(0, maxStack - stackCount)) * 0.5)
+					if value < best.value then
+						best.bag, best.slot, best.item, best.value = bag, slot, item, value
+					end
+				end
 			end
 		end
 	end
 
 	if best.item then
 		C.Container.PickupContainerItem(best.bag, best.slot)
-		DeleteCursorItem()
-		self:Print(L.Destroyed:format(best.item.hyperlink, best.item.stackCount), 'LOOT')
+		local ok = pcall(DeleteCursorItem)
+		if not ok and ClearCursor then
+			ClearCursor()
+		elseif ok then
+			self:Print(L.Destroyed:format(best.item.hyperlink or '?', best.item.stackCount or 1), 'LOOT')
+		end
 	end
 end
 
@@ -137,9 +145,17 @@ function Scrap:DestroyJunk()
 	LibStub('Sushi-3.2').Popup {
 		text = L.ConfirmDelete, showAlert = true, button1 = OKAY, button2 = CANCEL,
 		OnAccept = function()
+			-- Delete as many as the client allows in one click; stop on first failure.
 			for bag, slot in self:IterateJunk() do
-				C.Container.PickupContainerItem(bag, slot)
-				DeleteCursorItem()
+				local item = C.Container.GetContainerItemInfo(bag, slot)
+				if item then
+					C.Container.PickupContainerItem(bag, slot)
+					local ok = pcall(DeleteCursorItem)
+					if not ok then
+						if ClearCursor then ClearCursor() end
+						break
+					end
+				end
 			end
 		end
 	}
