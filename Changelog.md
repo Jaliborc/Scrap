@@ -1,3 +1,6 @@
+### 12.1.12
+* __Retail__: Updated for Echoes of the Worldcore.
+
 ### 12.1.11
 * No longer shows "sold your junk for..." message in game versions on which the game already shows one.
 * Quest items are now **never** marked as junk by default (must have been marked as a quest item by blizzard).
