@@ -32,6 +32,8 @@ end
 function Scrap2:ToggleWindow()
 	if AddOnUtil.LoadAddOn('Scrap2_Window') then
 		self.Frame:Toggle()
+	else
+		self:Print('SYSTEM', L.MissingAddon:format('Scrap Window'))
 	end
 end
 
