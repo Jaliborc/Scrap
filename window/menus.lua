@@ -4,7 +4,7 @@
 --]]
 
 local Menus = Scrap2:NewModule('Menus', 'MutexDelay-1.0')
-local Sushi = LibStub('Sushi-3.2')
+local Sushi = LibStub('Sushi-3.3')
 
 local EDIT =  '|TInterface/Addons/Scrap2/art/t:14:14:0:0:32:32:0:32:0:32:255:209:0|t ' .. EDIT
 local DELETE = '|TInterface/Addons/Scrap2/art/bin:14|t ' .. DELETE
