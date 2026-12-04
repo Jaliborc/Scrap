@@ -179,6 +179,7 @@ function Menus:TagOptions(tag)
 		if tag.id == 1 then
 			drop:CreateCheckbox(L.AutoSell, toggle(tag, 'sell'))
 			drop:CreateCheckbox(L.SafeSell, toggle(tag, 'safe'))
+			drop:CreateCheckbox(L.AutoRepair, toggle(tag, 'repair')):CreateCheckbox(L.UseGuildFunds, toggle(tag, 'guildRepair'))
 		elseif tag.id >= 4 and tag.id <= 6 then
 			drop:CreateCheckbox(L.AutoDeposit, toggle(tag, 'deposit'))
 		elseif tag.id >= 50 then

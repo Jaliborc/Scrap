@@ -11,7 +11,7 @@ local C = LibStub('C_Everywhere')
 
 Sets.BaseTags = {
 	[0] = {name = NONE, color = {1,1,1,0}, enabled = true},
-	[1] = {name = MERCHANT, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, enabled = true},
+	[1] = {name = MERCHANT, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, enabled = true},
 	[2] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, event = 'SKILL_LINES_CHANGED', callback = function(tag) tag.enabled = Sets:IsPlayerEnchanter() end},
 	[3] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, enabled = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE},
 	[4] = {name = BANK, icon = 'Interface/Addons/Scrap2/art/crate', color = {0.45, 0.32, 0.15}, type = 0, enabled = true}
@@ -103,7 +103,6 @@ Sets.BaseList = {
 }
 
 Sets.Defaults = {
-	repair = true,
 	reagents = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE and 4 or 0,
 	warbound = 5,
 	gearLvl = 0.9,

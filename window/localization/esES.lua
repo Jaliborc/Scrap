@@ -3,6 +3,7 @@ local L = AceLocale:NewLocale('Scrap2_Window', 'esES') or AceLocale:NewLocale('S
 if not L then return end
 
 L.AutoDeposit = 'Depósito automático'
+L.AutoRepair = 'Reparación automática'
 L.AutoSell = 'Venta automática'
 L.ConsumableThreshold = 'Determina lo bajo que debe ser el nivel requerido de un consumible para considerarlo de nivel bajo. Con un 50 %, por ejemplo, el nivel requerido debe ser la mitad del nivel de tu personaje.'
 L.DeleteTag = '¿Seguro que quieres eliminar |cnNORMAL_FONT_COLOR:|A:%s:14:14|a %s|r de todas las listas?\nEsta acción no se puede deshacer.'
@@ -16,3 +17,4 @@ L.NewTag = 'Nueva etiqueta'
 L.SafeSell = 'Venta segura'
 L.SetItemTag = 'Marcar %s como %s'
 L.ShowIcon = 'Mostrar icono'
+L.UseGuildFunds = 'Usar fondos de la hermandad'

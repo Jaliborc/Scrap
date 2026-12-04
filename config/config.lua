@@ -46,7 +46,6 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap/art/scrap-small:1
 		end)
 
 	panel:Add('Header', L.FAQ, 'GameFontNormalLarge'):SetKeys {top = 30, bottom = 16}
-
 	for i = 1, #L.FAQs, 2 do
 		panel:Add('ExpandHeader', L.FAQs[i], 'GameFontHighlight')
 				:SetCall('OnInput', function(_, v) expanded[i] = v end)

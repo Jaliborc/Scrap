@@ -48,10 +48,11 @@ end
 
 function Automation:Repair()
 	local cost = GetRepairAllCost()
-	if cost > 0 and Scrap2.Filters.repair then
+	local merchant = Scrap2.Tags[1]
+	if cost > 0 and merchant.repair then
 		local allowance = GetGuildBankWithdrawMoney() or -1
 		local canGuild = CanGuildBankRepair and CanGuildBankRepair() and not GetGuildInfoText():find('%[noautorepair%]')
-		local useGuild = canGuild and (allowance < 0 or allowance >= cost) and Scrap2.Filters.guildRepair
+		local useGuild = canGuild and (allowance < 0 or allowance >= cost) and merchant.guildRepair
 
 		if useGuild or GetMoney() >= cost then
 			RepairAllItems(useGuild)

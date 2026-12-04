@@ -5,8 +5,9 @@
 
 local Frame = Scrap2:NewModule('Frame', Scrap2Container.Frame, 'MutexDelay-1.0')
 local Search = LibStub('ItemSearch-1.3')
-local C = LibStub('C_Everywhere')
+
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
+local C = LibStub('C_Everywhere')
 
 
 --[[ Startup ]]--
@@ -15,18 +16,27 @@ function Frame:OnLoad()
 	local title = self.TitleText or self.TitleContainer.TitleText
 	title:SetText('Scrap2')
 
-	local portrait = self.portrait or self.PortraitContainer.portrait
-	portrait:SetTexture('Interface/Addons/Scrap2/art/scrap-big')
-
-	local backdrop = portrait:GetParent():CreateTexture(nil, 'BORDER')
+	local backdrop = self.portrait or self.PortraitContainer.portrait
 	backdrop:SetColorTexture(0, 0, 0)
-	backdrop:SetAllPoints(portrait)
+	backdrop:SetDrawLayer('BORDER')
 
-	local mask = portrait:GetParent():CreateMaskTexture()
+	local shade = backdrop:GetParent():CreateTexture(nil, 'ARTWORK')
+	shade:SetVertexColor(0.40, 0.32, 0.43, 0.4)
+	shade:SetAllPoints(backdrop)
+	shade:SetAtlas('FogofWar')
+
+	local portrait = backdrop:GetParent():CreateTexture(nil, 'OVERLAY')
+	portrait:SetTexture('Interface/Addons/Scrap2/art/scrap-big')
+	portrait:SetPoint('BOTTOMLEFT', backdrop, 3, 3)
+	portrait:SetPoint('TOPRIGHT', backdrop, -3,-3)
+
+	local mask = backdrop:GetParent():CreateMaskTexture()
 	mask:SetTexture('Interface/CharacterFrame/TempPortraitAlphaMask')
-	mask:SetAllPoints(backdrop)
+	mask:SetPoint('BOTTOMLEFT', backdrop, 4, 4)
+	mask:SetPoint('TOPRIGHT', backdrop, -4,-4)
 	backdrop:AddMaskTexture(mask)
 	portrait:AddMaskTexture(mask)
+	shade:AddMaskTexture(mask)
 
 	local tagList = CreateScrollBoxListLinearView()
 	tagList:SetElementFactory(function(factory, tag)
@@ -45,9 +55,9 @@ function Frame:OnLoad()
 				button.Ring:SetDesaturated(not tag.enabled)
 				button.Icon:SetDesaturated(not tag.enabled)
 				button.IconGlow:SetDesaturated(not tag.enabled)
-				button:SetNormalFontObject(not tag.enabled and 'GameFontDisableLeft'
-				                           or checked and 'GameFontHighlightLeft'
-										   or 'GameFontNormalLeft')
+				button:SetNormalFontObject(not tag.enabled and GameFontDisableLeft
+				                           or checked and GameFontHighlightLeft
+										   or GameFontNormalLeft)
 			end)
 		else
 			factory('Scrap2TagSeparatorTemplate', nop)
