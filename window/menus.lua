@@ -5,6 +5,7 @@
 
 local Menus = Scrap2:NewModule('Menus', 'MutexDelay-1.0')
 local Sushi = LibStub('Sushi-3.3')
+local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
 
 local EDIT =  '|TInterface/Addons/Scrap2/art/t:14:14:0:0:32:32:0:32:0:32:255:209:0|t ' .. EDIT
 local DELETE = '|TInterface/Addons/Scrap2/art/bin:14|t ' .. DELETE
@@ -129,40 +130,40 @@ end
 
 function Menus:ItemFilters(drop)
 	drop:SetTag('Scrap2_ItemFilters')
-	drop:CreateTitle('Equipment')
+	drop:CreateTitle(BAG_FILTER_EQUIPMENT)
 
-	local lowLevel = drop:CreateButton('Low Level')
-	tagSwitch(lowLevel:CreateButton('Soulbound'), 'soulboundGear', {4,5})
+	local lowLevel = drop:CreateButton(L.LowLevel)
+	tagSwitch(lowLevel:CreateButton(ITEM_SOULBOUND), 'soulboundGear', {4,5})
 
 	if Scrap2.Tags[5] then
-		tagSwitch(lowLevel:CreateButton('Warbound'), 'warboundGear', {5})
+		tagSwitch(lowLevel:CreateButton(ITEM_ACCOUNTBOUND), 'warboundGear', {5})
 	end
 	
-	tagSwitch(lowLevel:CreateButton('Other'), 'otherGear')
+	tagSwitch(lowLevel:CreateButton(OTHER), 'otherGear')
 	slider(lowLevel, 'gearLvl'):SetTooltip(function(tip)
-		GameTooltip_SetTitle(tip, 'Item Level Threshold')
-		GameTooltip_AddNormalLine(tip, 'Controls how low item level needs to be considered low-level. For example, a 50% means the item needs to be half the level of the item you have equipped on that slot.')
+		GameTooltip_SetTitle(tip, L.ItemLevelThreshold)
+		GameTooltip_AddNormalLine(tip, L.EquipmentThreshold)
 	end)
 
-	tagSwitch(drop:CreateButton('Unusable'), 'unusable', {4,5})
-	tagSwitch(drop:CreateButton('Uncollected'), 'uncollected')
+	tagSwitch(drop:CreateButton(MOUNT_JOURNAL_FILTER_UNUSABLE), 'unusable', {4,5})
+	tagSwitch(drop:CreateButton(FOLLOWERLIST_LABEL_UNCOLLECTED), 'uncollected')
 
 	drop:CreateDivider()
-	drop:CreateTitle('Consumables')
+	drop:CreateTitle(BAG_FILTER_CONSUMABLES)
 
-	tagSwitch(drop:CreateButton('Low Level'), 'consumables', {2})
+	tagSwitch(drop:CreateButton(L.LowLevel), 'consumables', {2})
 	slider(drop, 'iLvl'):SetTooltip(function(tip)
-		GameTooltip_SetTitle(tip, 'Item Level Threshold')
-		GameTooltip_AddNormalLine(tip, 'Controls how low an item requirement needs to be considered low-level. For example, a 50% means the item needs to be half your character level.')
+		GameTooltip_SetTitle(tip, L.ItemLevelThreshold)
+		GameTooltip_AddNormalLine(tip, L.ConsumableThreshold)
 	end)
 
 	drop:CreateDivider()
-	drop:CreateTitle('Other')
+	drop:CreateTitle(OTHER)
 
-	tagSwitch(drop:CreateButton('Reagents'), 'reagents', {2})
+	tagSwitch(drop:CreateButton(MINIMAP_TRACKING_VENDOR_REAGENT), 'reagents', {2})
 
 	if Scrap2.Tags[5] then
-		tagSwitch(drop:CreateButton('Warbound'), 'warbound', {2,5})
+		tagSwitch(drop:CreateButton(ITEM_ACCOUNTBOUND), 'warbound', {2,5})
 	end
 end
 
@@ -170,21 +171,21 @@ function Menus:TagOptions(tag)
 	return function(_, drop)
 		drop:SetTag('Scrap2_TagOptions')
 		drop:CreateTitle(tag.name)
-		drop:CreateCheckbox('Enabled', toggle(tag, 'enabled'))
-		drop:CreateCheckbox('Show Icon', toggle(tag, 'stamp'))
-		drop:CreateCheckbox('Glow', toggle(tag, 'glow')):CreateColorSwatch('Color', colorpicker(tag.color))
+		drop:CreateCheckbox(VIDEO_OPTIONS_ENABLED, toggle(tag, 'enabled'))
+		drop:CreateCheckbox(L.ShowIcon, toggle(tag, 'stamp'))
+		drop:CreateCheckbox(L.Glow, toggle(tag, 'glow')):CreateColorSwatch(COLOR, colorpicker(tag.color))
 		drop:QueueDivider()
 
 		if tag.id == 1 then
-			drop:CreateCheckbox('Auto Sell', toggle(tag, 'sell'))
-			drop:CreateCheckbox('Safe Sell', toggle(tag, 'safe'))
+			drop:CreateCheckbox(L.AutoSell, toggle(tag, 'sell'))
+			drop:CreateCheckbox(L.SafeSell, toggle(tag, 'safe'))
 		elseif tag.id >= 4 and tag.id <= 6 then
-			drop:CreateCheckbox('Auto Deposit', toggle(tag, 'deposit'))
+			drop:CreateCheckbox(L.AutoDeposit, toggle(tag, 'deposit'))
 		elseif tag.id >= 50 then
 			drop:CreateButton(EDIT, function() Scrap2.Frame.EditPopup:Display(tag) end)
 			drop:CreateButton(DELETE, function()
 				Sushi.Popup {
-					text = format('Are you sure you want to delete |cnNORMAL_FONT_COLOR:|A:%s:14:14|a %s|r across all lists?\nThis action cannot be undone.', tag.atlas, tag.name), button1 = OKAY, button2 = CANCEL,
+					text = format(L.DeleteTag, tag.atlas, tag.name), button1 = OKAY, button2 = CANCEL,
 					OnAccept = function() Scrap2.Frame.EditPopup:SaveTag(tag.id, nil) end,
 					whileDead = 1, exclusive = 1, hideOnEscape = 1 }
 			end)

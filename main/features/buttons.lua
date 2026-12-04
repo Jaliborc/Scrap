@@ -7,8 +7,8 @@ local Buttons = Scrap2:NewModule('Buttons')
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local C = LibStub('C_Everywhere')
 
-local DEPOSIT_BANK = L.Deposit .. ' |TInterface/Addons/Scrap2/art/crate:20:20|t'
-local DEPOSIT_WARBAND = L.Deposit .. ' |A:warbands-icon:20:20|a'
+local DEPOSIT_BANK = GUILDCONTROL_DEPOSIT_ITEMS .. ' |TInterface/Addons/Scrap2/art/crate:20:20|t'
+local DEPOSIT_WARBAND = GUILDCONTROL_DEPOSIT_ITEMS .. ' |A:warbands-icon:20:20|a'
 
 
 --[[ Startup ]]--
@@ -43,7 +43,7 @@ function Buttons:OnLoad()
 
 	EventUtil.ContinueOnAddOnLoaded('Blizzard_GuildBankUI', function()
 		local deposit = CreateFrame('Button', nil, GuildBankFrame, 'UIPanelButtonTemplate')
-		deposit:SetText('Deposit Items |TInterface/Addons/Scrap2/art/banner:18:18|t')
+		deposit:SetText(GUILDCONTROL_DEPOSIT_ITEMS .. ' |TInterface/Addons/Scrap2/art/banner:18:18|t')
 		deposit:SetPoint('BOTTOMLEFT', 10,30)
 		deposit:SetSize(150, 21)
 
@@ -149,7 +149,7 @@ function Buttons:OnEnter()
 	local stats = Scrap2:PreviewItems(tag.id)
 
 	tip:SetOwner(self, 'ANCHOR_RIGHT')
-	tip:SetText(tag.id == 1 and L.SellJunk or L.Deposit)
+	tip:SetText(tag.id == 1 and L.SellJunk or GUILDCONTROL_DEPOSIT_ITEMS)
 
 	if held == 'item' or stats.stacks > 0 then
 		if held == 'item' then

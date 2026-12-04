@@ -6,6 +6,7 @@
 local Frame = Scrap2:NewModule('Frame', Scrap2Container.Frame, 'MutexDelay-1.0')
 local Search = LibStub('ItemSearch-1.3')
 local C = LibStub('C_Everywhere')
+local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
 
 
 --[[ Startup ]]--
@@ -80,9 +81,10 @@ function Frame:OnLoad()
 	self.ItemsBox:SetScript('OnMouseDown', self.OnDropItem)
 	self.ItemsBox:SetScript('OnReceiveDrag', self.OnDropItem)
 	self.SearchBox:HookScript('OnTextChanged', self.OnSearchChanged)
-	self.OptionsWheel.tooltipTitle = 'General Options'
+	self.OptionsWheel.tooltipTitle = COMPACT_UNIT_FRAME_PROFILE_SUBTYPE_ALL
 	self.OptionsDropdown:SetupMenu(Scrap2.Menus.ItemFilters)
-	self.OptionsDropdown:SetText('Item Filters')
+	self.OptionsDropdown:SetText(L.ItemFilters)
+	self.NewTag:SetText(L.NewTag)
 	self.Container:SetSize(self:GetSize())
 	self.TagsBox:Init(tagList)
 
@@ -154,7 +156,7 @@ function Frame.OnUpdate()
 	if hasItem ~= Frame.ItemsBox.DropOverlay:IsShown() or hasItem and not GameTooltip:IsShown() then
 		if hasItem then
 			GameTooltip:SetOwner(Frame.ItemsBox, 'ANCHOR_CURSOR')
-			GameTooltip:SetText(format('Set %s as %s', Scrap2:GetItemName(id), Scrap2.Tags[Frame.activeTag].name))
+			GameTooltip:SetText(format(L.SetItemTag, Scrap2:GetItemName(id), Scrap2.Tags[Frame.activeTag].name))
 			GameTooltip:Show()
 		end
 

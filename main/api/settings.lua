@@ -4,27 +4,26 @@
 --]]
 
 local Sets = Scrap2:NewModule('Settings')
-local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local C = LibStub('C_Everywhere')
 
 
 --[[ Defaults ]]--
 
 Sets.BaseTags = {
-	[0] = {name = L.None, color = {1,1,1,0}, enabled = true},
-	[1] = {name = L.Junk, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, enabled = true},
-	[2] = {name = L.Disenchant, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, event = 'SKILL_LINES_CHANGED', callback = function(tag) tag.enabled = Sets:IsPlayerEnchanter() end},
-	[3] = {name = L.Mail, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, enabled = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE},
-	[4] = {name = L.Bank, icon = 'Interface/Addons/Scrap2/art/crate', color = {0.45, 0.32, 0.15}, type = 0, enabled = true}
+	[0] = {name = NONE, color = {1,1,1,0}, enabled = true},
+	[1] = {name = MERCHANT, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, enabled = true},
+	[2] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, event = 'SKILL_LINES_CHANGED', callback = function(tag) tag.enabled = Sets:IsPlayerEnchanter() end},
+	[3] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, enabled = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE},
+	[4] = {name = BANK, icon = 'Interface/Addons/Scrap2/art/crate', color = {0.45, 0.32, 0.15}, type = 0, enabled = true}
 }
 
 if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
-	Sets.BaseTags[5] = {name = L.Warband, atlas = 'warbands-icon', color = {0.45, 0.32, 0.15}, type = 2, enabled = true}
+	Sets.BaseTags[5] = {name = ACCOUNT_QUEST_LABEL, atlas = 'warbands-icon', color = {0.45, 0.32, 0.15}, type = 2, enabled = true}
 end
 
 if GuildBankFrame_LoadUI then
-	Sets.BaseTags[6] = {name = L.Guild, icon = 'Interface/Addons/Scrap2/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1,
-						  event = 'PLAYER_GUILD_UPDATE', callback = function(tag) tag.enabled = C.GuildInfo.IsGuildOfficer() end}
+	Sets.BaseTags[6] = {name = GUILD, icon = 'Interface/Addons/Scrap2/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1,
+	                    event = 'PLAYER_GUILD_UPDATE', callback = function(tag) tag.enabled = C.GuildInfo.IsGuildOfficer() end}
 end
 
 Sets.BaseList = {

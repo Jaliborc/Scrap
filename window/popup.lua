@@ -4,15 +4,16 @@
 --]]
 
 local Popup = Scrap2.Frame.EditPopup
+local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
 
 function Popup:Display(tag)
-	local tag = tag or {name = 'New Tag', color = {r=1,g=1,b=1}, stamp = true, enabled = true}
+	local tag = tag or {name = L.NewTag, color = {r=1,g=1,b=1}, stamp = true, enabled = true}
 	local icon = tag.atlas or GetRandomArrayEntry(Scrap2.IconChoices)
 	local select = function(_, icon)
 		self.BorderBox.SelectedIconArea.SelectedIconButton.Icon:SetAtlas(icon)
 	end
 
-	self.BorderBox.EditBoxHeaderText:SetText('Enter Tag Name:')
+	self.BorderBox.EditBoxHeaderText:SetText(L.EnterTagName)
 	self.BorderBox.IconTypeDropdown:SetScript('OnShow', self.Hide)
 	self.BorderBox.IconSelectorEditBox:SetText(tag.name)
 

@@ -1,0 +1,12 @@
+<Ui>
+	<Script file="en.lua"/>
+	<Script file="esES.lua"/>
+	<Script file="ptBR.lua"/>
+	<Script file="deDE.lua"/>
+	<Script file="frFR.lua"/>
+	<Script file="itIT.lua"/>
+	<Script file="ruRU.lua"/>
+	<Script file="koKR.lua"/>
+	<Script file="zhCN.lua"/>
+	<Script file="zhTW.lua"/>
+</Ui>
