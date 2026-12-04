@@ -4,10 +4,14 @@ local Sushi = LibStub('Sushi-3.3')
 
 local PATRONS = {{title='Jenkins',people={'Gnare','Johnny Rabbit','Debora S Ogormanw'}},{title='Ambassador',people={'Julia F','Lolari ','Ptsdthegamer','Peter Hollaubek','Michael Kinasz','Jury ','Bc Spear','Adam Mann','Brian Joaquin','Ole Jonny Søndenå','Airdrigh','Sean Locko','Rackette'}}} -- generated patron list
 local LINKS = {
-	{L.JoinDiscord, L.AskQuestions, 'discord', 0.46, 'https://bit.ly/discord-jaliborc'},
-	{'Patreon', L.Monthly, 'patreon', 0.27, 'https://www.patreon.com/jaliborc'},
-	{'Paypal', L.OneTime, 'paypal', 0.27, 'https://www.paypal.me/jaliborc'}
+	{title = L.JoinDiscord, text = L.AskQuestions, icon = 'discord', width = 0.46, url = 'https://bit.ly/discord-jaliborc'},
+	{title = 'Patreon', text = L.Monthly, icon = 'patreon', width = 0.27, url = 'https://www.patreon.com/jaliborc'},
+	{title = 'Paypal', text = L.OneTime, icon = 'paypal', width = 0.27, url = 'https://www.paypal.me/jaliborc'}
 }
+
+local function isOurSection(element)
+	return element.data and element.data.name == 'Scrap2'
+end
 
 local expanded = {}
 local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap/art/scrap-small:16:16:2:0|t Scrap2'):SetChildren(function(panel)
@@ -18,7 +22,27 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap/art/scrap-small:1
 	     :SetChildren(function(group)
 			group:Add('Card', L.WelcomeScreen, L.WelcomeDescription, 'Interface/Icons/INV_Misc_Book_07', 'VERTICAL')
 			group:Add('Card', L.Window, L.WindowDescription, 'Interface/AddOns/Scrap/art/scrap-big', 'VERTICAL')
+			     :SetCall('OnClick', function()
+					HideUIPanel(SettingsPanel)
+					Scrap2:ToggleWindow()
+			     end)
+
 			group:Add('Card', KEY_BINDINGS, L.KeybindingsDescription, 'Interface/AddOns/Scrap2/art/keyboard', 'VERTICAL')
+			     :SetCall('OnClick', function()
+					Settings.OpenToCategory(Settings.KEYBINDINGS_CATEGORY_ID)
+
+					local scroll = SettingsPanel:GetSettingsList().ScrollBox
+					scroll:ScrollToElementDataByPredicate(isOurSection, ScrollBoxConstants.AlignBegin, nil, true)
+
+					local section = scroll:FindFrameByPredicate(function(_, element)return isOurSection(element) end)
+					if section then
+						scroll:ScrollToElementDataByPredicate(isOurSection, ScrollBoxConstants.AlignBegin, nil, true)
+
+						if not section:GetElementData().data.expanded then
+							section.Button:Click()
+						end
+					end
+			     end)
 		end)
 
 	panel:Add('Header', L.FAQ, 'GameFontNormalLarge'):SetKeys {top = 30, bottom = 16}
@@ -52,18 +76,18 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap/art/scrap-small:1
 	     :SetKeys {left = 12, right = 12, bottom = 16, width = 1}
 	     :SetFlow('HORIZONTAL', 'VERTICAL', 3)
 	     :SetChildren(function(group)
-			for _, entry in ipairs(LINKS) do
-				local title, description, icon, width, url = unpack(entry)
-				local card = group:Add('Card', title, description, function(art)
+			for _, link in ipairs(LINKS) do
+				local card = group:Add('Card', link.title, link.text, function(art)
 					art:SetSize(28, 28)
-					art:Texture('Interface/AddOns/Scrap/art/' .. icon)
+					art:Texture('Interface/AddOns/Scrap/art/' .. link.icon)
 				end, 'HORIZONTAL', false)
+
 				card:SetWidth(1)
-				card.width = width
+				card.width = link.width
 				card.Art:SetPoint('LEFT', 8, 0)
 				card.Indicator:SetPoint('RIGHT', -6, 0)
 				card:SetCall('OnClick', function()
-					Sushi.Popup:External(url)
+					Sushi.Popup:External(link.url)
 				end)
 			end
 		end)
