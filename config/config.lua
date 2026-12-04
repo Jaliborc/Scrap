@@ -1,114 +1,75 @@
+local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Config')
+local C = LibStub('C_Everywhere')
 local Sushi = LibStub('Sushi-3.3')
 
-local links = {
-	{'Join the Discord', 'Ask questions and share ideas', 'discord', 0.5, 'https://bit.ly/discord-jaliborc'},
-	{'Patreon', 'Monthly', 'patreon', 0.25, 'https://www.patreon.com/jaliborc'},
-	{'PayPal', 'One-time', 'paypal', 0.25, 'https://www.paypal.me/jaliborc'}
+local PATRONS = {{title='Jenkins',people={'Gnare','Johnny Rabbit','Debora S Ogormanw'}},{title='Ambassador',people={'Julia F','Lolari ','Ptsdthegamer','Peter Hollaubek','Michael Kinasz','Jury ','Bc Spear','Adam Mann','Brian Joaquin','Ole Jonny Søndenå','Airdrigh','Sean Locko','Rackette'}}} -- generated patron list
+local LINKS = {
+	{L.JoinDiscord, L.AskQuestions, 'discord', 0.46, 'https://bit.ly/discord-jaliborc'},
+	{'Patreon', L.Monthly, 'patreon', 0.27, 'https://www.patreon.com/jaliborc'},
+	{'Paypal', L.OneTime, 'paypal', 0.27, 'https://www.paypal.me/jaliborc'}
 }
 
 local expanded = {}
-local faq = {
-	{
-		'How do I stop Scrap from selling an item?',
-		'Open the Scrap window, select None, and drag the item into the list. Your choice takes priority over automatic filters.'
-	},
-	{
-		'How do I change which items Scrap tags automatically?',
-		'Open Item Filters in the Scrap window. Choose a tag for each kind of item, or adjust the level thresholds for equipment and consumables.'
-	},
-	{
-		'Why did Scrap sell only 12 stacks?',
-		'Safe Sell limits each sale to 12 stacks. Click Sell Junk again to sell the next batch. You can change Safe Sell by right-clicking the Junk tag in the Scrap window.'
-	}
-}
-
-local tiers = {
-	{
-		rank = 'Jenkins',
-		names = {'Gnare', 'Johnny Rabbit', 'Debora S Ogormanw'}
-	},
-	{
-		rank = 'Ambassador',
-		names = {
-			'Julia F', 'Lolari', 'Ptsdthegamer',
-			'Peter Hollaubek', 'Michael Kinasz', 'Jury',
-			'Bc Spear', 'Adam Mann', 'Brian Joaquin',
-			'Ole Jonny Søndenå', 'Airdrigh', 'Sean Locko',
-			'Rackette'
-		}
-	}
-}
-
 local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap/art/scrap-small:16:16:2:0|t Scrap2'):SetChildren(function(panel)
 	panel:Add('Group')
 	     :SetKeys {centerX = true, top = 30, right = 10}
-	     :SetBackdrop {atlas = 'Scrap2BackdropTemplate', padding = {top = 2, bottom = 3, right = 2, left = 2}}
-	     :SetFlow('HORIZONTAL', 'HORIZONTAL')
+	     :SetBackdrop {template = 'Scrap2BackdropTemplate', padding = {top = 2, bottom = 3, right = 2, left = 2}}
+	     :SetFlow('HORIZONTAL', 'BOTH')
 	     :SetChildren(function(group)
-			group:Add('Card', 'Welcome Screen', 'Learn how Scrap works and change basic settings.', 'Interface/Icons/INV_Misc_Book_07', 'VERTICAL')
-			group:Add('Card', 'Window', 'Configure automatic actions, item filters, lists and tags.|n|cff808080Type |cffa0ff00/scrap|r to open.|r', 'Interface/AddOns/Scrap/art/scrap-big', 'VERTICAL')
-			group:Add('Card', 'Key Bindings', 'Set shortcuts for tagging or destroying items.', 'Interface/AddOns/Scrap2/art/keyboard', 'VERTICAL')
+			group:Add('Card', L.WelcomeScreen, L.WelcomeDescription, 'Interface/Icons/INV_Misc_Book_07', 'VERTICAL')
+			group:Add('Card', L.Window, L.WindowDescription, 'Interface/AddOns/Scrap/art/scrap-big', 'VERTICAL')
+			group:Add('Card', KEY_BINDINGS, L.KeybindingsDescription, 'Interface/AddOns/Scrap2/art/keyboard', 'VERTICAL')
 		end)
 
-	panel:Add('Header', 'Frequently Asked Questions', 'GameFontNormalLarge'):SetKeys {top = 30}
+	panel:Add('Header', L.FAQ, 'GameFontNormalLarge'):SetKeys {top = 30, bottom = 16}
 
-	for k = 1,4 do
-		for i, entry in ipairs(faq) do
-			panel:Add('ExpandHeader', entry[1], 'GameFontHighlight')
-				 :SetCall('OnInput', function(_, v) expanded[i] = v end)
-				 :SetExpanded(expanded[i])
+	for i = 1, #L.FAQs, 2 do
+		panel:Add('ExpandHeader', L.FAQs[i], 'GameFontHighlight')
+				:SetCall('OnInput', function(_, v) expanded[i] = v end)
+				:SetExpanded(expanded[i])
 
-			if expanded[i] then
-				panel:Add('Header', entry[2], 'ObjectiveFont')
-					 :SetKeys {left = 16, right = 16, top = 2, bottom = 16}
-			end
+		if expanded[i] then
+			panel:Add('Header', L.FAQs[i+1], 'ObjectiveFont')
+					:SetKeys {left = 16, right = 16, top = 2, bottom = 16}
 		end
 	end
 
-	panel:Add('Header', 'External Links', 'GameFontNormalLarge')
-	     :SetKeys {top = 30, bottom = 12}
-
+	panel:Add('Header', L.Patrons, 'GameFontNormalLarge'):SetKeys {top = 20, bottom = 6}
+	panel:Add('Header', L.ThankPatrons, 'GameFontHighlight')
 	panel:Add('Group')
-	     :SetKeys {left = 12, right = 12, width = 1}
+	     :SetKeys {left = 10, right = 10, top = 6, bottom = 6, width = 1}
+	     :SetFlow('HORIZONTAL', 'VERTICAL')
+		 :SetChildren(function(group)
+			for _, tier in ipairs(PATRONS) do
+				for _, name in ipairs(tier.people) do
+					group:Add('OnyxButton', name, tier.title == 'Jenkins'):SetTooltip('|cffffffff' .. tier.title .. '|r').width = 0.33
+				end
+			end
+		 end)
+
+	panel:Add('Header', L.ExternalLinks, 'GameFontNormalLarge'):SetKeys {top = 20, bottom = 12}
+	panel:Add('Group')
+	     :SetKeys {left = 12, right = 12, bottom = 16, width = 1}
 	     :SetFlow('HORIZONTAL', 'VERTICAL', 3)
 	     :SetChildren(function(group)
-			for _, entry in ipairs(links) do
+			for _, entry in ipairs(LINKS) do
 				local title, description, icon, width, url = unpack(entry)
 				local card = group:Add('Card', title, description, function(art)
-					return art:Texture('Interface/AddOns/Scrap/art/' .. icon, 0, 0, 32, 32)
-				end, 'HORIZONTAL')
-
-				-- Let the group size the cards below their default horizontal width.
+					art:SetSize(28, 28)
+					art:Texture('Interface/AddOns/Scrap/art/' .. icon)
+				end, 'HORIZONTAL', false)
 				card:SetWidth(1)
 				card.width = width
 				card.Art:SetPoint('LEFT', 8, 0)
 				card.Indicator:SetPoint('RIGHT', -6, 0)
-				card.Title:SetWidth(0)
-				card.Text:SetWidth(0)
-				card.Title:SetPoint('LEFT', card.Art, 'RIGHT', 8, 8)
-				card.Title:SetPoint('RIGHT', card.Indicator, 'LEFT', -4, 8)
-				card.Text:SetPoint('TOPRIGHT', card.Title, 'BOTTOMRIGHT', 0, -3)
-
 				card:SetCall('OnClick', function()
 					Sushi.Popup:External(url)
 				end)
 			end
 		end)
-
-	panel:Add('Header', 'Patrons', 'GameFontNormalLarge'):SetKeys {top = 30, bottom = 6}
-	panel:Add('Header', 'Thank you for helping me keep Scrap going.', 'GameFontHighlight')
-	panel:Add('Group')
-	     :SetKeys {left = 10, right = 10, bottom = 16, width = 1}
-	     :SetFlow('HORIZONTAL', 'VERTICAL')
-		 :SetChildren(function(group)
-			for _, tier in ipairs(tiers) do
-				for _, name in ipairs(tier.names) do
-					group:Add('OnyxButton', name, tier.rank == 'Jenkins'):SetTooltip('|cffffffff' .. tier.rank .. '|r').width = 0.33
-				end
-			end
-		 end)
 end)
 
-local about = LibStub('Sushi-3.3').Header(panel, 'By João L. Cardoso|nCleaning bags since |cffffffff2008|r', 'GameFontDisableSmall')
+local version = C.AddOns.GetAddOnMetadata('Scrap2', 'Version')
+local about = Sushi.Header(panel, L.About:format(version), 'GameFontDisableSmall')
 about:SetPoint('RIGHT', panel.Title)
 about:SetJustifyH('RIGHT')

@@ -93,5 +93,6 @@
 		</Layers>
 	</Frame>
 
+	<Include file="localization/localization.xml"/>
 	<Script file="config.lua"/>
 </Ui>
