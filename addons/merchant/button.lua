@@ -198,7 +198,8 @@ function Button:Sell()
 	local deleted = false
 
 	for bag, slot, id in Scrap:IterateJunk() do
-		if not C.Container.GetContainerItemInfo(bag, slot).isLocked then
+		local info = C.Container.GetContainerItemInfo(bag, slot)
+		if info and not info.isLocked then
 			local value = select(11, C.Item.GetItemInfo(id)) or 0
 			if value > 0 then
 				C.Container.UseContainerItem(bag, slot)
@@ -232,9 +233,9 @@ function Button:GetReport()
 
 	for bag, slot in Scrap:IterateJunk() do
 		local item = C.Container.GetContainerItemInfo(bag, slot)
-		if not item.isLocked and item.quality then
-			qualities[item.quality] = (qualities[item.quality] or 0) + item.stackCount
-			total = total + item.stackCount * (select(11, C.Item.GetItemInfo(item.itemID)) or 0)
+		if item and not item.isLocked and item.quality then
+			qualities[item.quality] = (qualities[item.quality] or 0) + (item.stackCount or 1)
+			total = total + (item.stackCount or 1) * (select(11, C.Item.GetItemInfo(item.itemID)) or 0)
 		end
 	end
 

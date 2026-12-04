@@ -94,9 +94,10 @@ function Visualizer:ToggleItem()
 end
 
 function Visualizer:ForgetItem()
-	Scrap.junk[self.item.id] = nil
-	Scrap:Print(format(L.Forgotten, select(2, C.Item.GetItemInfo(self.item.id))), 'LOOT')
-	Scrap:SendSignal('LIST_CHANGED', self.item.id)
+	local id = self.item.id
+	Scrap.junk[id] = nil
+	Scrap:Print(format(L.Forgotten, select(2, C.Item.GetItemInfo(id)) or ('item:' .. tostring(id))), 'LOOT')
+	Scrap:SendSignal('LIST_CHANGED', id)
 	self.item = {}
 end
 
@@ -153,9 +154,14 @@ function Visualizer.Scroll:update()
 			local name, link, quality = C.Item.GetItemInfo(id)
 			button.item, button.link = id, link
 			button:SetHighlightLocked(id == self.item.id)
-			button.Text:SetTextColor(ITEM_QUALITY_COLORS[quality].color:GetRGB())
+			local color = quality and ITEM_QUALITY_COLORS[quality]
+			if color and color.color then
+				button.Text:SetTextColor(color.color:GetRGB())
+			else
+				button.Text:SetTextColor(1, 1, 1)
+			end
 			button.Icon:SetTexture(C.Item.GetItemIconByID(id))
-			button.Text:SetText(name)
+			button.Text:SetText(name or ('#' .. id))
 			button:SetWidth(width)
 			button:Show()
 

@@ -28,14 +28,15 @@ end
 
 function Learn:OnItemSold(bag, slot)
 	local id = C.Container.GetContainerItemID(bag, slot)
-	if id and Scrap.junk[id] == nil and not Scrap:IsFiltered(id, bag, slot) then
-		local rate = self:GetDecay(id, C.Container.GetContainerItemInfo(bag, slot).stackCount)
+	local info = C.Container.GetContainerItemInfo(bag, slot)
+	if id and info and Scrap.junk[id] == nil and not Scrap:IsFiltered(id, bag, slot) then
+		local rate = self:GetDecay(id, info.stackCount or 1)
 		local old = Scrap.charsets.auto[id] or 0
 		local new = old + (1 - old) * rate
 
 		Scrap.charsets.auto[id] = new
 		if old <= .5 and new > .5 then
-			Scrap:Print(L.Added:format(C.Container.GetContainerItemLink(bag, slot)), 'LOOT')
+			Scrap:Print(L.Added:format(C.Container.GetContainerItemLink(bag, slot) or ('item:' .. id)), 'LOOT')
 			Scrap:SendSignal('LIST_CHANGED', id)
 		end
 	end
@@ -65,6 +66,9 @@ function Learn:IsActive()
 end
 
 function Learn:GetDecay(id, stack)
-	local maxStack = select(8, C.Item.GetItemInfo(id))
-	return 0.382 * stack / maxStack
+	local maxStack = select(8, C.Item.GetItemInfo(id)) or 1
+	if maxStack < 1 then
+		maxStack = 1
+	end
+	return 0.382 * (stack or 1) / maxStack
 end
