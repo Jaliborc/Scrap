@@ -9,6 +9,12 @@ local function NotJunk(id)
 	return IsFalse(Scrap:IsJunk(id))
 end
 
+function Tests:DefaultList()
+	NotJunk(5092)
+	NotJunk(5093)
+	NotJunk(5094)
+end
+
 function Tests:GrayShoulders()
 	NotJunk(1769)
 end

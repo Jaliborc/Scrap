@@ -79,4 +79,7 @@ Scrap.BaseList = {
 	[6529] = false,
 	[136377] = false,
 	[160705] = false,
+	[5092] = false,
+	[5093] = false,
+	[5094] = false,
 }

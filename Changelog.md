@@ -1,3 +1,7 @@
+### 12.1.13
+* __Classic__ and __Forever__: Charred Razormane Wand, Razormane Backstabber and Razormane War Shield (soulbound drops for the Barrens quest "Weapons of Choice") are no longer considered junk by default.
+* __All__: Hardened the merchant, junk-detection, learning and visualizer paths against errors from uncached or missing item data, plus  fixes in ItemSearch, SecureTabs and Sushi (by _TronWoWGamer_).
+
 ### 12.1.12
 * __Retail__: Updated for Echoes of the Worldcore.
 
@@ -262,7 +266,7 @@
 * Wrath: Updated TaintLess (previous version was causing issues on this version of the game).
 * All: Marked multiple items to be not junk by default given community feedback.
 * All: Fixed layout of the addon keybindings to fit both retail and classic.
-* All: Merccd "C:\Users\Jaliborc\Documents\Documents\Work\Addons\upmod"node cli hant button tooltip now updates as expected when button is clicked.
+* All: Merchant button tooltip now updates as expected when button is clicked.
 * All: Removed need for 2 unused textures (smaller install size).
 
 ### 10.1

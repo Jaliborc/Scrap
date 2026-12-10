@@ -11,6 +11,6 @@
 ## SavedVariablesPerCharacter: Scrap_CharSets
 ## SavedVariables: Scrap_Sets
 ## Interface: 120107, 50504, 40402, 30404, 20506, 16001, 11509
-## Version: 12.1.12
+## Version: 12.1.13
 
 addons\main\main.xml
