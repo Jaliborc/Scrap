@@ -4,6 +4,7 @@
 
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2_Window', 'enUS', true, true)
 
+L.CleanupPrompts = 'Cleanup Prompts'
 L.AutoDeposit = 'Auto Deposit'
 L.AutoRepair = 'Auto Repair'
 L.AutoSell = 'Auto Sell'

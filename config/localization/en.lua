@@ -4,7 +4,7 @@
 
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2_Config', 'enUS', true, true)
 
-L.About = 'By João L. Cardoso|nVersion |cffffffff%s|r | Cleaning bags since |cffffffff2007|r'
+L.About = 'By João L. Cardoso|nVersion |cffffffff%s|r | Cleaning bags since 2007'
 L.AskQuestions = 'Ask questions and share ideas'
 L.ExternalLinks = 'External Links'
 L.FAQ = 'Frequently Asked Questions'
@@ -28,7 +28,7 @@ L.FAQs = {
 	'How do I change which items Scrap tags automatically?',
 	'Go to the Scrap window and open |cnPASSIVE_SPELL_FONT_COLOR:Item Filters|r on the top-right. You can choose a tag for each item category you want to filter. Sliders also allow you to adjust what counts as low-level items.',
 	'Why did Scrap not sell all my junk stacks?',
-	'|cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r limits each sale to 12 stacks so the latest batch fits in the merchant\'s |cnPASSIVE_SPELL_FONT_COLOR:Buyback|r tab. Click |cnPASSIVE_SPELL_FONT_COLOR:Sell Junk|r again for the next batch. To sell all eligible stacks in one go, right-click the |cnPASSIVE_SPELL_FONT_COLOR:Junk|r tag in the Scrap window and turn off |cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r.',
+	'|cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r limits each sale to 12 stacks so the latest batch fits in the merchant\'s |cnPASSIVE_SPELL_FONT_COLOR:Buyback|r tab. Click |cnPASSIVE_SPELL_FONT_COLOR:Sell Junk|r again for the next batch. To sell all eligible stacks in one go, right-click the |cnPASSIVE_SPELL_FONT_COLOR:Merchant|r tag in the Scrap window and turn off |cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r.',
 	'The Scrap tags are not showing correctly in Bagnon/Bagnonium.',
 	'Install |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r to show Scrap tags in BagBrother-based frames.'
 }

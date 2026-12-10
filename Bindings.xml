@@ -1,10 +1,27 @@
 <Bindings>
+	<Binding name="SCRAP_WINDOW" category="Scrap2">
+		Scrap2:ToggleWindow()
+	</Binding>
 	<Binding name="SCRAP_PICKER" category="Scrap2">
 		Scrap2.Picker:Open()
 	</Binding>
-
-	<Binding name="SCRAP_TOGGLE" category="Scrap2"></Binding>
-	<Binding name="SCRAP_SELL" category="Scrap2"></Binding>
+	<Binding name="SCRAP_TAG_1" category="Scrap2">
+		Scrap2.Picker:Toggle(1)
+	</Binding>
+	<Binding name="SCRAP_TAG_2" category="Scrap2">
+		Scrap2.Picker:Toggle(2)
+	</Binding>
+	<Binding name="SCRAP_TAG_3" category="Scrap2">
+		Scrap2.Picker:Toggle(3)
+	</Binding>
+	<Binding name="SCRAP_TAG_4" category="Scrap2">
+		Scrap2.Picker:Toggle(4)
+	</Binding>
+	<Binding name="SCRAP_TAG_6" category="Scrap2">
+		Scrap2.Picker:Toggle(6)
+	</Binding>
 	<Binding name="SCRAP_DESTROY_ONE" category="Scrap2"></Binding>
-	<Binding name="SCRAP_DESTROY_ALL" category="Scrap2"></Binding>
+	<Binding name="SCRAP_TOGGLE" hidden="true">
+		Scrap2.Picker:Toggle(1)
+	</Binding>
 </Bindings>

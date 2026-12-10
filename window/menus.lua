@@ -4,8 +4,8 @@
 --]]
 
 local Menus = Scrap2:NewModule('Menus', 'MutexDelay-1.0')
-local Sushi = LibStub('Sushi-3.3')
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
+local Sushi = LibStub('Sushi-3.3')
 
 local EDIT =  '|TInterface/Addons/Scrap2/art/t:14:14:0:0:32:32:0:32:0:32:255:209:0|t ' .. EDIT
 local DELETE = '|TInterface/Addons/Scrap2/art/bin:14|t ' .. DELETE
@@ -13,10 +13,6 @@ local NONE = Menus.None
 
 
 --[[ Utils ]]--
-
-local function bright(v)
-	return min(sqrt(v), 1)
-end
 
 local function signal(call)
 	return function(...)
@@ -60,7 +56,7 @@ local function tagSwitch(row, key, incompatible)
 		local offset = 4
 
 		local function selected(option, color)
-			text:SetTextColor(bright(color.r), bright(color.g), bright(color.b))
+			text:SetTextColor(color:GetRGB())
 			marker:SetPoint('BOTTOMRIGHT', option, 'BOTTOMRIGHT', 2, -2)
 			marker:SetParent(option)
 			fill:SetParent(option)
@@ -68,8 +64,7 @@ local function tagSwitch(row, key, incompatible)
 
 		for id, tag in pairs(Scrap2.Tags) do
 			if tag.enabled and not tContains(incompatible or NONE, tag.id) then
-				local color = tag.color
-				local hex = color and RGBToColorCode(bright(color.r), bright(color.g), bright(color.b))
+				local color = Scrap2:GetBrightColor(tag.color)
 				local icon = tag.icon or tag.atlas or 'capacitance-general-workordercheckmark'
 
 				local option = MenuTemplates.AttachBasicButton(row, 16, 16)
@@ -79,17 +74,17 @@ local function tagSwitch(row, key, incompatible)
 				option:SetNormalTexture(icon)
 				option:SetScript('OnClick', function(option)
 					if (Scrap2.Filters[key] or 0) ~= tag.id then
-						selected(option, tag.color)
-						
+						selected(option, color)
 						PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON)
+
 						Scrap2.Filters[key] = tag.id
 						Scrap2:SendSignal('LIST_CHANGED')
 					end
 				end)
 
-				MenuTemplates.SetUtilityButtonTooltipText(option, hex .. tag.name .. '|r')
+				MenuTemplates.SetUtilityButtonTooltipText(option, color:WrapTextInColorCode(tag.name))
 				if (Scrap2.Filters[key] or 0) == tag.id then
-					selected(option, tag.color)
+					selected(option, color)
 				end
 
 				offset = offset + 20
@@ -177,11 +172,11 @@ function Menus:TagOptions(tag)
 		drop:QueueDivider()
 
 		if tag.id == 1 then
-			drop:CreateCheckbox(L.AutoSell, toggle(tag, 'sell'))
-			drop:CreateCheckbox(L.SafeSell, toggle(tag, 'safe'))
+			drop:CreateCheckbox(L.AutoSell, toggle(tag, 'auto')):CreateCheckbox(L.SafeSell, toggle(tag, 'safe'))
 			drop:CreateCheckbox(L.AutoRepair, toggle(tag, 'repair')):CreateCheckbox(L.UseGuildFunds, toggle(tag, 'guildRepair'))
+			drop:CreateCheckbox(L.CleanupPrompts, toggle(tag, 'autoClean'))
 		elseif tag.id >= 4 and tag.id <= 6 then
-			drop:CreateCheckbox(L.AutoDeposit, toggle(tag, 'deposit'))
+			drop:CreateCheckbox(L.AutoDeposit, toggle(tag, 'auto'))
 		elseif tag.id >= 50 then
 			drop:CreateButton(EDIT, function() Scrap2.Frame.EditPopup:Display(tag) end)
 			drop:CreateButton(DELETE, function()

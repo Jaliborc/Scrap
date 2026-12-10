@@ -13,13 +13,22 @@ function Picker:Open()
 			drop:SetTag('Scrap2_Picker')
 			drop:CreateTitle(Scrap2:GetItemName(id))
 
+			local suffix = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC and '   ' or ''
 			for i, tag in pairs(Scrap2.Tags) do
 				if tag.enabled then
-					drop:CreateRadio(tag.name .. Scrap2.MENU_SUFFIX, function() return Scrap2:GetTag(id) == i end, function() Scrap2:SetTag(id, i) end)
+					drop:CreateRadio(tag.name .. suffix, function() return Scrap2:GetTag(id) == i end, function() Scrap2:SetTag(id, i) end)
 						:AddInitializer(self:Initializer(tag))
 				end
 			end
 		end)
+	end
+end
+
+function Picker:Toggle(tagID)
+	local tag = Scrap2.Tags[tagID]
+	local id = tag and tag.enabled and GameTooltip:IsVisible() and self:GetTooltipItem()
+	if id then
+		Scrap2:SetTag(id, Scrap2:GetTag(id) == tagID and 0 or tagID)
 	end
 end
 

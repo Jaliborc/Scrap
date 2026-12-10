@@ -6,9 +6,8 @@
 local _, Addon = ...
 local C = LibStub('C_Everywhere')
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
-local Scrap2 = LibStub('WildAddon-1.1'):NewAddon('Scrap2', Addon, 'StaleCheck-1.0', 'MutexDelay-1.0')
 
-Scrap2.MENU_SUFFIX = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC and '   ' or ''
+local Scrap2 = LibStub('WildAddon-1.1'):NewAddon('Scrap2', Addon, 'StaleCheck-1.0', 'MutexDelay-1.0')
 Scrap2.NUM_BAGS = NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS
 
 
@@ -16,9 +15,13 @@ Scrap2.NUM_BAGS = NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS
 
 function Scrap2:OnLoad()
 	SlashCmdList.Scrap = function() self:ToggleWindow() end
-	SLASH_Scrap1 = '/scrap'
 	SLASH_Scrap2 = '/scrap2'
+	SLASH_Scrap1 = '/scrap'
 
+	BINDING_NAME_SCRAP_WINDOW = 'Toggle Window'
+	BINDING_NAME_SCRAP_PICKER = 'Tag Picker'
+	BINDING_NAME_SCRAP_DESTROY_ONE = 'Destroy Cheapest Junk'
+	
 	SettingsPanel.CategoryList:HookScript('OnShow', function() C.AddOns.LoadAddOn('Scrap2_Config') end)
 	if AddonCompartmentFrame then
 		AddonCompartmentFrame:RegisterAddon {
@@ -30,7 +33,9 @@ function Scrap2:OnLoad()
 end
 
 function Scrap2:ToggleWindow()
-	if AddOnUtil.LoadAddOn('Scrap2_Window') then
+	if MerchantFrame:IsShown() then
+		self.MerchantTab:Select()
+	elseif AddOnUtil.LoadAddOn('Scrap2_Window') then
 		self.Frame:Toggle()
 	else
 		self:Print('SYSTEM', L.MissingAddon:format('Scrap Window'))
@@ -109,24 +114,37 @@ function Scrap2:PreviewItems(tag)
 	return {stacks = stacks, price = price, qualities = qualities}
 end
 
+function Scrap2:FindCheapest(tag)
+	local cheapest = {value = math.huge}
+	for bag, slot, item in self:IterateInventory(tag) do
+		local price = select(11, C.Item.GetItemInfo(item.itemID))
+		local value = (price or 0) * (item.stackCount or 1)
+		if value < cheapest.value then
+			cheapest = item
+			cheapest.bag, cheapest.slot, cheapest.value = bag, slot, value
+		end
+	end
+	return cheapest
+end
+
 function Scrap2:IterateInventory(tag)
 	local numSlots = C.Container.GetContainerNumSlots(BACKPACK_CONTAINER)
-	local bag, slot = BACKPACK_CONTAINER, 1
+	local bag, slot = BACKPACK_CONTAINER, 0
 
 	return function()
 		while true do
 			if slot < numSlots then
 				slot = slot + 1
+
+				local item = C.Container.GetContainerItemInfo(bag, slot)
+				if item and not item.isLocked and self:GetTag(item.itemID) == tag then
+					return bag, slot, item
+				end
 			elseif bag < self.NUM_BAGS then
-				bag, slot = bag + 1, 1
+				bag, slot = bag + 1, 0
 				numSlots = C.Container.GetContainerNumSlots(bag)
 			else
 				return
-			end
-			
-			local item = C.Container.GetContainerItemInfo(bag, slot)
-			if item and not item.isLocked and self:GetTag(item.itemID) == tag then
-				return bag, slot, item
 			end
 		end
 	end
@@ -138,6 +156,11 @@ end
 function Scrap2:GetItemName(id)
 	local name, _, quality = C.Item.GetItemInfo(id)
 	return name and format('|cnIQ%s:%s|r', quality, name)
+end
+
+function Scrap2:GetBrightColor(color)
+	local r,g,b = ColorMixin.GetRGB(color)
+	return CreateColor(min(sqrt(r), 1), min(sqrt(g), 1), min(sqrt(b), 1))
 end
 
 function Scrap2:Print(channel, text)

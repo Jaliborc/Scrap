@@ -4,6 +4,7 @@
 --]]
 
 local Sets = Scrap2:NewModule('Settings')
+local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local C = LibStub('C_Everywhere')
 
 
@@ -100,6 +101,9 @@ Sets.BaseList = {
 	[6529] = 0,
 	[136377] = 0,
 	[160705] = 0,
+	[5092] = 0,
+	[5093] = 0,
+	[5094] = 0,
 }
 
 Sets.Defaults = {
@@ -124,6 +128,12 @@ function Sets:OnLoad()
 			self:RegisterEvent(tag.event, function() tag:callback() end)
 			tag:callback()
 		end
+
+		local icon = tag.atlas and format('|A:%s:14:14|a', tag.atlas) or tag.icon and format('|T%s:14:14|t', tag.icon)
+		if icon then
+			local name = Scrap2:GetBrightColor(tag.color):WrapTextInColorCode(tag.name)
+			_G['BINDING_NAME_SCRAP_TAG_' .. id] = L.TagBinding:format(icon, name)
+		end
 	end
 
 	Scrap2Character = self:SetDefaults(Scrap2Character or {}, self.Defaults)
@@ -144,6 +154,16 @@ function Sets:OnLoad()
 
 		Scrap2.List[k] = fastrandom(0,3)
 	end]]--
+
+	C.AddOns.LoadAddOn('Scrap2_Config')
+	Scrap2.Welcome:Open()
+
+	--- upgrade settings from Scrap1
+	for _, key in ipairs{GetBindingKey('SCRAP_TOGGLE')} do
+		if SetBinding(key, 'SCRAP_TAG_1') then
+			return SaveBindings(GetCurrentBindingSet())
+		end
+	end
 end
 
 function Sets:IsPlayerEnchanter()

@@ -94,5 +94,6 @@
 	</Frame>
 
 	<Include file="localization/localization.xml"/>
+	<Script file="welcome.lua"/>
 	<Script file="config.lua"/>
 </Ui>

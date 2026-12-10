@@ -15,3 +15,8 @@
 
 libs\main.xml
 main\main.xml
+
+#@debug@
+libs\Sushi-3.2\classes\classes.xml
+libs\Sushi-3.2\tests\Visual.lua
+#@end-debug@
