@@ -31,9 +31,9 @@ function Welcome:Open()
 				end
 			end,
 
-			self:CreatePage(L.WelcomeSettingsTitle, L.WelcomeSettingsSubtitle, self.SettingsPage, 420),
-			self:CreatePage(L.WelcomeWindowTitle, L.WelcomeWindowSubtitle, self.WindowPage, 610),
-			self:CreatePage(L.WelcomeTaggingTitle, L.WelcomeTaggingSubtitle, self.TaggingPage, 610)
+			self:CreatePage(L.WelcomeScrap2, L.AutomationQuestion, self.SettingsPage, 420),
+			self:CreatePage(L.WindowTitle, L.WindowSubtitle, self.WindowPage, 610),
+			self:CreatePage(L.QuickTagging, L.QuickTaggingSubtitle, self.TaggingPage, 610)
 		}
 	end
 
@@ -46,14 +46,15 @@ function Welcome:ShowWindow(page)
 		Scrap2:ToggleWindow()
 	end
 
-	local window = Scrap2.Frame
-	local space = UIParent:GetWidth() - window:GetRight()
-	local flip = space < page.frame:GetWidth() + 46 and window:GetLeft() > space
+	if Scrap2.Frame then
+		local space = UIParent:GetWidth() - Scrap2.Frame:GetRight()
+		local flip = space < page.frame:GetWidth() + 46 and Scrap2.Frame:GetLeft() > space
 
-	page.anchor = window
-	page.point, page.relPoint, page.x = unpack(flip
-		and { 'TOPRIGHT', 'TOPLEFT', -12 }
-		or  { 'TOPLEFT',  'TOPRIGHT', 12 })
+		page.anchor = Scrap2.Frame
+		page.point, page.relPoint, page.x = unpack(flip
+			and { 'TOPRIGHT', 'TOPLEFT', -12 }
+			or  { 'TOPLEFT',  'TOPRIGHT', 12 })
+	end
 end
 
 
@@ -65,22 +66,22 @@ function Welcome:SettingsPage(group)
 	     :SetFlow('HORIZONTAL', 'BOTH')
 	     :SetKeys {centerX = true}
 	     :SetChildren(function(group)
-			self:Column(group, L.WelcomeAtMerchant, function(section)
+			self:Column(group, L.Merchant, function(section)
 				local tagName = Scrap2:GetTagName(5, 14)
-				self:Check(section, merchant, 'auto', L.WelcomeAutoSell, L.WelcomeAutoSellTip:format(tagName), merchant.icon)
-				self:Check(section, merchant, 'safe', L.WelcomeSafeSell, L.WelcomeSafeSellTip:format(tagName)):SetSmall(true):SetKeys {left = 30}
-				self:Check(section, merchant, 'repair', L.WelcomeAutoRepair, L.WelcomeAutoRepairTip, 'repair')
-				self:Check(section, merchant, 'autoClean', L.WelcomeCleanup, L.WelcomeCleanupTip:format(tagName), 'gmchat-icon-alert')
+				self:Check(section, merchant, 'auto', L.AutoSell, L.AutoSellTip:format(tagName), merchant.icon)
+				self:Check(section, merchant, 'safe', L.SafeSell, L.SafeSellTip:format(tagName)):SetSmall(true):SetKeys {left = 30}
+				self:Check(section, merchant, 'repair', L.AutoRepair, L.AutoRepairTip, 'repair')
+				self:Check(section, merchant, 'autoClean', L.CleanupPrompts, L.CleanupPromptsTip:format(tagName), 'gmchat-icon-alert')
 			end)
 
-			self:Column(group, L.WelcomeAtBank, function(section)
-				self:Check(section, bank, 'auto', L.WelcomeAutoBank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(25, 14), L.WelcomeCharacterBank), bank.icon)
+			self:Column(group, L.Bank, function(section)
+				self:Check(section, bank, 'auto', L.AutoBank, L.AutoDepositTip:format(Scrap2:GetTagName(25, 14)), bank.icon)
 
 				if warband then
-					self:Check(section, warband, 'auto', L.WelcomeAutoWarbank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(30, 14), L.WelcomeWarbandBank), warband.atlas)
+					self:Check(section, warband, 'auto', L.AutoWarbank, L.AutoDepositTip:format(Scrap2:GetTagName(30, 14)), warband.atlas)
 				end
 				if guild then
-					self:Check(section, guild, 'auto', L.WelcomeAutoGuildBank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(35, 14), L.WelcomeGuildBank), guild.icon)
+					self:Check(section, guild, 'auto', L.AutoGuildBank, L.AutoDepositTip:format(Scrap2:GetTagName(35, 14)), guild.icon)
 				end
 			end)
 		end, true)
@@ -88,17 +89,17 @@ end
 
 function Welcome:WindowPage(group)
 	self:VideoColumns(group, function(text)
-		self:Instruction(text, L.WelcomeTagItem, L.WelcomeTagItemText)
-		self:Instruction(text, L.WelcomeChangeOptions, L.WelcomeChangeOptionsText, 12)
-		self:Instruction(text, L.WelcomeAutomaticTags, L.WelcomeAutomaticTagsText, 12)
-		self:Instruction(text, L.WelcomeOpenAnytime, L.WelcomeOpenAnytimeText, 12)
+		self:Instruction(text, L.TagItem, L.TagItemText)
+		self:Instruction(text, L.ChangeOptions, L.ChangeOptionsText, 12)
+		self:Instruction(text, L.AutomaticTagging, L.AutomaticTaggingText, 12)
+		self:Instruction(text, L.OpenAnytime, L.OpenAnytimeText, 12)
 	end, WINDOW_FLIPBOOK)
 end
 
 function Welcome:TaggingPage(group)
 	self:VideoColumns(group, function(text)
-		self:Instruction(text, L.WelcomeTryKeybinding, L.WelcomeTryKeybindingText)
-		self:Instruction(text, L.WelcomeDropItem, L.WelcomeDropItemText:format(Scrap2:GetTagName(5, 14), Scrap2:GetTagName(25, 14)), 12)
+		self:Instruction(text, L.TryKeybinding, L.TryKeybindingText)
+		self:Instruction(text, L.DropItem, L.DropItemText:format(Scrap2:GetTagName(5, 14), Scrap2:GetTagName(25, 14)), 12)
 	end, WINDOW_FLIPBOOK, 200)
 
 	group:Add('Header', KEY_BINDINGS, GameFontNormalLarge):SetKeys {top = 20, bottom = 18, left = 30}
@@ -148,7 +149,7 @@ end
 
 function Welcome:Check(group, tag, key, label, tooltip, art)
 	return (art and group:Add('IconCheck', art, label, 20,20) or group:Add('Check', label))
-		:SetChecked(not not tag[key])
+		:SetChecked(tag[key] and (tag.enabled or key ~= 'auto'))
 		:SetTooltip(label, tooltip)
 		:SetCall('OnInput', function(_, value)
 			tag[key] = not not value

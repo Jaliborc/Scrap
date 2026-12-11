@@ -20,7 +20,7 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap/art/scrap-small:1
 	     :SetBackdrop {template = 'Scrap2BackdropTemplate', padding = {top = 2, bottom = 3, right = 2, left = 2}}
 	     :SetFlow('HORIZONTAL', 'BOTH')
 	     :SetChildren(function(group)
-			group:Add('Card', L.WelcomeScreen, L.WelcomeDescription, 'Interface/Icons/INV_Misc_Book_07', 'VERTICAL')
+			group:Add('Card', L.WelcomeScreen, L.WelcomeScreenDescription, 'Interface/Icons/INV_Misc_Book_07', 'VERTICAL')
 			     :SetCall('OnClick', function()
 					HideUIPanel(SettingsPanel)
 					Scrap2.Welcome:Open()
