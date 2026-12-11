@@ -128,12 +128,6 @@ function Sets:OnLoad()
 			self:RegisterEvent(tag.event, function() tag:callback() end)
 			tag:callback()
 		end
-
-		local icon = tag.atlas and format('|A:%s:14:14|a', tag.atlas) or tag.icon and format('|T%s:14:14|t', tag.icon)
-		if icon then
-			local name = Scrap2:GetBrightColor(tag.color):WrapTextInColorCode(tag.name)
-			_G['BINDING_NAME_SCRAP_TAG_' .. id] = L.TagBinding:format(icon, name)
-		end
 	end
 
 	Scrap2Character = self:SetDefaults(Scrap2Character or {}, self.Defaults)
@@ -145,6 +139,12 @@ function Sets:OnLoad()
 	Scrap2.Filters = Scrap2Character
 	Scrap2.Tags = Scrap2Account.tags
     Scrap2.List = Scrap2Account.list
+
+	for id, tag in pairs(self.BaseTags) do
+		if tag.atlas or tag.icon then
+			_G['BINDING_NAME_SCRAP_TAG_' .. id] = L.TagBinding:format(Scrap2:GetTagName(id, 14))
+		end
+	end
 
 	--[[for i = 1,10000 do
 		local k = 0

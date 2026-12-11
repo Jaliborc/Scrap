@@ -156,11 +156,12 @@ end
 function Frame.OnUpdate()
 	local held, id = GetCursorInfo()
 	local hasItem = held == 'item' and Frame.ItemsBox:IsMouseOver()
+	local locale = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 
 	if hasItem ~= Frame.ItemsBox.DropOverlay:IsShown() or hasItem and not GameTooltip:IsShown() then
 		if hasItem then
 			GameTooltip:SetOwner(Frame.ItemsBox, 'ANCHOR_CURSOR')
-			GameTooltip:SetText(format(L.SetItemTag, Scrap2:GetItemName(id), Scrap2.Tags[Frame.activeTag].name))
+			GameTooltip:SetText(format(locale.TagItem, Scrap2:GetItemName(id, 14), Scrap2.Tags[Frame.activeTag].name))
 			GameTooltip:Show()
 		end
 

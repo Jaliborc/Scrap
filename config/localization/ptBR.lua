@@ -1,20 +1,10 @@
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2_Config', 'ptBR')
 if not L then return end
 
-L.About = 'Por João L. Cardoso|nVersão |cffffffff%s|r | A limpar sacos desde |cffffffff2007|r'
+L.About = 'Por João L. Cardoso|nVersão |cffffffff%s|r | A limpar sacos desde 2007'
 L.AskQuestions = 'Faz perguntas e partilha ideias'
 L.ExternalLinks = 'Ligações externas'
 L.FAQ = 'Perguntas frequentes'
-L.JoinDiscord = 'Junta-te ao Discord'
-L.KeybindingsDescription = 'Define atalhos para etiquetar ou destruir objetos.'
-L.Monthly = 'Mensal'
-L.OneTime = 'Pagamento único'
-L.Patrons = 'Mecenas'
-L.ThankPatrons = 'Desenvolvo o Scrap por conta própria. Agradeço a todos os que me apoiam e me permitem continuar.'
-L.WelcomeDescription = 'Descobre como funciona o Scrap e altera as definições básicas.'
-L.WelcomeScreen = 'Ecrã de boas-vindas'
-L.Window = 'Janela'
-L.WindowDescription = 'Configura as ações automáticas, os filtros de objetos, as listas e as etiquetas.|n|cff808080Escreve |cffa0ff00/scrap|r para abrir a janela.|r'
 
 L.FAQs = {
 	'Como abro a janela do Scrap?',
@@ -28,7 +18,18 @@ L.FAQs = {
 	'Como altero os objetos que o Scrap etiqueta automaticamente?',
 	'Abre |cnPASSIVE_SPELL_FONT_COLOR:Filtros de objetos|r no canto superior direito da janela do Scrap. Escolhe uma etiqueta para cada categoria que pretendas filtrar. Usa os controlos deslizantes para ajustar o que conta como objeto de nível baixo.',
 	'Porque é que o Scrap não vendeu todas as minhas pilhas de sucata?',
-	'A |cnPASSIVE_SPELL_FONT_COLOR:venda segura|r limita cada venda a 12 pilhas para que o último lote caiba no separador |cnPASSIVE_SPELL_FONT_COLOR:Recomprar|r do comerciante. Clica novamente em |cnPASSIVE_SPELL_FONT_COLOR:Vender sucata|r para vender o lote seguinte. Para vender todas as pilhas de uma vez, clica com o botão direito na etiqueta |cnPASSIVE_SPELL_FONT_COLOR:Sucata|r na janela do Scrap e desativa a |cnPASSIVE_SPELL_FONT_COLOR:venda segura|r.',
+	'A |cnPASSIVE_SPELL_FONT_COLOR:venda segura|r limita cada venda a 12 pilhas para que o último lote caiba no separador |cnPASSIVE_SPELL_FONT_COLOR:Recomprar|r do comerciante. Clica novamente em |cnPASSIVE_SPELL_FONT_COLOR:Vender sucata|r para vender o lote seguinte. Para vender todas as pilhas elegíveis de uma vez, clica com o botão direito na etiqueta |cnPASSIVE_SPELL_FONT_COLOR:Comerciante|r na janela do Scrap e desativa a |cnPASSIVE_SPELL_FONT_COLOR:venda segura|r.',
 	'As etiquetas do Scrap não aparecem corretamente no Bagnon/Bagnonium.',
 	'Instala |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r para mostrar as etiquetas do Scrap nas janelas baseadas no BagBrother.'
 }
+
+L.JoinDiscord = 'Junta-te ao Discord'
+L.KeybindingsDescription = 'Define atalhos para etiquetar ou destruir objetos.'
+L.Monthly = 'Mensal'
+L.OneTime = 'Pagamento único'
+L.Patrons = 'Mecenas'
+L.ThankPatrons = 'Desenvolvo o Scrap por conta própria. Agradeço a todos os que me apoiam e me permitem continuar.'
+L.WelcomeDescription = 'Descobre como funciona o Scrap e altera as definições básicas.'
+L.WelcomeScreen = 'Ecrã de boas-vindas'
+L.Window = 'Janela'
+L.WindowDescription = 'Configura as ações automáticas, os filtros de objetos, as listas e as etiquetas.|n|cff808080Escreve |cffa0ff00/scrap|r para abrir a janela.|r'

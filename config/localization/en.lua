@@ -8,13 +8,6 @@ L.About = 'By João L. Cardoso|nVersion |cffffffff%s|r | Cleaning bags since 200
 L.AskQuestions = 'Ask questions and share ideas'
 L.ExternalLinks = 'External Links'
 L.FAQ = 'Frequently Asked Questions'
-L.JoinDiscord = 'Join the Discord'
-L.KeybindingsDescription = 'Set shortcuts for tagging or destroying items.'
-L.OneTime = 'One-Time'
-L.ThankPatrons = 'I develop Scrap on my own. Thank you to everyone whose support helps me be able to do it.'
-L.WelcomeDescription = 'Learn how Scrap works and change basic settings.'
-L.WelcomeScreen = 'Welcome Screen'
-L.WindowDescription = 'Configure automatic actions, item filters, lists and tags.|n|cff808080Type |cffa0ff00/scrap|r to open.|r'
 
 L.FAQs = {
 	'How do I open the Scrap window?',
@@ -32,3 +25,11 @@ L.FAQs = {
 	'The Scrap tags are not showing correctly in Bagnon/Bagnonium.',
 	'Install |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r to show Scrap tags in BagBrother-based frames.'
 }
+
+L.JoinDiscord = 'Join the Discord'
+L.KeybindingsDescription = 'Set shortcuts for tagging or destroying items.'
+L.OneTime = 'One-Time'
+L.ThankPatrons = 'I develop Scrap on my own. Thank you to everyone whose support helps me be able to do it.'
+L.WelcomeDescription = 'Learn how Scrap works and change basic settings.'
+L.WelcomeScreen = 'Welcome Screen'
+L.WindowDescription = 'Configure automatic actions, item filters, lists and tags.|n|cff808080Type |cffa0ff00/scrap|r to open.|r'

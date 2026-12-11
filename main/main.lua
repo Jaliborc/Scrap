@@ -87,7 +87,7 @@ function Scrap2:UseItems(tag, stats)
 end
 
 function Scrap2:PrintDifference(tag, before)
-	local markup = format('|cffffffff%s%s|r', tag.atlas and format('|A:%s:14:14|a', tag.atlas) or format('|T%s:14:14|t', tag.icon), tag.name)
+	local markup = format('|cffffffff%s|r', self:GetTagName(tag.id, 14, true))
 	local after = Scrap2:PreviewItems(tag.id)
 	local stacks = before.stacks - after.stacks
 	if stacks > 0 then
@@ -153,9 +153,22 @@ end
 
 --[[ Utils ]]--
 
-function Scrap2:GetItemName(id)
-	local name, _, quality = C.Item.GetItemInfo(id)
-	return name and format('|cnIQ%s:%s|r', quality, name)
+function Scrap2:GetItemName(id, size)
+	local name, _, quality, _, _, _, _, _, _, icon = C.Item.GetItemInfo(id)
+	if name then
+		local markup = size and icon and format('|T%s:%d:%d|t ', icon, size, size) or ''
+		return markup .. format('|cnIQ%s:%s|r', quality, name)
+	end
+end
+
+function Scrap2:GetTagName(id, size, noColor)
+	local tag = self.Tags[id]
+	if tag then
+		local name = noColor and tag.name or self:GetBrightColor(tag.color):WrapTextInColorCode(tag.name)
+		local icon = size and (tag.atlas and format('|A:%s:%d:%d|a ', tag.atlas, size,size) or tag.icon and format('|T%s:%d:%d|t ', tag.icon, size,size)) or ''
+		
+		return icon .. name
+	end
 end
 
 function Scrap2:GetBrightColor(color)

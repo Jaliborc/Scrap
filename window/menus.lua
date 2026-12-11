@@ -82,7 +82,7 @@ local function tagSwitch(row, key, incompatible)
 					end
 				end)
 
-				MenuTemplates.SetUtilityButtonTooltipText(option, color:WrapTextInColorCode(tag.name))
+				MenuTemplates.SetUtilityButtonTooltipText(option, Scrap2:GetTagName(id))
 				if (Scrap2.Filters[key] or 0) == tag.id then
 					selected(option, color)
 				end
@@ -181,7 +181,7 @@ function Menus:TagOptions(tag)
 			drop:CreateButton(EDIT, function() Scrap2.Frame.EditPopup:Display(tag) end)
 			drop:CreateButton(DELETE, function()
 				Sushi.Popup {
-					text = format(L.DeleteTag, tag.atlas, tag.name), button1 = OKAY, button2 = CANCEL,
+					text = format(L.DeleteTag, Scrap2:GetTagName(tag.id, 14)), button1 = OKAY, button2 = CANCEL,
 					OnAccept = function() Scrap2.Frame.EditPopup:SaveTag(tag.id, nil) end,
 					whileDead = 1, exclusive = 1, hideOnEscape = 1 }
 			end)

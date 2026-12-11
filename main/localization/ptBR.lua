@@ -1,10 +1,13 @@
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2', 'ptBR')
 if not L then return end
 
-L.AddItem = 'Atribuir %s a %s'
 L.Banked = 'Guardaste %d |4pilha:pilhas; de objetos em %s'
+L.ConfirmDestroy = 'O teu inventário está cheio. Queres destruir esta pilha no valor de %s?'
 L.GuildRepaired = 'A tua guilda reparou a tua armadura por %s'
-L.RemoveItem = 'Remover %s de %s'
+L.MissingAddon = 'Não foi possível encontrar o addon |cffffffff%s|r. Confirma que está instalado e ativo na lista de addons.'
 L.Repaired = 'Reparaste a tua armadura por %s'
 L.SellJunk = 'Vender sucata'
-L.SoldJunk = 'Vendeste %s por %s'
+L.SoldJunk = 'Vendeste as pilhas com a etiqueta %s por %s'
+L.TagBinding = 'Etiquetar  %s'
+L.TagItem = 'Atribuir %s a %s'
+L.UntagItem = 'Remover %s de %s'
