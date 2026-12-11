@@ -108,6 +108,7 @@ Sets.BaseList = {
 }
 
 Sets.Defaults = {
+	list = DEFAULT,
 	reagents = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE and 25 or 0,
 	warbound = 30,
 	gearLvl = 0.9,
@@ -133,13 +134,17 @@ function Sets:OnLoad()
 
 	Scrap2Character = self:SetDefaults(Scrap2Character or {}, self.Defaults)
 	Scrap2Account = self:SetDefaults(Scrap2Account or {}, {
-		tags = self.BaseTags,
-		list = self.BaseList
+		lists = {[DEFAULT] = {}},
+		tags = self.BaseTags
 	})
 
+	for _, list in pairs(Scrap2Account.lists) do
+		self:SetDefaults(list, self.BaseList)
+	end
+
 	Scrap2.Filters = Scrap2Character
+	Scrap2.List = Scrap2Account.lists[Scrap2.Filters.list]
 	Scrap2.Tags = Scrap2Account.tags
-    Scrap2.List = Scrap2Account.list
 
 	for id, tag in pairs(self.BaseTags) do
 		if tag.atlas or tag.icon then
@@ -155,9 +160,6 @@ function Sets:OnLoad()
 
 		Scrap2.List[k] = fastrandom(0,3) * 5
 	end]]--
-
-	C.AddOns.LoadAddOn('Scrap2_Config')
-	Scrap2.Welcome:Open()
 
 	--- migrate settings from Scrap1
 	for _, key in ipairs{GetBindingKey('SCRAP_TOGGLE')} do

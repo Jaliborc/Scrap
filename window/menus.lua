@@ -7,8 +7,8 @@ local Menus = Scrap2:NewModule('Menus', 'MutexDelay-1.0')
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
 local Sushi = LibStub('Sushi-3.3')
 
-local EDIT =  '|TInterface/Addons/Scrap2/art/t:14:14:0:0:32:32:0:32:0:32:255:209:0|t ' .. EDIT
-local DELETE = '|TInterface/Addons/Scrap2/art/bin:14|t ' .. DELETE
+local EDIT_ICON =  '|TInterface/Addons/Scrap2/art/t:14:14:0:0:32:32:0:32:0:32:255:209:0|t ' .. EDIT
+local DELETE_ICON = '|TInterface/Addons/Scrap2/art/bin:14|t ' .. DELETE
 local NONE = Menus.None
 
 
@@ -120,6 +120,21 @@ local function slider(parent, key)
 	return proxy
 end
 
+local function newList(source)
+	Sushi.Popup {
+		id = 'Scrap2_NewList', text = L.EnterListName, editBox = '', button1 = OKAY, button2 = CANCEL,
+		OnAccept = function(_, name)
+			local lists = Scrap2Account.lists
+			name = strtrim(name or '')
+			if name ~= '' and not lists[name] then
+				lists[name] = Menus:SetDefaults(source and Mixin({}, source) or {}, Scrap2.Settings.BaseList)
+			else
+				UIErrorsFrame:AddMessage(L.ListNameError, 1, 0.1, 0.1)
+			end
+		end
+	}
+end
+
 
 --[[ API ]]--
 
@@ -178,8 +193,8 @@ function Menus:TagOptions(tag)
 		elseif tag.type then
 			drop:CreateCheckbox(L.AutoDeposit, toggle(tag, 'auto'))
 		elseif tag.id >= Scrap2.CUSTOM_TAG_START then
-			drop:CreateButton(EDIT, function() Scrap2.Frame.EditPopup:Display(tag) end)
-			drop:CreateButton(DELETE, function()
+			drop:CreateButton(EDIT_ICON, function() Scrap2.Frame.EditPopup:Display(tag) end)
+			drop:CreateButton(DELETE_ICON, function()
 				Sushi.Popup {
 					text = format(L.DeleteTag, Scrap2:GetTagName(tag.id, 14)), button1 = OKAY, button2 = CANCEL,
 					OnAccept = function() Scrap2.Frame.EditPopup:SaveTag(tag.id, nil) end,
@@ -187,4 +202,52 @@ function Menus:TagOptions(tag)
 			end)
 		end
 	end
+end
+
+function Menus:ListManagement(drop)
+	drop:SetScrollMode(600)
+	drop:SetTag('Scrap2_ListManagement')
+	drop:CreateTitle(L.ItemList)
+
+	local lists = Scrap2Account.lists
+	local names = GetKeysArray(lists)
+	sort(names)
+
+	for _, name in ipairs(names) do
+		local isCurrent = Scrap2.List == lists[name]
+		local radio = drop:CreateRadio(name, function() return isCurrent end,
+			function()
+				if not isCurrent then
+					Scrap2Character.list = name
+					Scrap2.List = lists[name]
+
+					Menus:SendSignal('LIST_CHANGED')
+				end
+			end)
+
+		if not isCurrent then
+			radio:AddInitializer(function(radio, _, menu)
+				local del = MenuTemplates.AttachAutoHideCancelButton(radio)
+				del:SetPoint('RIGHT')
+				del:SetScript('OnClick', function()
+					Sushi.Popup {
+						text = L.ConfirmDelete:format(name), button1 = OKAY, button2 = CANCEL,
+						whileDead = 1, exclusive = 1, hideOnEscape = 1,
+						OnAccept = function() lists[name] = nil end
+					}
+
+					menu:Close()
+				end)
+
+				MenuUtil.HookTooltipScripts(del, function(tip)
+					GameTooltip_SetTitle(tip, DELETE)
+				end)
+			end)
+		end
+	end
+
+	drop:CreateDivider()
+	local new = drop:CreateButton(format('%s |cnPURE_GREEN_COLOR:%s|r', CreateAtlasMarkup('editmode-new-layout-plus'), L.NewList))
+	new:CreateButton(L.FreshList, function() newList() end)
+	new:CreateButton(L.CopyCurrent, function() newList(Scrap2.List) end)
 end
