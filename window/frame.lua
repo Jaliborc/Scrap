@@ -85,7 +85,7 @@ function Frame:OnLoad()
 	self.ItemsBox:SetScript('OnMouseDown', self.OnDropItem)
 	self.ItemsBox:SetScript('OnReceiveDrag', self.OnDropItem)
 	self.SearchBox:HookScript('OnTextChanged', self.OnSearchChanged)
-	self.OptionsWheel.tooltipTitle = 'Profiles'
+	self.OptionsWheel.tooltipTitle = L.Profiles
 	self.FiltersDropdown:SetupMenu(Scrap2.Menus.ItemFilters)
 	self.FiltersDropdown:SetText(L.ItemFilters)
 	self.NewTag:SetText(L.NewTag)

@@ -129,7 +129,7 @@ local function newList(source)
 			if name ~= '' and not lists[name] then
 				lists[name] = Menus:SetDefaults(source and Mixin({}, source) or {}, Scrap2.Settings.BaseList)
 			else
-				UIErrorsFrame:AddMessage(L.ListNameError, 1, 0.1, 0.1)
+				UIErrorsFrame:AddMessage(L.UniqueListNames, 1, 0.1, 0.1)
 			end
 		end
 	}
@@ -152,7 +152,7 @@ function Menus:ItemFilters(drop)
 	tagSwitch(lowLevel:CreateButton(OTHER), 'otherGear')
 	slider(lowLevel, 'gearLvl'):SetTooltip(function(tip)
 		GameTooltip_SetTitle(tip, L.ItemLevelThreshold)
-		GameTooltip_AddNormalLine(tip, L.EquipmentThreshold)
+		GameTooltip_AddNormalLine(tip, L.EquipmentThresholdTip)
 	end)
 
 	tagSwitch(drop:CreateButton(MOUNT_JOURNAL_FILTER_UNUSABLE), 'unusable', {25,30})
@@ -164,7 +164,7 @@ function Menus:ItemFilters(drop)
 	tagSwitch(drop:CreateButton(L.LowLevel), 'consumables', {10})
 	slider(drop, 'iLvl'):SetTooltip(function(tip)
 		GameTooltip_SetTitle(tip, L.ItemLevelThreshold)
-		GameTooltip_AddNormalLine(tip, L.ConsumableThreshold)
+		GameTooltip_AddNormalLine(tip, L.ConsumableThresholdTip)
 	end)
 
 	drop:CreateDivider()
@@ -248,6 +248,6 @@ function Menus:ListManagement(drop)
 
 	drop:CreateDivider()
 	local new = drop:CreateButton(format('%s |cnPURE_GREEN_COLOR:%s|r', CreateAtlasMarkup('editmode-new-layout-plus'), L.NewList))
-	new:CreateButton(L.FreshList, function() newList() end)
+	new:CreateButton(L.StartFresh, function() newList() end)
 	new:CreateButton(L.CopyCurrent, function() newList(Scrap2.List) end)
 end
