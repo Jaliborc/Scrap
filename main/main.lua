@@ -9,6 +9,7 @@ local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 
 local Scrap2 = LibStub('WildAddon-1.1'):NewAddon('Scrap2', Addon, 'StaleCheck-1.0', 'MutexDelay-1.0')
 Scrap2.NUM_BAGS = NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS
+Scrap2.CUSTOM_TAG_START = 1000
 
 
 --[[ Startup ]]--
@@ -64,6 +65,23 @@ function Scrap2:GetTagInfo(...)
 	return self.Tags[self:GetTag(...)]
 end
 
+function Scrap2:IterateTags()
+	local ids = {}
+	for id in pairs(self.Tags) do
+		ids[#ids+1] = id
+	end
+	table.sort(ids)
+
+	local index = 0
+	return function()
+		index = index + 1
+		local id = ids[index]
+		if id then
+			return id, self.Tags[id]
+		end
+	end
+end
+
 
 --[[ Inventory ]]--
 
@@ -91,7 +109,7 @@ function Scrap2:PrintDifference(tag, before)
 	local after = Scrap2:PreviewItems(tag.id)
 	local stacks = before.stacks - after.stacks
 	if stacks > 0 then
-		if tag.id ~= 1 then
+		if tag.id ~= 5 then
 			self:Print('LOOT', L.Banked:format(stacks, markup))
 		elseif not MerchantSellAllJunkButton then
 			self:Print('MONEY', L.SoldJunk:format(markup, GetMoneyString(before.price - after.price, true)))

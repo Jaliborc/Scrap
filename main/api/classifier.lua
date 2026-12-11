@@ -37,11 +37,11 @@ function Classifier:Run(id, location)
 
 	if class == MISC and bound then
 		if subclass == MOUNT then
-			return self:IsOwnedMount(id) and 1
+			return self:IsOwnedMount(id) and 5
 		elseif subclass == COMPANION then
-			return self:IsOwnedCompanion(id) and 1
+			return self:IsOwnedCompanion(id) and 5
 		elseif (C.ToyBox.GetToyInfo or nop)(id) then
-			return PlayerHasToy(id) and 1
+			return PlayerHasToy(id) and 5
 		end
 	end
 
@@ -60,10 +60,10 @@ function Classifier:Run(id, location)
 					return Scrap2.Filters.uncollected
 				elseif quality == POOR then
 					return valuable and bind ~= BIND_EQUIP and
-						(useless or level > SHOULDER_BREAKPOINT or (slot ~= 'INVTYPE_SHOULDER' and level > INTRO_BREAKPOINT)) and 1
+						(useless or level > SHOULDER_BREAKPOINT or (slot ~= 'INVTYPE_SHOULDER' and level > INTRO_BREAKPOINT)) and 5
 				elseif quality <= EPIC and not Search:BelongsToSet(id) then
 					if quality == COMMON then
-						return useless and 1
+						return useless and 5
 					elseif unusable then
 						return Scrap2.Filters.unusable
 					elseif lowLevel then
@@ -77,7 +77,7 @@ function Classifier:Run(id, location)
 	elseif class == CONSUMABLES then
 		return quality < EPIC and self:IsLowConsumable(level) and Scrap2.Filters.consumables
 	elseif quality == POOR then
-		return valuable and bindType ~= BIND_EQUIP and 1
+		return valuable and bindType ~= BIND_EQUIP and 5
 	end
 end
 

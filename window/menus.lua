@@ -62,7 +62,7 @@ local function tagSwitch(row, key, incompatible)
 			fill:SetParent(option)
 		end
 
-		for id, tag in pairs(Scrap2.Tags) do
+		for id, tag in Scrap2:IterateTags() do
 			if tag.enabled and not tContains(incompatible or NONE, tag.id) then
 				local color = Scrap2:GetBrightColor(tag.color)
 				local icon = tag.icon or tag.atlas or 'capacitance-general-workordercheckmark'
@@ -128,10 +128,10 @@ function Menus:ItemFilters(drop)
 	drop:CreateTitle(BAG_FILTER_EQUIPMENT)
 
 	local lowLevel = drop:CreateButton(L.LowLevel)
-	tagSwitch(lowLevel:CreateButton(ITEM_SOULBOUND), 'soulboundGear', {4,5})
+	tagSwitch(lowLevel:CreateButton(ITEM_SOULBOUND), 'soulboundGear', {25,30})
 
-	if Scrap2.Tags[5] then
-		tagSwitch(lowLevel:CreateButton(ITEM_ACCOUNTBOUND), 'warboundGear', {5})
+	if Scrap2.Tags[30] then
+		tagSwitch(lowLevel:CreateButton(ITEM_ACCOUNTBOUND), 'warboundGear', {30})
 	end
 	
 	tagSwitch(lowLevel:CreateButton(OTHER), 'otherGear')
@@ -140,13 +140,13 @@ function Menus:ItemFilters(drop)
 		GameTooltip_AddNormalLine(tip, L.EquipmentThreshold)
 	end)
 
-	tagSwitch(drop:CreateButton(MOUNT_JOURNAL_FILTER_UNUSABLE), 'unusable', {4,5})
+	tagSwitch(drop:CreateButton(MOUNT_JOURNAL_FILTER_UNUSABLE), 'unusable', {25,30})
 	tagSwitch(drop:CreateButton(FOLLOWERLIST_LABEL_UNCOLLECTED), 'uncollected')
 
 	drop:CreateDivider()
 	drop:CreateTitle(BAG_FILTER_CONSUMABLES)
 
-	tagSwitch(drop:CreateButton(L.LowLevel), 'consumables', {2})
+	tagSwitch(drop:CreateButton(L.LowLevel), 'consumables', {10})
 	slider(drop, 'iLvl'):SetTooltip(function(tip)
 		GameTooltip_SetTitle(tip, L.ItemLevelThreshold)
 		GameTooltip_AddNormalLine(tip, L.ConsumableThreshold)
@@ -155,10 +155,10 @@ function Menus:ItemFilters(drop)
 	drop:CreateDivider()
 	drop:CreateTitle(OTHER)
 
-	tagSwitch(drop:CreateButton(MINIMAP_TRACKING_VENDOR_REAGENT), 'reagents', {2})
+	tagSwitch(drop:CreateButton(MINIMAP_TRACKING_VENDOR_REAGENT), 'reagents', {10})
 
-	if Scrap2.Tags[5] then
-		tagSwitch(drop:CreateButton(ITEM_ACCOUNTBOUND), 'warbound', {2,5})
+	if Scrap2.Tags[30] then
+		tagSwitch(drop:CreateButton(ITEM_ACCOUNTBOUND), 'warbound', {10,30})
 	end
 end
 
@@ -171,13 +171,13 @@ function Menus:TagOptions(tag)
 		drop:CreateCheckbox(L.Glow, toggle(tag, 'glow')):CreateColorSwatch(COLOR, colorpicker(tag.color))
 		drop:QueueDivider()
 
-		if tag.id == 1 then
+		if tag.id == 5 then
 			drop:CreateCheckbox(L.AutoSell, toggle(tag, 'auto')):CreateCheckbox(L.SafeSell, toggle(tag, 'safe'))
 			drop:CreateCheckbox(L.AutoRepair, toggle(tag, 'repair')):CreateCheckbox(L.UseGuildFunds, toggle(tag, 'guildRepair'))
 			drop:CreateCheckbox(L.CleanupPrompts, toggle(tag, 'autoClean'))
-		elseif tag.id >= 4 and tag.id <= 6 then
+		elseif tag.type then
 			drop:CreateCheckbox(L.AutoDeposit, toggle(tag, 'auto'))
-		elseif tag.id >= 50 then
+		elseif tag.id >= Scrap2.CUSTOM_TAG_START then
 			drop:CreateButton(EDIT, function() Scrap2.Frame.EditPopup:Display(tag) end)
 			drop:CreateButton(DELETE, function()
 				Sushi.Popup {

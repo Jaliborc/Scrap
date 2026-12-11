@@ -65,7 +65,7 @@ function Frame:OnLoad()
 		button.id = id
 	end)
 
-	self.searchCondition, self.activeTag = self.Yup, 1
+	self.searchCondition, self.activeTag = self.Yup, 5
 	self.Container, self.Tab = Scrap2Container, Scrap2.MerchantTab
 	self.ItemsPriority = TableUtil.CreatePriorityTable(function(a,b)
 		if a.quality ~= b.quality then
@@ -186,7 +186,7 @@ end
 
 function Frame:UpdateTags()
 	local enabled, disabled = {}, {}
-	for _, tag in pairs(Scrap2.Tags) do
+	for _, tag in Scrap2:IterateTags() do
 		tinsert(tag.enabled and enabled or disabled, tag)
 	end
 

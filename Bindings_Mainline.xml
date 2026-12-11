@@ -5,23 +5,26 @@
 	<Binding name="SCRAP_PICKER" category="Scrap2">
 		Scrap2.Picker:Open()
 	</Binding>
-	<Binding name="SCRAP_TAG_1" category="Scrap2">
-		Scrap2.Picker:Toggle(1)
-	</Binding>
-	<Binding name="SCRAP_TAG_2" category="Scrap2">
-		Scrap2.Picker:Toggle(2)
-	</Binding>
-	<Binding name="SCRAP_TAG_4" category="Scrap2">
-		Scrap2.Picker:Toggle(4)
-	</Binding>
 	<Binding name="SCRAP_TAG_5" category="Scrap2">
 		Scrap2.Picker:Toggle(5)
 	</Binding>
-	<Binding name="SCRAP_TAG_6" category="Scrap2">
-		Scrap2.Picker:Toggle(6)
+	<Binding name="SCRAP_TAG_10" category="Scrap2">
+		Scrap2.Picker:Toggle(10)
+	</Binding>
+	<Binding name="SCRAP_TAG_15" category="Scrap2">
+		Scrap2.Picker:Toggle(15)
+	</Binding>
+	<Binding name="SCRAP_TAG_25" category="Scrap2">
+		Scrap2.Picker:Toggle(25)
+	</Binding>
+	<Binding name="SCRAP_TAG_30" category="Scrap2">
+		Scrap2.Picker:Toggle(30)
+	</Binding>
+	<Binding name="SCRAP_TAG_35" category="Scrap2">
+		Scrap2.Picker:Toggle(35)
 	</Binding>
 	<Binding name="SCRAP_DESTROY_ONE" category="Scrap2"></Binding>
 	<Binding name="SCRAP_TOGGLE" hidden="true">
-		Scrap2.Picker:Toggle(1)
+		Scrap2.Picker:Toggle(5)
 	</Binding>
 </Bindings>

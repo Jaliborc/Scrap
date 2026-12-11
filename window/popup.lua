@@ -46,7 +46,7 @@ function Popup:SaveTag(id, tag)
 end
 
 function Popup:NextAvailableID()
-	local id = 50
+	local id = Scrap2.CUSTOM_TAG_START
 	while Scrap2.Tags[id] do
 		id = id + 1
 	end

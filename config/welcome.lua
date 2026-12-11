@@ -60,13 +60,13 @@ end
 --[[ Pages ]]--
 
 function Welcome:SettingsPage(group)
-	local merchant, bank, warband, guild = Scrap2.Tags[1], Scrap2.Tags[4], Scrap2.Tags[5], Scrap2.Tags[6]
+	local merchant, bank, warband, guild = Scrap2.Tags[5], Scrap2.Tags[25], Scrap2.Tags[30], Scrap2.Tags[35]
 	group:Add('Group')
 	     :SetFlow('HORIZONTAL', 'BOTH')
 	     :SetKeys {centerX = true}
 	     :SetChildren(function(group)
 			self:Column(group, L.WelcomeAtMerchant, function(section)
-				local tagName = Scrap2:GetTagName(1, 14)
+				local tagName = Scrap2:GetTagName(5, 14)
 				self:Check(section, merchant, 'auto', L.WelcomeAutoSell, L.WelcomeAutoSellTip:format(tagName), merchant.icon)
 				self:Check(section, merchant, 'safe', L.WelcomeSafeSell, L.WelcomeSafeSellTip:format(tagName)):SetSmall(true):SetKeys {left = 30}
 				self:Check(section, merchant, 'repair', L.WelcomeAutoRepair, L.WelcomeAutoRepairTip, 'repair')
@@ -74,13 +74,13 @@ function Welcome:SettingsPage(group)
 			end)
 
 			self:Column(group, L.WelcomeAtBank, function(section)
-				self:Check(section, bank, 'auto', L.WelcomeAutoBank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(4, 14), L.WelcomeCharacterBank), bank.icon)
+				self:Check(section, bank, 'auto', L.WelcomeAutoBank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(25, 14), L.WelcomeCharacterBank), bank.icon)
 
 				if warband then
-					self:Check(section, warband, 'auto', L.WelcomeAutoWarbank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(5, 14), L.WelcomeWarbandBank), warband.atlas)
+					self:Check(section, warband, 'auto', L.WelcomeAutoWarbank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(30, 14), L.WelcomeWarbandBank), warband.atlas)
 				end
 				if guild then
-					self:Check(section, guild, 'auto', L.WelcomeAutoGuildBank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(6, 14), L.WelcomeGuildBank), guild.icon)
+					self:Check(section, guild, 'auto', L.WelcomeAutoGuildBank, L.WelcomeAutoDepositTip:format(Scrap2:GetTagName(35, 14), L.WelcomeGuildBank), guild.icon)
 				end
 			end)
 		end, true)
@@ -98,7 +98,7 @@ end
 function Welcome:TaggingPage(group)
 	self:VideoColumns(group, function(text)
 		self:Instruction(text, L.WelcomeTryKeybinding, L.WelcomeTryKeybindingText)
-		self:Instruction(text, L.WelcomeDropItem, L.WelcomeDropItemText:format(Scrap2:GetTagName(1, 14), Scrap2:GetTagName(4, 14)), 12)
+		self:Instruction(text, L.WelcomeDropItem, L.WelcomeDropItemText:format(Scrap2:GetTagName(5, 14), Scrap2:GetTagName(25, 14)), 12)
 	end, WINDOW_FLIPBOOK, 200)
 
 	group:Add('Header', KEY_BINDINGS, GameFontNormalLarge):SetKeys {top = 20, bottom = 18, left = 30}

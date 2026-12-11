@@ -18,7 +18,7 @@ function Buttons:OnLoad()
 	if BankPanel and BankPanel.AutoDepositFrame then
 		function BankPanel.AutoDepositFrame:SetEnabled()
 			local isWarband = self.DepositButton:GetActiveBankType() == Enum.BankType.Account
-			Buttons:Setup(self.DepositButton, isWarband and 5 or 4)
+			Buttons:Setup(self.DepositButton, isWarband and 30 or 25)
 			
 			self.IncludeReagentsCheckbox:Hide()
 			self.DepositButton:SetText(isWarband and DEPOSIT_WARBAND or DEPOSIT_BANK)
@@ -36,7 +36,7 @@ function Buttons:OnLoad()
 			deposit:SetPoint('TOPRIGHT', -50,-40)
 		end
 
-		self:Setup(deposit, 4, function(active)
+		self:Setup(deposit, 25, function(active)
 			deposit.icon:SetDesaturated(not active)
 		end)
 	end
@@ -47,7 +47,7 @@ function Buttons:OnLoad()
 		deposit:SetPoint('BOTTOMLEFT', 10,30)
 		deposit:SetSize(150, 21)
 
-		self:Setup(deposit, 6)
+		self:Setup(deposit, 35)
 	end)
 
 	-- merchant 
@@ -98,7 +98,7 @@ function Buttons:OnLoad()
 
 	self:RegisterEvent('BAG_UPDATE_DELAYED', 'UpdateAll')
 	self:RegisterSignal('LIST_CHANGED', 'UpdateAll')
-	self:Setup(button, 1, function(active)
+	self:Setup(button, 5, function(active)
 		button.Icon:SetDesaturated(not active)
 		button.Art:SetDesaturated(not active)
 	end)
@@ -149,7 +149,7 @@ function Buttons:OnEnter()
 	local stats = Scrap2:PreviewItems(tag.id)
 
 	tip:SetOwner(self, 'ANCHOR_RIGHT')
-	tip:SetText(tag.id == 1 and L.SellJunk or GUILDCONTROL_DEPOSIT_ITEMS)
+	tip:SetText(tag.id == 5 and L.SellJunk or GUILDCONTROL_DEPOSIT_ITEMS)
 
 	if held == 'item' or stats.stacks > 0 then
 		if held == 'item' then
@@ -161,7 +161,7 @@ function Buttons:OnEnter()
 				tip:AddDoubleLine(_G['ITEM_QUALITY' .. i .. '_DESC'], FormatLargeNumber(count), r,g,b, r,g,b)
 			end
 
-			if tag.id == 1 and stats.price > 0 then
+			if tag.id == 5 and stats.price > 0 then
 				tip:AddLine(GetMoneyString(stats.price, true), 1,1,1)
 			end
 		end

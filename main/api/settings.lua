@@ -12,18 +12,19 @@ local C = LibStub('C_Everywhere')
 
 Sets.BaseTags = {
 	[0] = {name = NONE, color = {1,1,1,0}, enabled = true},
-	[1] = {name = MERCHANT, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, enabled = true},
-	[2] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, event = 'SKILL_LINES_CHANGED', callback = function(tag) tag.enabled = Sets:IsPlayerEnchanter() end},
-	[3] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, enabled = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE},
-	[4] = {name = BANK, icon = 'Interface/Addons/Scrap2/art/crate', color = {0.45, 0.32, 0.15}, type = 0, enabled = true}
+	[5] = {name = MERCHANT, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, enabled = true},
+	[10] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, event = 'SKILL_LINES_CHANGED', callback = function(tag) tag.enabled = Sets:IsPlayerEnchanter() end},
+	[15] = {name = AUCTIONS, icon = 'Interface/Addons/Scrap2/art/tag', color = {0, 0.54, 0.84}, enabled = true},
+	[20] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, enabled = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE},
+	[25] = {name = BANK, icon = 'Interface/Addons/Scrap2/art/crate', color = {0.45, 0.32, 0.15}, type = 0, enabled = true}
 }
 
 if WOW_PROJECT_ID == WOW_PROJECT_MAINLINE then
-	Sets.BaseTags[5] = {name = ACCOUNT_QUEST_LABEL, atlas = 'warbands-icon', color = {0.45, 0.32, 0.15}, type = 2, enabled = true}
+	Sets.BaseTags[30] = {name = ACCOUNT_QUEST_LABEL, atlas = 'warbands-icon', color = {0.45, 0.32, 0.15}, type = 2, enabled = true}
 end
 
 if GuildBankFrame_LoadUI then
-	Sets.BaseTags[6] = {name = GUILD, icon = 'Interface/Addons/Scrap2/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1,
+	Sets.BaseTags[35] = {name = GUILD, icon = 'Interface/Addons/Scrap2/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1,
 	                    event = 'PLAYER_GUILD_UPDATE', callback = function(tag) tag.enabled = C.GuildInfo.IsGuildOfficer() end}
 end
 
@@ -107,8 +108,8 @@ Sets.BaseList = {
 }
 
 Sets.Defaults = {
-	reagents = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE and 4 or 0,
-	warbound = 5,
+	reagents = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE and 25 or 0,
+	warbound = 30,
 	gearLvl = 0.9,
 	iLvl = 0.9
 }
@@ -152,15 +153,15 @@ function Sets:OnLoad()
 			k = fastrandom(1, 50000)
 		end
 
-		Scrap2.List[k] = fastrandom(0,3)
+		Scrap2.List[k] = fastrandom(0,3) * 5
 	end]]--
 
 	C.AddOns.LoadAddOn('Scrap2_Config')
 	Scrap2.Welcome:Open()
 
-	--- upgrade settings from Scrap1
+	--- migrate settings from Scrap1
 	for _, key in ipairs{GetBindingKey('SCRAP_TOGGLE')} do
-		if SetBinding(key, 'SCRAP_TAG_1') then
+		if SetBinding(key, 'SCRAP_TAG_5') then
 			return SaveBindings(GetCurrentBindingSet())
 		end
 	end

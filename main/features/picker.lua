@@ -14,7 +14,7 @@ function Picker:Open()
 			drop:CreateTitle(Scrap2:GetItemName(id))
 
 			local suffix = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC and '   ' or ''
-			for i, tag in pairs(Scrap2.Tags) do
+			for i, tag in Scrap2:IterateTags() do
 				if tag.enabled then
 					drop:CreateRadio(tag.name .. suffix, function() return Scrap2:GetTag(id) == i end, function() Scrap2:SetTag(id, i) end)
 						:AddInitializer(self:Initializer(tag))

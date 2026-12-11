@@ -20,27 +20,27 @@ function Automation:OnLoad()
 end
 
 function Automation:MERCHANT_SHOW()
-	self:Run(1)
+	self:Run(5)
 	self:Repair()
 end
 
 function Automation:BANKFRAME_OPENED()
 	if C.Bank.CanUseBank(Enum.BankType.Character) then
-		self:Run(4)
+		self:Run(25)
 	end
 	if C.Bank.CanUseBank(Enum.BankType.Account) then
-		self:Run(5)
+		self:Run(30)
 	end
 end
 
 function Automation:PLAYER_INTERACTION_MANAGER_FRAME_SHOW(npc)
 	if npc == Enum.PlayerInteractionType.GuildBanker then
-		self:ContinueOn('GUILDBANKBAGSLOTS_CHANGED', 'Run', 6)
+		self:ContinueOn('GUILDBANKBAGSLOTS_CHANGED', 'Run', 35)
 	end
 end
 
 function Automation:BAG_UPDATE_DELAYED()
-	local merchant = Scrap2.Tags[1]
+	local merchant = Scrap2.Tags[5]
 	if merchant.enabled and merchant.autoClean then
 		self:Clean()
 	end
@@ -58,7 +58,7 @@ end
 
 function Automation:Repair()
 	local cost = GetRepairAllCost()
-	local merchant = Scrap2.Tags[1]
+	local merchant = Scrap2.Tags[5]
 	if cost > 0 and merchant.enabled and merchant.repair then
 		local allowance = GetGuildBankWithdrawMoney() or -1
 		local canGuild = CanGuildBankRepair and CanGuildBankRepair() and not GetGuildInfoText():find('%[noautorepair%]')
@@ -75,7 +75,7 @@ function Automation:Clean()
 	if self:HasInventorySpace() then
 		Sushi.Popup:Cancel('Scrap2_Clean')
 	elseif not Sushi.Popup:GetActive('Scrap2_Clean') then
-		local cheapest = Scrap2:FindCheapest(1)
+		local cheapest = Scrap2:FindCheapest(5)
 		if cheapest.hyperlink then
 			Sushi.Popup {
 				id = 'Scrap2_Clean',
@@ -85,7 +85,7 @@ function Automation:Clean()
 				OnAccept = function()
 					local item = C.Container.GetContainerItemInfo(cheapest.bag, cheapest.slot)
 					local same = item and not item.isLocked and item.hyperlink == cheapest.hyperlink and item.stackCount == cheapest.stackCount
-					if same and Scrap2.Tags[1].autoClean and Scrap2:GetTag(item.itemID) == 1 and not self:HasInventorySpace() and not GetCursorInfo() then
+					if same and Scrap2.Tags[5].autoClean and Scrap2:GetTag(item.itemID) == 5 and not self:HasInventorySpace() and not GetCursorInfo() then
 						C.Container.PickupContainerItem(cheapest.bag, cheapest.slot)
 						DeleteCursorItem()
 					end
