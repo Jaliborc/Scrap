@@ -80,7 +80,7 @@ function Frame:OnLoad()
 
 	self:SetScript('OnShow', self.OnShow)
 	self:SetScript('OnUpdate', self.OnUpdate)
-	self:SetScript('OnHide', self.UnregisterAll)
+	self:SetScript('OnHide', self.OnHide)
 	self.ItemsBox:SetScript('OnLeave', GameTooltip_Hide)
 	self.ItemsBox:SetScript('OnMouseDown', self.OnDropItem)
 	self.ItemsBox:SetScript('OnReceiveDrag', self.OnDropItem)
@@ -102,7 +102,6 @@ end
 function Frame:Toggle()
 	if not MerchantFrame:IsShown() or Scrap2.MerchantTab:IsEnabled() then
 		if self:IsVisible() then
-			PlaySound(SOUNDKIT.IG_CHARACTER_INFO_CLOSE)
 			HideUIPanel(self.Container)
 		else
 			PlaySound(SOUNDKIT.IG_CHARACTER_INFO_OPEN)
@@ -124,6 +123,13 @@ function Frame:OnShow()
 	self:RegisterSignal('LIST_CHANGED', 'UpdateItems')
 	self:RegisterSignal('TAGS_CHANGED', 'UpdateTags')
 	self:UpdateTags()
+end
+
+function Frame:OnHide()
+	self:UnregisterAll()
+	if self:GetParent() == self.Container then
+		PlaySound(SOUNDKIT.IG_CHARACTER_INFO_CLOSE)
+	end
 end
 
 

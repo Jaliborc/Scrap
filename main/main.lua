@@ -36,11 +36,16 @@ end
 function Scrap2:ToggleWindow()
 	if MerchantFrame:IsShown() then
 		self.MerchantTab:Select()
-	elseif AddOnUtil.LoadAddOn('Scrap2_Window') then
+	elseif self:LoadWindow() then
 		self.Frame:Toggle()
-	else
-		self:Print('SYSTEM', L.MissingAddon:format('Scrap Window'))
 	end
+end
+
+function Scrap2:LoadWindow()
+	if not AddOnUtil.LoadAddOn('Scrap2_Window') then
+		return self:Print('SYSTEM', L.MissingAddon:format('Scrap Window'))
+	end
+	return true
 end
 
 
@@ -185,7 +190,7 @@ function Scrap2:GetTagName(id, size, noColor)
 		local name = noColor and tag.name or self:GetBrightColor(tag.color):WrapTextInColorCode(tag.name)
 		local icon = size and (tag.atlas and format('|A:%s:%d:%d|a ', tag.atlas, size,size) or tag.icon and format('|T%s:%d:%d|t ', tag.icon, size,size)) or ''
 		
-		return icon .. name
+		return '|W' .. icon .. name .. '|w'
 	end
 end
 

@@ -16,7 +16,9 @@ local WINDOW_FLIPBOOK = {
 --[[ Display ]]--
 
 function Welcome:Open()
-	if not self:GetTutorials() then
+	if not Scrap2:LoadWindow() then
+		return
+	elseif not self:GetTutorials() then
 		self:RegisterTutorials {
 			savedvariable = {}, key = 'page', flat = true,
 			onShow = function(tutorial, index)
@@ -42,36 +44,36 @@ function Welcome:Open()
 end
 
 function Welcome:ShowWindow(page)
-	if not (Scrap2.Frame and Scrap2.Frame:IsVisible()) then
+	if not Scrap2.Frame:IsVisible() then
 		Scrap2:ToggleWindow()
 	end
 
-	if Scrap2.Frame then
-		local space = UIParent:GetWidth() - Scrap2.Frame:GetRight()
-		local flip = space < page.frame:GetWidth() + 46 and Scrap2.Frame:GetLeft() > space
+	local space = UIParent:GetWidth() - Scrap2.Frame:GetRight()
+	local flip = space < page.frame:GetWidth() + 46 and Scrap2.Frame:GetLeft() > space
 
-		page.anchor = Scrap2.Frame
-		page.point, page.relPoint, page.x = unpack(flip
-			and { 'TOPRIGHT', 'TOPLEFT', -12 }
-			or  { 'TOPLEFT',  'TOPRIGHT', 12 })
-	end
+	page.anchor = Scrap2.Frame
+	page.point, page.relPoint, page.x = unpack(flip
+		and { 'TOPRIGHT', 'TOPLEFT', -12 }
+		or  { 'TOPLEFT',  'TOPRIGHT', 12 })
 end
 
 
 --[[ Pages ]]--
 
 function Welcome:SettingsPage(group)
+	local l = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
 	local merchant, bank, warband, guild = Scrap2.Tags[5], Scrap2.Tags[25], Scrap2.Tags[30], Scrap2.Tags[35]
+
 	group:Add('Group')
 	     :SetFlow('HORIZONTAL', 'BOTH')
 	     :SetKeys {centerX = true}
 	     :SetChildren(function(group)
 			self:Column(group, L.Merchant, function(section)
 				local tagName = Scrap2:GetTagName(5, 14)
-				self:Check(section, merchant, 'auto', L.AutoSell, L.AutoSellTip:format(tagName), merchant.icon)
-				self:Check(section, merchant, 'safe', L.SafeSell, L.SafeSellTip:format(tagName)):SetSmall(true):SetKeys {left = 30}
-				self:Check(section, merchant, 'repair', L.AutoRepair, L.AutoRepairTip, 'repair')
-				self:Check(section, merchant, 'autoClean', L.CleanupPrompts, L.CleanupPromptsTip:format(tagName), 'gmchat-icon-alert')
+				self:Check(section, merchant, 'auto', l.AutoSell, L.AutoSellTip:format(tagName), merchant.icon)
+				self:Check(section, merchant, 'safe', l.SafeSell, l.SafeSellTip:format(tagName)):SetSmall(true):SetKeys {left = 30}
+				self:Check(section, merchant, 'repair', l.AutoRepair, L.AutoRepairTip, 'repair')
+				self:Check(section, merchant, 'autoClean', l.CleanupPrompts, l.CleanupPromptsTip:format(tagName), 'gmchat-icon-alert')
 			end)
 
 			self:Column(group, L.Bank, function(section)

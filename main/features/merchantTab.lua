@@ -8,7 +8,7 @@ local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local W,H = MerchantFrame:GetSize()
 
 function Tab:OnSelect()
-	if AddOnUtil.LoadAddOn('Scrap2_Window') then
+	if Scrap2:LoadWindow() then
 		Scrap2.Frame:Anchor(MerchantFrame)
 		Scrap2.Frame:SetFrameLevel(600)
 		HideUIPanel(Scrap2.Frame.Container)
@@ -16,8 +16,6 @@ function Tab:OnSelect()
 		MerchantFrame.CloseButton:SetFrameLevel(610)
 		MerchantFrame:SetSize(Scrap2.Frame:GetSize())
 		UpdateUIPanelPositions(MerchantFrame)
-	else
-		self:Print('SYSTEM', L.MissingAddon:format('Scrap Window'))
 	end
 end
 

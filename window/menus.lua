@@ -26,6 +26,14 @@ local function toggle(table, key)
 		signal(function() table[key] = not table[key] end)
 end
 
+local function checkbox(parent, tag, key, label, tooltip)
+	local option = parent:CreateCheckbox(label, toggle(tag, key))
+	option:SetTooltip(function(tip)
+		GameTooltip_SetTitle(tip, label)
+		GameTooltip_AddNormalLine(tip, tooltip)
+	end)
+end
+
 local function colorpicker(color)
 	local r,g,b,a = ColorMixin.GetRGBA(color)
 	local info = {
@@ -187,9 +195,12 @@ function Menus:TagOptions(tag)
 		drop:QueueDivider()
 
 		if tag.id == 5 then
-			drop:CreateCheckbox(L.AutoSell, toggle(tag, 'auto')):CreateCheckbox(L.SafeSell, toggle(tag, 'safe'))
-			drop:CreateCheckbox(L.AutoRepair, toggle(tag, 'repair')):CreateCheckbox(L.UseGuildFunds, toggle(tag, 'guildRepair'))
-			drop:CreateCheckbox(L.CleanupPrompts, toggle(tag, 'autoClean'))
+			local name = Scrap2:GetTagName(tag.id, 14)
+			local sell = drop:CreateCheckbox(L.AutoSell, toggle(tag, 'auto'))
+			checkbox(sell, tag, 'safe', L.SafeSell, L.SafeSellTip:format(name))
+			local repair = drop:CreateCheckbox(L.AutoRepair, toggle(tag, 'repair'))
+			checkbox(repair, tag, 'guildRepair', L.UseGuildFunds, L.UseGuildFundsTip)
+			checkbox(drop, tag, 'autoClean', L.CleanupPrompts, L.CleanupPromptsTip:format(name))
 		elseif tag.type then
 			drop:CreateCheckbox(L.AutoDeposit, toggle(tag, 'auto'))
 		elseif tag.id >= Scrap2.CUSTOM_TAG_START then
