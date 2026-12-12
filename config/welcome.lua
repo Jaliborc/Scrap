@@ -66,7 +66,7 @@ function Welcome:SettingsPage(group)
 
 	group:Add('Group')
 	     :SetFlow('HORIZONTAL', 'BOTH')
-	     :SetKeys {centerX = true}
+	     :SetKeys {centerX = true, bottom = -20}
 	     :SetChildren(function(group)
 			self:Column(group, L.Merchant, function(section)
 				local tagName = Scrap2:GetTagName(5, 14)
@@ -122,7 +122,7 @@ function Welcome:CreatePage(title, subtitle, populate, width)
 	group:SetWidth(width)
 	group:SetKeys {width = 1}
 	group:SetChildren(function(group)
-		group:Add('Header', title, GameFontHighlightHuge, 6):SetJustifyH('CENTER'):SetKeys{top = -14}
+		group:Add('Header', title, GameFontHighlightHuge, 6):SetJustifyH('CENTER'):SetKeys{top = 10}
 		group:Add('Header', subtitle, ObjectiveFont):SetJustifyH('CENTER'):SetKeys{top = 10, bottom = 10}
 		populate(self, group)
 	end)
