@@ -69,7 +69,12 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap/art/scrap-small:1
 		 :SetChildren(function(group)
 			for _, tier in ipairs(PATRONS) do
 				for _, name in ipairs(tier.people) do
-					group:Add('OnyxButton', name, tier.title == 'Jenkins'):SetTooltip('|cffffffff' .. tier.title .. '|r').width = 0.33
+					group:Add('OnyxButton', name, tier.title == 'Jenkins')
+					     :SetTooltip('|cffffffff' .. tier.title .. '|r'):SetKeys{width = 0.33}
+						 :SetCall('OnClick', function()
+							PlaySoundFile(tier.title == 'Jenkins' and 1033758 or 0)
+							PlaySound(74702)
+						 end)
 				end
 			end
 		 end)
