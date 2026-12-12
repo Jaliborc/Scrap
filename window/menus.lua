@@ -71,7 +71,7 @@ local function tagSwitch(row, key, incompatible)
 		end
 
 		for id, tag in Scrap2:IterateTags() do
-			if tag.enabled and not tContains(incompatible or NONE, tag.id) then
+			if Scrap2.Filters[id] and not tContains(incompatible or NONE, tag.id) then
 				local color = Scrap2:GetBrightColor(tag.color)
 				local icon = tag.icon or tag.atlas or 'capacitance-general-workordercheckmark'
 

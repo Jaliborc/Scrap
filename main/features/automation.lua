@@ -40,8 +40,7 @@ function Automation:PLAYER_INTERACTION_MANAGER_FRAME_SHOW(npc)
 end
 
 function Automation:BAG_UPDATE_DELAYED()
-	local merchant = Scrap2.Tags[5]
-	if merchant.enabled and merchant.autoClean then
+	if Scrap2.Filters[5] and Scrap2.Tags[5].autoClean then
 		self:Clean()
 	end
 end
@@ -50,16 +49,15 @@ end
 --[[ API ]]--
 
 function Automation:Run(tag)
-	local tag = Scrap2.Tags[tag]
-	if tag and tag.enabled and tag.auto then
-		Scrap2:UseItems(tag.id)
+	if Scrap2:IsTagEnabled(tag) and Scrap2.Tags[tag].auto then
+		Scrap2:UseItems(tag)
 	end
 end
 
 function Automation:Repair()
 	local cost = GetRepairAllCost()
 	local merchant = Scrap2.Tags[5]
-	if cost > 0 and merchant.enabled and merchant.repair then
+	if cost > 0 and Scrap2.Filters[5] and merchant.repair then
 		local allowance = GetGuildBankWithdrawMoney() or -1
 		local canGuild = CanGuildBankRepair and CanGuildBankRepair() and not GetGuildInfoText():find('%[noautorepair%]')
 		local useGuild = canGuild and (allowance < 0 or allowance >= cost) and merchant.guildRepair

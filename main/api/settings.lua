@@ -13,7 +13,7 @@ local C = LibStub('C_Everywhere')
 Sets.BaseTags = {
 	[0] = {name = NONE, color = {1,1,1,0}, enabled = true},
 	[5] = {name = MERCHANT, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, enabled = true},
-	[10] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, event = 'SKILL_LINES_CHANGED', callback = function(tag) tag.enabled = Sets:IsPlayerEnchanter() end},
+	[10] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, event = 'SKILL_LINES_CHANGED', enabled = function() return Sets:IsPlayerEnchanter() end},
 	[15] = {name = AUCTIONS, icon = 'Interface/Addons/Scrap2/art/tag', color = {0, 0.54, 0.84}, enabled = true},
 	[20] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, enabled = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE},
 	[25] = {name = BANK, icon = 'Interface/Addons/Scrap2/art/crate', color = {0.45, 0.32, 0.15}, type = 0, enabled = true}
@@ -25,7 +25,7 @@ end
 
 if GuildBankFrame_LoadUI then
 	Sets.BaseTags[35] = {name = GUILD, icon = 'Interface/Addons/Scrap2/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1,
-	                    event = 'PLAYER_GUILD_UPDATE', callback = function(tag) tag.enabled = C.GuildInfo.IsGuildOfficer() end}
+	                     event = 'PLAYER_GUILD_UPDATE', enabled = C.GuildInfo.IsGuildOfficer}
 end
 
 Sets.BaseList = {
@@ -127,8 +127,11 @@ function Sets:OnLoad()
 		tag.limit = tag.limit or math.huge
 
 		if tag.event then
-			self:RegisterEvent(tag.event, function() tag:callback() end)
-			tag:callback()
+			local updater = function() self.Defaults[tag.id] = tag:enabled() end
+			self:RegisterEvent(tag.event, updater)
+			updater()
+		else
+			self.Defaults[tag.id] = tag.enabled
 		end
 	end
 
@@ -138,13 +141,13 @@ function Sets:OnLoad()
 		tags = self.BaseTags
 	})
 
-	for _, list in pairs(Scrap2Account.lists) do
-		self:SetDefaults(list, self.BaseList)
-	end
-
 	Scrap2.Filters = Scrap2Character
 	Scrap2.List = Scrap2Account.lists[Scrap2.Filters.list]
 	Scrap2.Tags = Scrap2Account.tags
+
+	for _, list in pairs(Scrap2Account.lists) do
+		self:SetDefaults(list, self.BaseList)
+	end
 
 	for id, tag in pairs(self.BaseTags) do
 		if tag.atlas or tag.icon then
@@ -172,8 +175,7 @@ end
 function Sets:IsPlayerEnchanter()
 	for i, profession in ipairs{ GetProfessions() } do
 		local lineID = profession and select(7, GetProfessionInfo(profession))
-		local info = lineID and C.TradeSkillUI.GetProfessionInfoBySkillLineID(lineID)
-		if info and info.profession == Enum.Profession.Enchanting then
+		if lineID == 333 then
 			return true
 		end
 	end

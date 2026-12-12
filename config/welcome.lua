@@ -151,12 +151,12 @@ end
 
 function Welcome:Check(group, tag, key, label, tooltip, art)
 	return (art and group:Add('IconCheck', art, label, 20,20) or group:Add('Check', label))
-		:SetChecked(tag[key] and (tag.enabled or key ~= 'auto'))
+		:SetChecked(tag[key] and (key ~= 'auto' or Scrap2.Filters[tag]))
 		:SetTooltip(label, tooltip)
 		:SetCall('OnInput', function(_, value)
 			tag[key] = not not value
 			if key == 'auto' and tag.auto then
-				tag.enabled = true
+				Scrap2.Filters[tag.id] = true
 			end
 
 			Welcome:SendSignal('TAGS_CHANGED')

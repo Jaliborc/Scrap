@@ -15,7 +15,7 @@ function Picker:Open()
 
 			local suffix = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC and '   ' or ''
 			for i, tag in Scrap2:IterateTags() do
-				if tag.enabled then
+				if Scrap2.Filters[i] then
 					drop:CreateRadio(tag.name .. suffix, function() return Scrap2:GetTag(id) == i end, function() Scrap2:SetTag(id, i) end)
 						:AddInitializer(self:Initializer(tag))
 				end
@@ -24,11 +24,10 @@ function Picker:Open()
 	end
 end
 
-function Picker:Toggle(tagID)
-	local tag = Scrap2.Tags[tagID]
-	local id = tag and tag.enabled and GameTooltip:IsVisible() and self:GetTooltipItem()
+function Picker:Toggle(tag)
+	local id = Scrap2:IsTagEnabled(tag) and GameTooltip:IsVisible() and self:GetTooltipItem()
 	if id then
-		Scrap2:SetTag(id, Scrap2:GetTag(id) == tagID and 0 or tagID)
+		Scrap2:SetTag(id, Scrap2:GetTag(id) == tag and 0 or tag)
 	end
 end
 

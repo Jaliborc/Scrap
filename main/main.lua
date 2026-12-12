@@ -58,16 +58,20 @@ end
 
 function Scrap2:GetTag(id, location)
 	if id then
-		local tagID = self.List[id] or self.Classifier:Run(id, location) or 0
-		local tag = self.Tags[tagID]
-
-		return tag and tag.enabled and tagID or 0
+		local tag = self.List[id]
+		return self:IsTagEnabled(tag) and tag
+			or self.Classifier:Run(id, location)
+			or 0
 	end
 	return 0
 end
 
 function Scrap2:GetTagInfo(...)
 	return self.Tags[self:GetTag(...)]
+end
+
+function Scrap2:IsTagEnabled(tag)
+	return tag and self.Tags[tag] and self.Filters[tag]
 end
 
 function Scrap2:IterateTags()
