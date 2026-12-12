@@ -21,16 +21,24 @@ function Frame:OnLoad()
 	backdrop:SetDrawLayer('BORDER')
 
 	local portrait = backdrop:GetParent():CreateTexture(nil, 'OVERLAY')
-	portrait:SetTexture('Interface/Addons/Scrap2/art/scrap-big')
+	portrait:SetTexture('Interface\\Addons\\Scrap2\\art\\scrap-big')
 	portrait:SetPoint('BOTTOMLEFT', backdrop, 3, 3)
 	portrait:SetPoint('TOPRIGHT', backdrop, -3,-3)
 
 	local mask = backdrop:GetParent():CreateMaskTexture()
-	mask:SetTexture('Interface/CharacterFrame/TempPortraitAlphaMask')
+	mask:SetTexture('Interface\\CharacterFrame\\TempPortraitAlphaMask')
 	mask:SetPoint('BOTTOMLEFT', backdrop, 4, 4)
 	mask:SetPoint('TOPRIGHT', backdrop, -4,-4)
 	backdrop:AddMaskTexture(mask)
 	portrait:AddMaskTexture(mask)
+
+	if not self.portrait then
+		local decal = self.RightInset:CreateTexture(nil, 'BACKGROUND', nil, 1)
+		decal:SetTexture('Interface\\Addons\\Scrap2\\art\\decal')
+		decal:SetPoint('BOTTOMRIGHT', -4, 4)
+		decal:SetSize(320, 320)
+		decal:SetAlpha(0.1)
+	end
 
 	local tagList = CreateScrollBoxListLinearView()
 	tagList:SetElementFactory(function(factory, tag)
@@ -38,6 +46,7 @@ function Frame:OnLoad()
 			factory('Scrap2TagButtonTemplate', function(button, tag)
 				local icon = tag.icon or tag.atlas or 'capacitance-general-workordercheckmark'
 				local mode = tag.icon and 'SetTexture' or 'SetAtlas'
+				local disabled = not Scrap2.Filters[tag.id]
 				local checked = tag.id == self.activeTag
 
 				button.tag = tag
@@ -46,10 +55,10 @@ function Frame:OnLoad()
 				button.Icon[mode](button.Icon, icon)
 
 				button.Checked:SetShown(checked)
-				button.Ring:SetDesaturated(not tag.enabled)
-				button.Icon:SetDesaturated(not tag.enabled)
-				button.IconGlow:SetDesaturated(not tag.enabled)
-				button:SetNormalFontObject(not tag.enabled and GameFontDisableLeft
+				button.Ring:SetDesaturated(disabled)
+				button.Icon:SetDesaturated(disabled)
+				button.IconGlow:SetDesaturated(disabled)
+				button:SetNormalFontObject(disabled and GameFontDisableLeft
 				                           or checked and GameFontHighlightLeft
 										   or GameFontNormalLeft)
 			end)
@@ -192,8 +201,8 @@ end
 
 function Frame:UpdateTags()
 	local enabled, disabled = {}, {}
-	for _, tag in Scrap2:IterateTags() do
-		tinsert(tag.enabled and enabled or disabled, tag)
+	for id, tag in Scrap2:IterateTags() do
+		tinsert(Scrap2.Filters[id] and enabled or disabled, tag)
 	end
 
 	if #disabled > 0 then
