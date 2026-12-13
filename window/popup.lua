@@ -7,7 +7,7 @@ local Popup = Scrap2.Frame.EditPopup
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
 
 function Popup:Display(tag)
-	local tag = tag or {name = L.NewTag, color = {r=1,g=1,b=1}, stamp = true, enabled = true}
+	local tag = tag or {name = L.NewTag, color = {r=1,g=1,b=1}, stamp = true}
 	local icon = tag.atlas or GetRandomArrayEntry(Scrap2.IconChoices)
 	local select = function(_, icon)
 		self.BorderBox.SelectedIconArea.SelectedIconButton.Icon:SetAtlas(icon)
@@ -42,6 +42,7 @@ end
 
 function Popup:SaveTag(id, tag)
 	Scrap2.Tags[id] = tag
+	Scrap2.Filters[id] = true
 	Scrap2:SendSignal('TAGS_CHANGED')
 end
 

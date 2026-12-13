@@ -59,9 +59,10 @@ end
 function Scrap2:GetTag(id, location)
 	if id then
 		local tag = self.List[id]
-		return self:IsTagEnabled(tag) and tag
-			or self.Classifier:Run(id, location)
-			or 0
+		if not self:IsTagEnabled(tag) then
+			tag = self.Classifier:Run(id, location)
+		end
+		return self:IsTagEnabled(tag) and tag or 0
 	end
 	return 0
 end
