@@ -218,7 +218,7 @@ end
 function Menus:ListManagement(drop)
 	drop:SetScrollMode(600)
 	drop:SetTag('Scrap2_ListManagement')
-	drop:CreateTitle(L.ItemList)
+	drop:CreateTitle(L.CharacterList)
 
 	local lists = Scrap2Account.lists
 	local names = GetKeysArray(lists)

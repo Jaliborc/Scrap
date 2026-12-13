@@ -54,6 +54,7 @@ function Frame:OnLoad()
 				button.IconGlow[mode](button.IconGlow, icon)
 				button.Icon[mode](button.Icon, icon)
 
+				button.Selection:SetShown(checked)
 				button.Checked:SetShown(checked)
 				button.Ring:SetDesaturated(disabled)
 				button.Icon:SetDesaturated(disabled)
@@ -94,7 +95,7 @@ function Frame:OnLoad()
 	self.ItemsBox:SetScript('OnMouseDown', self.OnDropItem)
 	self.ItemsBox:SetScript('OnReceiveDrag', self.OnDropItem)
 	self.SearchBox:HookScript('OnTextChanged', self.OnSearchChanged)
-	self.OptionsWheel.tooltipTitle = L.Profiles
+	self.ProfileButton.tooltipTitle = L.Profiles
 	self.FiltersDropdown:SetupMenu(Scrap2.Menus.ItemFilters)
 	self.FiltersDropdown:SetText(L.ItemFilters)
 	self.NewTag:SetText(L.NewTag)
@@ -216,11 +217,13 @@ end
 
 function Frame:UpdateItems(resetScroll)
 	local items = CreateDataProvider()
+	local loading = false
 
 	for id, tag in pairs(Scrap2.List) do
 		if tag == self.activeTag then
 			if not C.Item.IsItemDataCachedByID(id) then
 				C.Item.RequestLoadItemDataByID(id)
+				loading = true
 			else
 				self:CacheItem(id)
 			end
@@ -233,7 +236,16 @@ function Frame:UpdateItems(resetScroll)
 			items:InsertInternal(id)
 		end
 	end)
+
+	local empty = items:GetSize() == 0 and not loading
+	if empty then
+		self.ItemsBox.EmptyTitle:SetText(Scrap2:GetTagName(self.activeTag, 22, true))
+		self.ItemsBox.EmptyHint:SetText(self.SearchBox:GetText() == '' and L.DropHint or L.NoMatches)
+	end
+
 	self.ItemsBox:SetDataProvider(items, not resetScroll)
+	self.ItemsBox.EmptyTitle:SetShown(empty)
+	self.ItemsBox.EmptyHint:SetShown(empty)
 end
 
 function Frame:CacheItem(id)

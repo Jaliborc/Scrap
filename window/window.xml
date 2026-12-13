@@ -4,23 +4,31 @@
 
 	<Frame name="Scrap2Container" parent="UIParent" hidden="true">
 		<Frames>
-			<Frame parentKey="Frame" inherits="PortraitFrameTemplate, Scrap2FrameDesign" toplevel="true" enableMouse="true">
+			<Frame parentKey="Frame" inherits="PortraitFrameTemplate, Scrap2FrameSize" toplevel="true" enableMouse="true">
 				<Frames>
-					<EditBox parentKey="SearchBox" inherits="SearchBoxTemplate" letters="50">
-						<Size x="300" y="20"/>
+					<Frame parentKey="LeftInset" useParentLevel="true" inherits="Scrap2LeftInset">
+						<Size x="144"/>
 						<Anchors>
-							<Anchor point="TOPLEFT" x="80" y="-35"/>
+							<Anchor point="TOPLEFT" x="4" y="-60"/>
 						</Anchors>
-					</EditBox>
+					</Frame>
+
+					<Frame parentKey="RightInset" useParentLevel="true" inherits="Scrap2RightInset">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeKey="$parent.LeftInset" relativePoint="TOPRIGHT"/>
+						</Anchors>
+					</Frame>
+
+					<EventFrame parentKey="ScrollBar" inherits="Scrap2ScrollBar"/>
 
 					<DropdownButton parentKey="FiltersDropdown" inherits="WowStyle1FilterDropdownTemplate">
 						<Anchors>
-							<Anchor point="TOPRIGHT" x="-30" y="-35"/>
+							<Anchor point="RIGHT" relativeKey="$parent.RightInset" relativePoint="TOPRIGHT" x="-8" y="17"/>
 						</Anchors>
 					</DropdownButton>
-					<Button parentKey="OptionsWheel" inherits="IconButtonTemplate" alpha="0.8">
+					<Button parentKey="ProfileButton" inherits="IconButtonTemplate" alpha="0.8">
 						<KeyValues>
-							<KeyValue key="icon" value="Interface\Worldmap\Gear_64Grey" type="string"/>
+							<KeyValue key="icon" value="Interface\Addons\Scrap2\art\person" type="string"/>
 							<KeyValue key="useIconAsHighlight" value="true" type="boolean"/>
 							<KeyValue key="iconSize" value="20" type="number"/>
 						</KeyValues>
@@ -34,6 +42,13 @@
 						</Scripts>
 					</Button>
 
+					<EditBox parentKey="SearchBox" inherits="SearchBoxTemplate" letters="50">
+						<Size x="300" y="20"/>
+						<Anchors>
+							<Anchor point="TOPLEFT" x="80" y="-35"/>
+						</Anchors>
+					</EditBox>
+
 					<Frame parentKey="TagsBox" inherits="WowScrollBoxList">
 						<Anchors>
 							<Anchor point="TOPLEFT" relativeKey="$parent.LeftInset" x="4" y="-5"/>
@@ -46,6 +61,18 @@
 							<Anchor point="BOTTOMRIGHT" relativeKey="$parent.RightInset" y="4"/>
 							<Anchor point="TOPLEFT" relativeKey="$parent.RightInset" y="-4"/>
 						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString parentKey="EmptyTitle" inherits="GameFontNormalLarge" maxLines="1">
+									<Size x="400"/>
+									<Anchors> <Anchor point="CENTER" y="16"/> </Anchors>
+								</FontString>
+								<FontString parentKey="EmptyHint" inherits="GameFontHighlight" alpha="0.8">
+									<Size x="340"/>
+									<Anchors> <Anchor point="TOP" relativeKey="$parent.EmptyTitle" relativePoint="BOTTOM" y="-8"/> </Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
 						<Frames>
 							<Frame parentKey="DropOverlay" enableMouse="false" hidden="true">
 								<Anchors>
@@ -64,7 +91,7 @@
 					</Frame>
 
 					<Button parentKey="NewTag" inherits="MagicButtonTemplate">
-						<Size x="118" y="22"/>
+						<Size x="142" y="22"/>
 						<Anchors> <Anchor point="BOTTOMLEFT"/> </Anchors>
 						<Scripts>
 							<OnClick> self:GetParent().EditPopup:Display() </OnClick>
@@ -81,9 +108,18 @@
 		</Frames>
 	</Frame>
 
-	<Button name="Scrap2TagButtonTemplate" inherits="Scrap2Ring" registerForClicks="anyUp" virtual="true">
+	<Button name="Scrap2TagButtonTemplate" registerForClicks="anyUp" virtual="true">
 		<Size y="32"/>
 		<Layers>
+			<Layer level="BORDER">
+				<Texture parentKey="Ring" inherits="Scrap2RingTexture"/>
+			</Layer>
+			<Layer level="HIGHLIGHT">
+				<Texture parentKey="RingGlow" inherits="Scrap2RingTexture" alphaMode="ADD"/>
+			</Layer>
+			<Layer level="BACKGROUND" textureSubLevel="-2">
+				<Texture parentKey="Selection" atlas="Options_List_Active" alphaMode="ADD" alpha="0.55" setAllPoints="true"/>
+			</Layer>
 			<Layer level="BACKGROUND" textureSubLevel="-1">
 				<Texture parentKey="Bg" setAllPoints="true">
 					<Color r="0" g="0" b="0" a="0.4"/>
@@ -125,10 +161,11 @@
 				</MaskTexture>
 			</Layer>
 		</Layers>
-		<HighlightTexture atlas="Options_List_Active" alphaMode="ADD"/>
-		<ButtonText>
+		<HighlightTexture atlas="Options_List_Active" alphaMode="ADD" alpha="0.45"/>
+		<ButtonText maxLines="1">
 			<Anchors>
-				<Anchor point="LEFT" x="35"/>
+				<Anchor point="LEFT" x="36"/>
+				<Anchor point="RIGHT" x="-5"/>
 			</Anchors>
 		</ButtonText>
 		<Scripts>
@@ -162,6 +199,14 @@
 
 	<Button name="Scrap2ItemButtonTemplate" inherits="Scrap2ItemSize" registerForClicks="anyUp" virtual="true">
 		<Layers>
+			<Layer level="BORDER">
+				<Texture parentKey="Icon" inherits="Scrap2ItemIcon">
+					<Anchors> <Anchor point="LEFT" x="4"/> </Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="BACKGROUND">
+				<Texture parentKey="Bg" atlas="GarrMission_FollowerListButton" setAllPoints="true"/>
+			</Layer>
 			<Layer level="HIGHLIGHT">
 				<Texture parentKey="BgHighlight" atlas="PetList-ButtonHighlight" alphaMode="ADD">
 					<Anchors>
@@ -169,7 +214,7 @@
 						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.Bg"/>
 					</Anchors>
 				</Texture>
-				<Texture parentKey="BgHighlight" file="Interface\Buttons\ButtonHilight-Square" alphaMode="ADD">
+				<Texture parentKey="IconHighlight" file="Interface\Buttons\ButtonHilight-Square" alphaMode="ADD">
 					<Anchors>
 						<Anchor point="TOPLEFT" relativeKey="$parent.Icon"/>
 						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.Icon"/>
@@ -179,8 +224,8 @@
 		</Layers>
 		<ButtonText maxLines="3">
 			<Anchors>
-				<Anchor point="LEFT" relativePoint="RIGHT" relativeKey="$parent.Icon" x="10" y="1"/>
-				<Anchor point="RIGHT"/>
+				<Anchor point="LEFT" relativePoint="RIGHT" relativeKey="$parent.Icon" x="7"/>
+				<Anchor point="RIGHT" x="-6"/>
 			</Anchors>
 		</ButtonText>
 		<NormalFont style="GameFontHighlightSmallLeft"/>
