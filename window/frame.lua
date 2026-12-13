@@ -231,7 +231,7 @@ function Frame:UpdateItems(resetScroll)
 	end
 
 	self.ItemsPriority:Iterate(function(id, info)
-		local tag = Scrap2.List[id]
+		local tag = rawget(Scrap2.List, id)
 		if tag == self.activeTag and C.Item.IsItemDataCachedByID(id) and self.searchCondition(info.link) then
 			items:InsertInternal(id)
 		end
