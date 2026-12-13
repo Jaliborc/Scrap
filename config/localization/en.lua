@@ -24,20 +24,20 @@ L.ExternalLinks = 'External Links'
 L.FAQ = 'Frequently Asked Questions'
 
 L.FAQs = {
-	'How do I open the Scrap window?',
-	'Type |cnPASSIVE_SPELL_FONT_COLOR:/scrap|r in chat or click the button above.'
-		.. (AddonCompartmentFrame and ' You can also open the |cnPASSIVE_SPELL_FONT_COLOR:AddOn Compartment|r next to the minimap and choose Scrap.' or ''),
-	'How to tag an item myself?',
-	'There are three ways to tag an item:|n'
-		.. '• In the Scrap window, select a tag and drag an item into the window.|n'
-		.. '• In |cnPASSIVE_SPELL_FONT_COLOR:Game Settings -> Key Bindings|r, set a shortcut to open the tag picker or set a specific tag. Hover over the item, press the shortcut, and choose a tag.|n'
-		.. '• Drop the item onto the button for that tag, such as |cnPASSIVE_SPELL_FONT_COLOR:Sell Junk|r at a merchant or |cnPASSIVE_SPELL_FONT_COLOR:Deposit Items|r at the bank.',
-	'How do I change which items Scrap tags automatically?',
-	'Go to the Scrap window and open |cnPASSIVE_SPELL_FONT_COLOR:Item Filters|r on the top-right. You can choose a tag for each item category you want to filter. Sliders also allow you to adjust what counts as low-level items.',
-	'Why did Scrap not sell all my junk stacks?',
-	'|cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r limits each sale to 12 stacks so the latest batch fits in the merchant\'s |cnPASSIVE_SPELL_FONT_COLOR:Buyback|r tab. Click |cnPASSIVE_SPELL_FONT_COLOR:Sell Junk|r again for the next batch. To sell all eligible stacks in one go, right-click the |cnPASSIVE_SPELL_FONT_COLOR:Merchant|r tag in the Scrap window and turn off |cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r.',
-	'The Scrap tags are not showing correctly in Bagnon/Bagnonium.',
-	'Install |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r to show Scrap tags in BagBrother-based frames.'
+	'How do I open the Scrap2 window?',
+	'Type |cffa0ff00/scrap|r in chat, set a keybinding or click |cnPASSIVE_SPELL_FONT_COLOR:Window|r above.'
+		.. (AddonCompartmentFrame and ' You can also choose Scrap2 from the |cnPASSIVE_SPELL_FONT_COLOR:AddOn Compartment|r next to the minimap.' or ''),
+	'How do I tag an item manually?',
+	'You can use any one of these three methods.|n'
+		.. '• Select a tag in the Scrap2 window and drag the item into the list.|n'
+		.. '• Open |cnPASSIVE_SPELL_FONT_COLOR:Key Bindings|r above and assign a shortcut to the tag picker or a specific tag. Hover over the item and press your shortcut.|n'
+		.. '• Drag the item onto |cnPASSIVE_SPELL_FONT_COLOR:Sell Junk|r at a merchant or |cnPASSIVE_SPELL_FONT_COLOR:Deposit Items|r at a bank to apply the corresponding tag.',
+	'How do I change which items Scrap2 tags automatically?',
+	'Open |cnPASSIVE_SPELL_FONT_COLOR:Item Filters|r in the top right of the Scrap2 window. Choose a tag for each category and use the sliders to adjust which items count as low level.',
+	'Why did Scrap2 sell only 12 stacks?',
+	'|cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r limits each sale to 12 stacks so you can buy them all back. Click |cnPASSIVE_SPELL_FONT_COLOR:Sell Junk|r again for the next batch.|n|nTo sell all eligible stacks at once, right-click the |cnPASSIVE_SPELL_FONT_COLOR:Merchant|r tag in the Scrap2 window and turn off |cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r.',
+	'How do I show tags in Bagnon or Bagnonium?',
+	'Install |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r. It show tags in both addons, amongst other features.'
 }
 
 L.JoinDiscord = 'Join the Discord'
@@ -50,12 +50,12 @@ L.QuickTagging = 'Convenient Ways to Tag'
 L.QuickTaggingSubtitle = 'I highly recommend trying a shortcut or dragging items onto a Scrap2 button.'
 L.TagItem = 'Tag an Item'
 L.TagItemText = 'Select a tag, then drag an item into the list.'
-L.ThankPatrons = 'I develop Scrap on my own. Thank you to everyone whose support helps me be able to do it.'
+L.ThankPatrons = 'I develop Scrap2 on my own. Thank you to everyone whose support makes it possible.'
 L.TryKeybinding = 'Try a Keybinding!'
 L.TryKeybindingText = 'Set a shortcut below. Then you can hover over any item and press it to open the Tag Picker or apply a specific tag directly.'
 L.WelcomeScrap2 = 'Welcome to Scrap2'
 L.WelcomeScreen = 'Welcome Screen'
-L.WelcomeScreenDescription = 'Learn how Scrap works and change basic settings.'
-L.WindowDescription = 'Configure automatic actions, item filters, lists and tags.|n|cff808080Type |cffa0ff00/scrap|r to open.|r'
+L.WelcomeScreenDescription = 'Learn the basics and change the essential settings.'
+L.WindowDescription = 'Manage tags, lists, filters and automation. |cffa0ff00/scrap|r'
 L.WindowSubtitle = 'Manage automation, tags and item filters. The entire addon can be configured from here.'
 L.WindowTitle = 'The Window'
