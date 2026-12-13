@@ -19,9 +19,9 @@ function Scrap2:OnLoad()
 	SLASH_Scrap2 = '/scrap2'
 	SLASH_Scrap1 = '/scrap'
 
-	BINDING_NAME_SCRAP_WINDOW = 'Toggle Window'
-	BINDING_NAME_SCRAP_PICKER = 'Tag Picker'
-	BINDING_NAME_SCRAP_DESTROY_ONE = 'Destroy Cheapest Junk'
+	BINDING_NAME_SCRAP_PICKER = L.TagPicker
+	BINDING_NAME_SCRAP_WINDOW = L.ToggleWindow
+	BINDING_NAME_SCRAP_DESTROY_ONE = L.DestroyCheapestJunk
 	
 	SettingsPanel.CategoryList:HookScript('OnShow', function() C.AddOns.LoadAddOn('Scrap2_Config') end)
 	if AddonCompartmentFrame then
