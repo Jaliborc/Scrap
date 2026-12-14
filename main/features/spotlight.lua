@@ -60,11 +60,11 @@ function Spotlight:UpdateButton(button)
 end
 
 function Spotlight:CreateTextures(button)
-	local icon = button:CreateTexture(nil, 'OVERLAY')
+	local icon = button:CreateTexture(nil, 'OVERLAY', nil, 1)
 	icon:SetPoint('TOPLEFT', 1, 0)
 	icon:SetSize(16,16)
 
-	local glow = button:CreateTexture(nil, 'OVERLAY')
+	local glow = button:CreateTexture(nil, 'OVERLAY', nil, 0)
 	glow:SetTexture('Interface/Buttons/UI-ActionButton-Border')
 	glow:SetBlendMode('ADD')
 	glow:SetPoint('CENTER')
