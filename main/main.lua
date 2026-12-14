@@ -9,6 +9,7 @@ local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 
 local Scrap2 = LibStub('WildAddon-1.1'):NewAddon('Scrap2', Addon, 'StaleCheck-1.0', 'MutexDelay-1.0')
 Scrap2.NUM_BAGS = NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS
+Scrap2.ON_RETAIL = WOW_PROJECT_ID ~= WOW_PROJECT_MAINLINE
 Scrap2.CUSTOM_TAG_START = 1000
 
 
