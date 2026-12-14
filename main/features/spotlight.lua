@@ -28,9 +28,7 @@ end
 --[[ Draw ]]--
 
 function Spotlight:UpdateButton(button)
-	local location = button.GetItemLocation and button:GetItemLocation() or ItemLocation:CreateFromBagAndSlot(button:GetParent():GetID(), button:GetID())
-	local id = C.Item.DoesItemExist(location) and C.Item.GetItemID(location)
-	local tag = Scrap2:GetTagInfo(id, location)
+	local tag = Scrap2:GetTagInfo(self:GetItem(button))
 
 	local icon = self.Buttons[button] or self:CreateTextures(button)
     icon[tag.icon and 'SetTexture' or 'SetAtlas'](icon, tag.icon or tag.atlas)
@@ -39,12 +37,22 @@ function Spotlight:UpdateButton(button)
 	local glow = icon.Glow
 	glow:SetVertexColor(ColorMixin.GetRGBA(tag.color))
 	glow:SetShown(tag.glow)
+
+	if button.NewItemTexture and tag.glow then
+		button.NewItemTexture:SetAtlas('bags-glow-white')
+		button.NewItemTexture:SetVertexColor(ColorMixin.GetRGBA(tag.color))
+	else
+		button.NewItemTexture:SetVertexColor(1,1,1)
+	end
 	
 	if button.IconQuestTexture then
 		button.IconQuestTexture:SetAlpha(tag.stamp and 0 or 1)
 	end
 	if button.IconBorder then
 		button.IconBorder:SetAlpha(tag.glow and 0 or 1)
+	end
+	if button.IconGlow then
+		button.IconGlow:SetAlpha(tag.glow and 0 or 1)
 	end
 	if button.JunkIcon then
 		button.JunkIcon:SetAlpha(0)
@@ -65,4 +73,10 @@ function Spotlight:CreateTextures(button)
 	icon.Glow = glow
 	self.Buttons[button] = icon
 	return icon
+end
+
+function Spotlight:GetItem(button)
+	local location = button.GetItemLocation and button:GetItemLocation() or ItemLocation:CreateFromBagAndSlot(button:GetParent():GetID(), button:GetID())
+	local id = C.Item.DoesItemExist(location) and C.Item.GetItemID(location)
+	return id, location
 end
