@@ -1,3 +1,7 @@
+--[[
+	German Localization
+--]]
+
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2_Config', 'deDE')
 if not L then return end
 
@@ -20,20 +24,20 @@ L.DropItemText = 'Ziehe einen Gegenstand aus deinen Taschen auf „Plunder verka
 L.ExternalLinks = 'Externe Links'
 L.FAQ = 'Häufig gestellte Fragen'
 L.FAQs = {
-	'Wie öffne ich das Scrap-Fenster?',
-	'Gib |cnPASSIVE_SPELL_FONT_COLOR:/scrap|r im Chat ein oder klicke auf die Schaltfläche oben.'
-		.. (AddonCompartmentFrame and ' Du kannst auch das |cnPASSIVE_SPELL_FONT_COLOR:AddOn-Menü|r neben der Minikarte öffnen und Scrap auswählen.' or ''),
-	'Wie markiere ich einen Gegenstand von Hand?',
-	'Es gibt drei Möglichkeiten, einen Gegenstand zu markieren:|n'
-		.. '• Wähle im Scrap-Fenster eine Markierung aus und ziehe den Gegenstand in das Fenster.|n'
-		.. '• Lege unter |cnPASSIVE_SPELL_FONT_COLOR:Spieleinstellungen -> Tastaturbelegung|r ein Kürzel fest, das die Markierungsauswahl öffnet oder eine bestimmte Markierung zuweist. Bewege den Mauszeiger über den Gegenstand und drücke das Kürzel. Wenn sich die Auswahl öffnet, wähle eine Markierung.|n'
-		.. '• Ziehe den Gegenstand auf die Schaltfläche für die Markierung, etwa |cnPASSIVE_SPELL_FONT_COLOR:Plunder verkaufen|r beim Händler oder |cnPASSIVE_SPELL_FONT_COLOR:Gegenstände einlagern|r bei der Bank.',
-	'Wie ändere ich, welche Gegenstände Scrap automatisch markiert?',
-	'Öffne oben rechts im Scrap-Fenster die |cnPASSIVE_SPELL_FONT_COLOR:Gegenstandsfilter|r. Wähle eine Markierung für jede Kategorie, die du filtern möchtest. Mit den Schiebereglern legst du fest, welche Gegenstände als niedrigstufig gelten.',
-	'Warum hat Scrap nicht alle meine Plunderstapel verkauft?',
-	'Der |cnPASSIVE_SPELL_FONT_COLOR:sichere Verkauf|r begrenzt jeden Verkauf auf 12 Stapel, damit die letzte Ladung in den Reiter |cnPASSIVE_SPELL_FONT_COLOR:Rückkauf|r des Händlers passt. Klicke erneut auf |cnPASSIVE_SPELL_FONT_COLOR:Plunder verkaufen|r, um die nächste Ladung zu verkaufen. Um alle geeigneten Stapel auf einmal zu verkaufen, klicke im Scrap-Fenster mit der rechten Maustaste auf |cnPASSIVE_SPELL_FONT_COLOR:Händler|r und deaktiviere den |cnPASSIVE_SPELL_FONT_COLOR:sicheren Verkauf|r.',
-	'Scrap-Markierungen werden in Bagnon/Bagnonium nicht richtig angezeigt.',
-	'Installiere |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r, damit Scrap-Markierungen in Fenstern angezeigt werden, die auf BagBrother basieren.'
+	'Wie öffne ich das Scrap2-Fenster?',
+	'Gib |cffa0ff00/scrap|r im Chat ein, lege eine Tastenkombination fest oder klicke oben auf |cnPASSIVE_SPELL_FONT_COLOR:Fenster|r.'
+		.. (AddonCompartmentFrame and ' Du kannst Scrap2 auch im |cnPASSIVE_SPELL_FONT_COLOR:AddOn-Kompartiment|r neben der Minikarte auswählen.' or ''),
+	'Wie markiere ich einen Gegenstand manuell?',
+	'Du hast drei Möglichkeiten.|n'
+		.. '• Wähle im Scrap2-Fenster eine Markierung aus und ziehe den Gegenstand in die Liste.|n'
+		.. '• Öffne oben |cnPASSIVE_SPELL_FONT_COLOR:Tastaturbelegung|r und lege eine Tastenkombination für die Markierungsauswahl oder eine bestimmte Markierung fest. Bewege den Mauszeiger über den Gegenstand und drücke die Tastenkombination.|n'
+		.. '• Ziehe den Gegenstand beim Händler auf |cnPASSIVE_SPELL_FONT_COLOR:Plunder verkaufen|r oder bei der Bank auf |cnPASSIVE_SPELL_FONT_COLOR:Gegenstände einlagern|r, um die entsprechende Markierung anzuwenden.',
+	'Wie ändere ich, welche Gegenstände Scrap2 automatisch markiert?',
+	'Öffne oben rechts im Scrap2-Fenster die |cnPASSIVE_SPELL_FONT_COLOR:Gegenstandsfilter|r. Wähle eine Markierung für jede Kategorie und stelle mit den Reglern ein, welche Gegenstände als niedrigstufig gelten.',
+	'Warum hat Scrap2 nur 12 Stapel verkauft?',
+	'|cnPASSIVE_SPELL_FONT_COLOR:Sicherer Verkauf|r begrenzt jeden Verkauf auf 12 Stapel, damit du alle zurückkaufen kannst. Klicke für die nächste Gruppe erneut auf |cnPASSIVE_SPELL_FONT_COLOR:Plunder verkaufen|r.|n|nWenn du alle geeigneten Stapel auf einmal verkaufen möchtest, klicke im Scrap2-Fenster mit der rechten Maustaste auf die Markierung |cnPASSIVE_SPELL_FONT_COLOR:Händler|r und deaktiviere |cnPASSIVE_SPELL_FONT_COLOR:Sicherer Verkauf|r.',
+	'Wie zeige ich Markierungen in Bagnon oder Bagnonium an?',
+	'Installiere |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r. Es zeigt unter anderem Markierungen in beiden Addons an.'
 }
 L.JoinDiscord = 'Tritt dem Discord-Server bei'
 L.KeybindingsDescription = 'Lege Tastenkürzel zum Markieren oder Zerstören von Gegenständen fest.'
@@ -47,13 +51,13 @@ L.QuickTagging = 'Bequeme Möglichkeiten zum Markieren'
 L.QuickTaggingSubtitle = 'Ich empfehle dir, eine Tastenkombination auszuprobieren oder Gegenstände auf eine Scrap2-Schaltfläche zu ziehen.'
 L.TagItem = 'Gegenstand markieren'
 L.TagItemText = 'Wähle eine Markierung aus und ziehe dann einen Gegenstand in die Liste.'
-L.ThankPatrons = 'Ich entwickle Scrap allein. Vielen Dank an alle, die mir mit ihrer Unterstützung ermöglichen, weiter daran zu arbeiten.'
+L.ThankPatrons = 'Ich entwickle Scrap2 allein. Danke an alle, die das mit ihrer Unterstützung möglich machen.'
 L.TryKeybinding = 'Probiere eine Tastenkombination aus!'
 L.TryKeybindingText = 'Lege unten eine Tastenkombination fest. Bewege dann den Mauszeiger über einen beliebigen Gegenstand und drücke die Tastenkombination, um die Markierungsauswahl zu öffnen oder eine bestimmte Markierung direkt anzuwenden.'
 L.WelcomeScrap2 = 'Willkommen bei Scrap2'
 L.WelcomeScreen = 'Willkommensbildschirm'
-L.WelcomeScreenDescription = 'Erfahre, wie Scrap funktioniert, und ändere die Grundeinstellungen.'
+L.WelcomeScreenDescription = 'Lerne die Grundlagen kennen oder ändere wichtige Einstellungen.'
 L.Window = 'Fenster'
-L.WindowDescription = 'Konfiguriere automatische Aktionen, Gegenstandsfilter, Listen und Markierungen.|n|cff808080Gib |cffa0ff00/scrap|r ein, um das Fenster zu öffnen.|r'
+L.WindowDescription = 'Verwalte Markierungen, Listen, Filter und automatische Aktionen. |cffa0ff00/scrap|r'
 L.WindowSubtitle = 'Verwalte automatische Aktionen, Markierungen und Gegenstandsfilter. Hier kannst du das gesamte Addon konfigurieren.'
 L.WindowTitle = 'Das Fenster'

@@ -9,7 +9,7 @@ local Sushi = LibStub('Sushi-3.3')
 
 local WINDOW_FLIPBOOK = {
 	flipbook = 'Interface/AddOns/Scrap2/art/window-tutorial',
-	columns = 4, rows = 4, fps = 2
+	columns = 8, rows = 8, fps = 8
 }
 
 

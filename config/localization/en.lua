@@ -36,8 +36,8 @@ L.FAQs = {
 	'Open |cnPASSIVE_SPELL_FONT_COLOR:Item Filters|r in the top right of the Scrap2 window. Choose a tag for each category and use the sliders to adjust which items count as low level.',
 	'Why did Scrap2 sell only 12 stacks?',
 	'|cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r limits each sale to 12 stacks so you can buy them all back. Click |cnPASSIVE_SPELL_FONT_COLOR:Sell Junk|r again for the next batch.|n|nTo sell all eligible stacks at once, right-click the |cnPASSIVE_SPELL_FONT_COLOR:Merchant|r tag in the Scrap2 window and turn off |cnPASSIVE_SPELL_FONT_COLOR:Safe Sell|r.',
-	'How do I show tags in Bagnon or Bagnonium?',
-	'Install |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r. It show tags in both addons, amongst other features.'
+	'Tags are not showing correctly in Bagnon or Bagnonium.',
+	'Install |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r. It show tags correctly in both addons, amongst other features.'
 }
 
 L.JoinDiscord = 'Join the Discord'
@@ -55,7 +55,7 @@ L.TryKeybinding = 'Try a Keybinding!'
 L.TryKeybindingText = 'Set a shortcut below. Then you can hover over any item and press it to open the Tag Picker or apply a specific tag directly.'
 L.WelcomeScrap2 = 'Welcome to Scrap2'
 L.WelcomeScreen = 'Welcome Screen'
-L.WelcomeScreenDescription = 'Learn the basics and change the essential settings.'
+L.WelcomeScreenDescription = 'Learn the basics or change essential settings.'
 L.WindowDescription = 'Manage tags, lists, filters and automation. |cffa0ff00/scrap|r'
 L.WindowSubtitle = 'Manage automation, tags and item filters. The entire addon can be configured from here.'
 L.WindowTitle = 'The Window'

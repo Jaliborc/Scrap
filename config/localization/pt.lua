@@ -1,3 +1,7 @@
+--[[
+	European Portuguese Localization
+--]]
+
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2_Config', 'ptBR')
 if not L then return end
 
@@ -20,20 +24,20 @@ L.DropItemText = 'Arrasta um objeto dos teus sacos para Vender sucata para lhe a
 L.ExternalLinks = 'Ligações externas'
 L.FAQ = 'Perguntas frequentes'
 L.FAQs = {
-	'Como abro a janela do Scrap?',
-	'Escreve |cnPASSIVE_SPELL_FONT_COLOR:/scrap|r no chat ou clica no botão acima.'
-		.. (AddonCompartmentFrame and ' Também podes abrir o |cnPASSIVE_SPELL_FONT_COLOR:menu de addons|r junto ao minimapa e escolher Scrap.' or ''),
+	'Como abro a janela do Scrap2?',
+	'Escreve |cffa0ff00/scrap|r no chat, define um atalho de teclado ou clica em |cnPASSIVE_SPELL_FONT_COLOR:Janela|r acima.'
+		.. (AddonCompartmentFrame and ' Também podes escolher o Scrap2 no |cnPASSIVE_SPELL_FONT_COLOR:menu de addons|r junto ao minimapa.' or ''),
 	'Como etiqueto um objeto manualmente?',
-	'Há três formas de etiquetar um objeto:|n'
-		.. '• Na janela do Scrap, seleciona uma etiqueta e arrasta o objeto para a janela.|n'
-		.. '• Em |cnPASSIVE_SPELL_FONT_COLOR:Definições do jogo -> Atalhos de teclado|r, define um atalho para abrir o seletor de etiquetas ou atribuir uma etiqueta específica. Passa o cursor sobre o objeto e prime o atalho. Se o seletor abrir, escolhe uma etiqueta.|n'
-		.. '• Larga o objeto sobre o botão correspondente à etiqueta, como |cnPASSIVE_SPELL_FONT_COLOR:Vender sucata|r num comerciante ou |cnPASSIVE_SPELL_FONT_COLOR:Depositar objetos|r no banco.',
-	'Como altero os objetos que o Scrap etiqueta automaticamente?',
-	'Abre |cnPASSIVE_SPELL_FONT_COLOR:Filtros de objetos|r no canto superior direito da janela do Scrap. Escolhe uma etiqueta para cada categoria que pretendas filtrar. Usa os controlos deslizantes para ajustar o que conta como objeto de nível baixo.',
-	'Porque é que o Scrap não vendeu todas as minhas pilhas de sucata?',
-	'A |cnPASSIVE_SPELL_FONT_COLOR:venda segura|r limita cada venda a 12 pilhas para que o último lote caiba no separador |cnPASSIVE_SPELL_FONT_COLOR:Recomprar|r do comerciante. Clica novamente em |cnPASSIVE_SPELL_FONT_COLOR:Vender sucata|r para vender o lote seguinte. Para vender todas as pilhas elegíveis de uma vez, clica com o botão direito na etiqueta |cnPASSIVE_SPELL_FONT_COLOR:Comerciante|r na janela do Scrap e desativa a |cnPASSIVE_SPELL_FONT_COLOR:venda segura|r.',
-	'As etiquetas do Scrap não aparecem corretamente no Bagnon/Bagnonium.',
-	'Instala |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r para mostrar as etiquetas do Scrap nas janelas baseadas no BagBrother.'
+	'Podes fazê-lo de três formas.|n'
+		.. '• Seleciona uma etiqueta na janela do Scrap2 e arrasta o objeto para a lista.|n'
+		.. '• Abre |cnPASSIVE_SPELL_FONT_COLOR:Atalhos de teclado|r acima e atribui um atalho ao seletor de etiquetas ou a uma etiqueta específica. Passa o cursor sobre o objeto e prime o atalho.|n'
+		.. '• Arrasta o objeto para |cnPASSIVE_SPELL_FONT_COLOR:Vender sucata|r num comerciante ou para |cnPASSIVE_SPELL_FONT_COLOR:Depositar objetos|r num banco para aplicares a etiqueta correspondente.',
+	'Como altero os objetos que o Scrap2 etiqueta automaticamente?',
+	'Abre |cnPASSIVE_SPELL_FONT_COLOR:Filtros de objetos|r no canto superior direito da janela do Scrap2. Escolhe uma etiqueta para cada categoria e usa os controlos deslizantes para definir quais os objetos de nível baixo.',
+	'Porque é que o Scrap2 só vendeu 12 pilhas?',
+	'|cnPASSIVE_SPELL_FONT_COLOR:Venda segura|r limita cada venda a 12 pilhas para que as possas recomprar todas. Clica novamente em |cnPASSIVE_SPELL_FONT_COLOR:Vender sucata|r para venderes o lote seguinte.|n|nPara venderes todas as pilhas elegíveis de uma vez, clica com o botão direito na etiqueta |cnPASSIVE_SPELL_FONT_COLOR:Comerciante|r na janela do Scrap2 e desativa |cnPASSIVE_SPELL_FONT_COLOR:Venda segura|r.',
+	'Como mostro as etiquetas no Bagnon ou no Bagnonium?',
+	'Instala |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r. Entre outras funcionalidades, mostra as etiquetas nos dois addons.'
 }
 L.JoinDiscord = 'Junta-te ao Discord'
 L.KeybindingsDescription = 'Define atalhos para etiquetar ou destruir objetos.'
@@ -47,13 +51,13 @@ L.QuickTagging = 'Formas práticas de etiquetar'
 L.QuickTaggingSubtitle = 'Recomendo vivamente que experimentes um atalho ou que arrastes objetos para um botão do Scrap2.'
 L.TagItem = 'Etiquetar um objeto'
 L.TagItemText = 'Escolhe uma etiqueta e arrasta um objeto para a lista.'
-L.ThankPatrons = 'Desenvolvo o Scrap por conta própria. Agradeço a todos os que me apoiam e me permitem continuar.'
+L.ThankPatrons = 'Desenvolvo o Scrap2 por conta própria. Agradeço a todos os que tornam isso possível com o seu apoio.'
 L.TryKeybinding = 'Experimenta um atalho de teclado!'
 L.TryKeybindingText = 'Define um atalho abaixo. Depois, passa o cursor sobre qualquer objeto e prime o atalho para abrir o seletor de etiquetas ou aplicar diretamente uma etiqueta específica.'
 L.WelcomeScrap2 = 'Bem-vindo ao Scrap2'
 L.WelcomeScreen = 'Ecrã de boas-vindas'
-L.WelcomeScreenDescription = 'Descobre como funciona o Scrap e altera as definições básicas.'
+L.WelcomeScreenDescription = 'Aprende o essencial ou altera as definições principais.'
 L.Window = 'Janela'
-L.WindowDescription = 'Configura as ações automáticas, os filtros de objetos, as listas e as etiquetas.|n|cff808080Escreve |cffa0ff00/scrap|r para abrir a janela.|r'
+L.WindowDescription = 'Gere etiquetas, listas, filtros e ações automáticas. |cffa0ff00/scrap|r'
 L.WindowSubtitle = 'Gere as ações automáticas, as etiquetas e os filtros de objetos. Podes configurar todo o addon aqui.'
 L.WindowTitle = 'A janela'

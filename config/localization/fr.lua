@@ -1,3 +1,7 @@
+--[[
+	French Localization
+--]]
+
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2_Config', 'frFR')
 if not L then return end
 
@@ -20,20 +24,20 @@ L.DropItemText = 'Faites glisser un objet de vos sacs sur Vendre la camelote pou
 L.ExternalLinks = 'Liens externes'
 L.FAQ = 'Questions fréquentes'
 L.FAQs = {
-	'Comment ouvrir la fenêtre de Scrap ?',
-	'Saisissez |cnPASSIVE_SPELL_FONT_COLOR:/scrap|r dans le chat ou cliquez sur le bouton ci-dessus.'
-		.. (AddonCompartmentFrame and ' Vous pouvez aussi ouvrir le |cnPASSIVE_SPELL_FONT_COLOR:menu des addons|r à côté de la minicarte et choisir Scrap.' or ''),
-	'Comment marquer un objet manuellement ?',
-	'Vous pouvez marquer un objet de trois façons :|n'
-		.. '• Dans la fenêtre de Scrap, sélectionnez une étiquette et faites glisser l’objet dans la fenêtre.|n'
-		.. '• Dans |cnPASSIVE_SPELL_FONT_COLOR:Paramètres du jeu -> Raccourcis|r, configurez un raccourci pour ouvrir le sélecteur d’étiquettes ou attribuer une étiquette précise. Survolez l’objet et appuyez sur le raccourci. Si le sélecteur s’ouvre, choisissez une étiquette.|n'
-		.. '• Déposez l’objet sur le bouton correspondant à l’étiquette, par exemple |cnPASSIVE_SPELL_FONT_COLOR:Vendre la camelote|r chez un marchand ou |cnPASSIVE_SPELL_FONT_COLOR:Déposer les objets|r à la banque.',
-	'Comment modifier les objets que Scrap marque automatiquement ?',
-	'Ouvrez les |cnPASSIVE_SPELL_FONT_COLOR:filtres d’objets|r en haut à droite de la fenêtre de Scrap. Choisissez une étiquette pour chaque catégorie à filtrer. Les curseurs permettent de définir quels objets sont considérés comme de bas niveau.',
-	'Pourquoi Scrap n’a-t-il pas vendu toutes mes piles de camelote ?',
-	'La |cnPASSIVE_SPELL_FONT_COLOR:vente sécurisée|r limite chaque vente à 12 piles pour que le dernier lot tienne dans l’onglet |cnPASSIVE_SPELL_FONT_COLOR:Rachat|r du marchand. Cliquez de nouveau sur |cnPASSIVE_SPELL_FONT_COLOR:Vendre la camelote|r pour vendre le lot suivant. Pour vendre toutes les piles admissibles d’un coup, faites un clic droit sur l’étiquette |cnPASSIVE_SPELL_FONT_COLOR:Marchand|r dans la fenêtre de Scrap et désactivez la |cnPASSIVE_SPELL_FONT_COLOR:vente sécurisée|r.',
-	'Les étiquettes de Scrap ne s’affichent pas correctement dans Bagnon/Bagnonium.',
-	'Installez |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r pour afficher les étiquettes de Scrap dans les fenêtres qui utilisent BagBrother.'
+	'Comment ouvrir la fenêtre de Scrap2 ?',
+	'Saisissez |cffa0ff00/scrap|r dans le chat, configurez un raccourci ou cliquez sur |cnPASSIVE_SPELL_FONT_COLOR:Fenêtre|r ci-dessus.'
+		.. (AddonCompartmentFrame and ' Vous pouvez aussi choisir Scrap2 dans le |cnPASSIVE_SPELL_FONT_COLOR:menu des addons|r à côté de la minicarte.' or ''),
+	'Comment étiqueter un objet manuellement ?',
+	'Vous avez trois possibilités.|n'
+		.. '• Sélectionnez une étiquette dans la fenêtre de Scrap2, puis faites glisser l’objet dans la liste.|n'
+		.. '• Ouvrez |cnPASSIVE_SPELL_FONT_COLOR:Raccourcis|r ci-dessus et assignez un raccourci au sélecteur d’étiquettes ou à une étiquette précise. Survolez l’objet et utilisez le raccourci.|n'
+		.. '• Faites glisser l’objet sur |cnPASSIVE_SPELL_FONT_COLOR:Vendre la camelote|r chez un marchand ou sur |cnPASSIVE_SPELL_FONT_COLOR:Déposer des objets|r à la banque pour appliquer l’étiquette correspondante.',
+	'Comment choisir les objets que Scrap2 étiquette automatiquement ?',
+	'Ouvrez |cnPASSIVE_SPELL_FONT_COLOR:Filtres d’objets|r en haut à droite de la fenêtre de Scrap2. Choisissez une étiquette pour chaque catégorie et utilisez les curseurs pour définir les objets de bas niveau.',
+	'Pourquoi Scrap2 n’a-t-il vendu que 12 piles ?',
+	'|cnPASSIVE_SPELL_FONT_COLOR:Vente sûre|r limite chaque vente à 12 piles pour que vous puissiez toutes les racheter. Cliquez à nouveau sur |cnPASSIVE_SPELL_FONT_COLOR:Vendre la camelote|r pour vendre le lot suivant.|n|nPour vendre toutes les piles admissibles d’un coup, faites un clic droit sur l’étiquette |cnPASSIVE_SPELL_FONT_COLOR:Marchand|r dans la fenêtre de Scrap2 et désactivez |cnPASSIVE_SPELL_FONT_COLOR:Vente sûre|r.',
+	'Comment afficher les étiquettes dans Bagnon ou Bagnonium ?',
+	'Installez |cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r. Cet addon permet notamment d’afficher les étiquettes dans les deux addons.'
 }
 L.JoinDiscord = 'Rejoignez le serveur Discord'
 L.KeybindingsDescription = 'Définissez des raccourcis pour marquer ou détruire des objets.'
@@ -47,13 +51,13 @@ L.QuickTagging = 'Des façons pratiques d’étiqueter'
 L.QuickTaggingSubtitle = 'Je vous recommande vivement d’essayer un raccourci ou de faire glisser des objets sur un bouton de Scrap2.'
 L.TagItem = 'Étiqueter un objet'
 L.TagItemText = 'Sélectionnez une étiquette, puis faites glisser un objet dans la liste.'
-L.ThankPatrons = 'Je développe Scrap seul. Merci à toutes les personnes dont le soutien me permet de continuer.'
+L.ThankPatrons = 'Je développe Scrap2 seul. Merci à toutes les personnes dont le soutien rend ce travail possible.'
 L.TryKeybinding = 'Essayez un raccourci clavier !'
 L.TryKeybindingText = 'Définissez un raccourci ci-dessous. Survolez ensuite n’importe quel objet et utilisez ce raccourci pour ouvrir le sélecteur d’étiquettes ou appliquer directement une étiquette précise.'
 L.WelcomeScrap2 = 'Bienvenue dans Scrap2'
 L.WelcomeScreen = 'Écran de bienvenue'
-L.WelcomeScreenDescription = 'Découvrez le fonctionnement de Scrap et modifiez les réglages de base.'
+L.WelcomeScreenDescription = 'Apprenez les bases ou modifiez les réglages essentiels.'
 L.Window = 'Fenêtre'
-L.WindowDescription = 'Configurez les actions automatiques, les filtres d’objets, les listes et les étiquettes.|n|cff808080Saisissez |cffa0ff00/scrap|r pour ouvrir la fenêtre.|r'
+L.WindowDescription = 'Gérez les étiquettes, les listes, les filtres et les actions automatiques. |cffa0ff00/scrap|r'
 L.WindowSubtitle = 'Gérez les actions automatiques, les étiquettes et les filtres d’objets. Vous pouvez configurer tout l’addon ici.'
 L.WindowTitle = 'La fenêtre'

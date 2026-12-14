@@ -1,3 +1,7 @@
+--[[
+	Korean Localization
+--]]
+
 local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2_Config', 'koKR')
 if not L then return end
 
@@ -20,20 +24,20 @@ L.DropItemText = '가방에서 아이템을 잡동사니 판매 버튼으로 끌
 L.ExternalLinks = '외부 링크'
 L.FAQ = '자주 묻는 질문'
 L.FAQs = {
-	'Scrap 창은 어떻게 열 수 있나요?',
-	'채팅창에 |cnPASSIVE_SPELL_FONT_COLOR:/scrap|r을 입력하거나 위 버튼을 클릭하세요.'
-		.. (AddonCompartmentFrame and ' 미니맵 옆의 |cnPASSIVE_SPELL_FONT_COLOR:애드온 메뉴|r를 열고 Scrap을 선택해도 됩니다.' or ''),
+	'Scrap2 창은 어떻게 열나요?',
+	'채팅에 |cffa0ff00/scrap|r를 입력하거나 단축키를 설정하거나 위의 |cnPASSIVE_SPELL_FONT_COLOR:창|r을 클릭하세요.'
+		.. (AddonCompartmentFrame and ' 미니맵 옆의 |cnPASSIVE_SPELL_FONT_COLOR:애드온 모음집|r에서 Scrap2를 선택할 수도 있습니다.' or ''),
 	'아이템에 직접 태그를 지정하려면 어떻게 하나요?',
-	'아이템에 태그를 지정하는 방법은 세 가지입니다.|n'
-		.. '• Scrap 창에서 태그를 선택한 다음 아이템을 창으로 끌어다 놓으세요.|n'
-		.. '• |cnPASSIVE_SPELL_FONT_COLOR:게임 설정 -> 단축키|r에서 태그 선택 메뉴를 열거나 특정 태그를 지정할 단축키를 설정하세요. 아이템에 마우스를 올리고 단축키를 누르세요. 메뉴가 열리면 태그를 선택하세요.|n'
-		.. '• 아이템을 상인의 |cnPASSIVE_SPELL_FONT_COLOR:잡동사니 판매|r나 은행의 |cnPASSIVE_SPELL_FONT_COLOR:아이템 보관|r처럼 해당 태그에 연결된 버튼에 끌어다 놓으세요.',
-	'Scrap이 자동으로 태그를 지정하는 아이템을 어떻게 변경하나요?',
-	'Scrap 창 오른쪽 위의 |cnPASSIVE_SPELL_FONT_COLOR:아이템 필터|r를 여세요. 필터링할 아이템 유형마다 태그를 선택하세요. 슬라이더로 저레벨 아이템의 기준을 조정할 수 있습니다.',
-	'Scrap이 왜 잡동사니를 전부 판매하지 않았나요?',
-	'|cnPASSIVE_SPELL_FONT_COLOR:안전 판매|r는 마지막에 판매한 아이템이 상인의 |cnPASSIVE_SPELL_FONT_COLOR:재구입|r 탭에 들어가도록 한 번에 12묶음까지만 판매합니다. 다음 묶음을 판매하려면 |cnPASSIVE_SPELL_FONT_COLOR:잡동사니 판매|r를 다시 클릭하세요. 판매 가능한 묶음을 한꺼번에 팔려면 Scrap 창에서 |cnPASSIVE_SPELL_FONT_COLOR:상인|r 태그를 마우스 오른쪽 버튼으로 클릭하고 |cnPASSIVE_SPELL_FONT_COLOR:안전 판매|r를 끄세요.',
-	'Bagnon/Bagnonium에서 Scrap 태그가 제대로 표시되지 않습니다.',
-	'|cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r를 설치하면 BagBrother 기반 창에 Scrap 태그가 표시됩니다.'
+	'다음 세 가지 방법 중 하나를 사용하세요.|n'
+		.. '• Scrap2 창에서 태그를 선택한 뒤 아이템을 목록으로 끌어다 놓으세요.|n'
+		.. '• 위의 |cnPASSIVE_SPELL_FONT_COLOR:단축키 설정|r을 열어 태그 선택기나 특정 태그에 단축키를 지정하세요. 아이템에 마우스를 올리고 단축키를 누르세요.|n'
+		.. '• 아이템을 상인의 |cnPASSIVE_SPELL_FONT_COLOR:잡동사니 판매|r 또는 은행의 |cnPASSIVE_SPELL_FONT_COLOR:아이템 보관|r 버튼에 끌어다 놓으면 해당 태그가 지정됩니다.',
+	'Scrap2가 자동으로 태그를 지정할 아이템은 어떻게 바꾸나요?',
+	'Scrap2 창 오른쪽 위의 |cnPASSIVE_SPELL_FONT_COLOR:아이템 필터|r를 여세요. 각 범주의 태그를 선택하고 슬라이더로 저레벨 아이템의 기준을 조정하세요.',
+	'Scrap2가 왜 12묶음만 판매했나요?',
+	'|cnPASSIVE_SPELL_FONT_COLOR:안전 판매|r는 판매한 물건을 모두 되살 수 있도록 한 번에 12묶음까지만 판매합니다. 다음 묶음을 판매하려면 |cnPASSIVE_SPELL_FONT_COLOR:잡동사니 판매|r를 다시 클릭하세요.|n|n판매 대상 묶음을 한꺼번에 판매하려면 Scrap2 창의 |cnPASSIVE_SPELL_FONT_COLOR:상인|r 태그를 우클릭하고 |cnPASSIVE_SPELL_FONT_COLOR:안전 판매|r를 끄세요.',
+	'Bagnon이나 Bagnonium에서 태그를 보려면 어떻게 하나요?',
+	'|cnPASSIVE_SPELL_FONT_COLOR:Bagnon - Scrap Support|r를 설치하세요. 두 애드온에서 태그를 표시하는 기능을 비롯해 여러 기능을 제공합니다.'
 }
 L.JoinDiscord = 'Discord 서버 참여'
 L.KeybindingsDescription = '아이템에 태그를 지정하거나 아이템을 파괴하는 단축키를 설정합니다.'
@@ -47,13 +51,13 @@ L.QuickTagging = '간편하게 태그 지정'
 L.QuickTaggingSubtitle = '단축키를 써 보거나 아이템을 Scrap2 버튼으로 끌어다 놓는 것을 적극 추천합니다.'
 L.TagItem = '아이템에 태그 지정'
 L.TagItemText = '태그를 선택한 다음 아이템을 목록으로 끌어다 놓으세요.'
-L.ThankPatrons = 'Scrap은 혼자 개발하고 있습니다. 개발을 계속할 수 있도록 후원해 주시는 모든 분께 감사드립니다.'
+L.ThankPatrons = 'Scrap2는 혼자 개발하고 있습니다. 개발을 이어갈 수 있도록 도와주신 모든 분께 감사드립니다.'
 L.TryKeybinding = '단축키를 사용해 보세요!'
 L.TryKeybindingText = '아래에서 단축키를 설정하세요. 그런 다음 아무 아이템에나 마우스를 올리고 단축키를 누르면 태그 선택기를 열거나 특정 태그를 바로 지정할 수 있습니다.'
 L.WelcomeScrap2 = 'Scrap2에 오신 것을 환영합니다'
 L.WelcomeScreen = '시작 화면'
-L.WelcomeScreenDescription = 'Scrap의 작동 방식을 알아보고 기본 설정을 변경합니다.'
+L.WelcomeScreenDescription = '기본 사용법을 익히거나 주요 설정을 변경하세요.'
 L.Window = '창'
-L.WindowDescription = '자동 동작, 아이템 필터, 목록, 태그를 설정합니다.|n|cff808080창을 열려면 |cffa0ff00/scrap|r을 입력하세요.|r'
+L.WindowDescription = '태그, 목록, 필터 및 자동 작업을 관리하세요. |cffa0ff00/scrap|r'
 L.WindowSubtitle = '자동 동작, 태그, 아이템 필터를 관리하세요. 이 창에서 애드온의 모든 기능을 설정할 수 있습니다.'
 L.WindowTitle = 'Scrap2 창'

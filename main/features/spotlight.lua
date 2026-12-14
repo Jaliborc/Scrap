@@ -41,7 +41,7 @@ function Spotlight:UpdateButton(button)
 	glow:SetShown(tag.glow)
 	
 	if button.IconQuestTexture then
-		button.IconQuestTexture:SetAlpha(tag.glow and 0 or 1)
+		button.IconQuestTexture:SetAlpha(tag.stamp and 0 or 1)
 	end
 	if button.IconBorder then
 		button.IconBorder:SetAlpha(tag.glow and 0 or 1)
@@ -65,13 +65,4 @@ function Spotlight:CreateTextures(button)
 	icon.Glow = glow
 	self.Buttons[button] = icon
 	return icon
-end
-
-if Bagnonium then -- temp buggy hack so I can test while I play
-	hooksecurefunc(Bagnonium.Item, 'UpdateBorder', function(button)
-		if button.IconGlow and Spotlight.Buttons[button] and Spotlight.Buttons[button]:IsShown() then
-			button.IconGlow:Hide()
-			button.IconBorder:Hide()
-		end
-	end)
 end
