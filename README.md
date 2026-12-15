@@ -1,4 +1,4 @@
-![Preview](https://jaliborc.com/media/addons/large/scrap/sell-junk.webp)
+![Preview](https://cdn.jsdelivr.net/gh/Jaliborc/Scrap@web/sell-junk.webp)
 
 [![Install](https://img.shields.io/badge/install-curseforge-f16436)](https://www.curseforge.com/wow/addons/pettracker)
 [![Patreon](https://img.shields.io/badge/news-patreon-ff424d)](https://www.patreon.com/jaliborc)
@@ -12,4 +12,4 @@ It comes with multiple (optional) intelligent junk filters, and can even memoriz
 It can also automatically repair your equipment.
 Finally, a wide assortment of plugins are available that add extra functionality, such as support for [Bagnon](https://www.curseforge.com/wow/addons/bagnon-scrap), [ElvUI](https://www.curseforge.com/wow/addons/scrap-elvui) [DataBroker](https://www.curseforge.com/wow/addons/scrap-broker), or an automatic [inventory cleaner](https://www.curseforge.com/wow/addons/scrap-cleaner).
 
-![Preview](https://jaliborc.com/media/addons/large/scrap/bagnon.webp)
+![Preview](https://cdn.jsdelivr.net/gh/Jaliborc/Scrap@web/bagnon.webp)
