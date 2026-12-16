@@ -29,20 +29,23 @@ end
 
 function Spotlight:UpdateButton(button)
 	local tag = Scrap2:GetTagInfo(self:GetItem(button))
+	local r,g,b,a = ColorMixin.GetRGBA(tag.color)
 
 	local icon = self.Buttons[button] or self:CreateTextures(button)
     icon[tag.icon and 'SetTexture' or 'SetAtlas'](icon, tag.icon or tag.atlas)
 	icon:SetShown(tag.stamp)
 
 	local glow = icon.Glow
-	glow:SetVertexColor(ColorMixin.GetRGBA(tag.color))
+	glow:SetVertexColor(r,g,b,a)
 	glow:SetShown(tag.glow)
 
-	if button.NewItemTexture and tag.glow then
-		button.NewItemTexture:SetAtlas('bags-glow-white')
-		button.NewItemTexture:SetVertexColor(ColorMixin.GetRGBA(tag.color))
-	else
-		button.NewItemTexture:SetVertexColor(1,1,1)
+	if button.NewItemTexture then
+		if tag.glow then
+			button.NewItemTexture:SetAtlas('bags-glow-white')
+			button.NewItemTexture:SetVertexColor(r,g,b,a)
+		else
+			button.NewItemTexture:SetVertexColor(1,1,1)
+		end
 	end
 	
 	if button.IconQuestTexture then
