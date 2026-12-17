@@ -255,7 +255,7 @@
 	</Frame>
 
 	<Script file="frame.lua"/>
+	<Script file="editPopup.lua"/>
 	<Script file="menus.lua"/>
-	<Script file="popup.lua"/>
 	<Script file="icons.lua"/>
 </Ui>
