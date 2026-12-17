@@ -6,7 +6,6 @@
 ## X-License: All Rights Reserved
 ## Category: Bags & Inventory
 
-## X-Development: True
 ## OptionalDeps: WoWUnit
 ## SavedVariables: Scrap2Account
 ## SavedVariablesPerCharacter: Scrap2Character

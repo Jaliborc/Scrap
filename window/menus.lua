@@ -131,14 +131,9 @@ end
 local function newList(source)
 	Sushi.Popup {
 		id = 'Scrap2_NewList', text = L.EnterListName, editBox = '', button1 = OKAY, button2 = CANCEL,
+		CanAccept = function(_, name) return strtrim(name or '') ~= '' and not Scrap2Account.lists[name] end,
 		OnAccept = function(_, name)
-			local lists = Scrap2Account.lists
-			name = strtrim(name or '')
-			if name ~= '' and not lists[name] then
-				lists[name] = Menus:SetDefaults(source and Mixin({}, source) or {}, Scrap2.Settings.BaseList)
-			else
-				UIErrorsFrame:AddMessage(L.UniqueListNames, 1, 0.1, 0.1)
-			end
+			Scrap2Account.lists[name] = Menus:SetDefaults(source and Mixin({}, source) or {}, Scrap2.Settings.BaseList)
 		end
 	}
 end

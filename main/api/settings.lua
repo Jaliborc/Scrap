@@ -155,15 +155,6 @@ function Sets:OnLoad()
 		end
 	end
 
-	--[[for i = 1,10000 do
-		local k = 0
-		while not C_Item.GetItemInfoInstant(k) do
-			k = fastrandom(1, 50000)
-		end
-
-		Scrap2.List[k] = fastrandom(0,3) * 5
-	end]]--
-
 	--- migrate settings from Scrap1
 	for _, key in ipairs{GetBindingKey('SCRAP_TOGGLE')} do
 		if SetBinding(key, 'SCRAP_TAG_5') then
