@@ -1,3 +1,8 @@
+### 12.1.14
+* Updated dependencies.
+* Tutorial window design has been updated to automatically change to match each game version.
+* Fixed some issues with automated learning (by __lansman__).
+
 ### 12.1.13
 * __Classic__ and __Forever__: Charred Razormane Wand, Razormane Backstabber and Razormane War Shield (soulbound drops for the Barrens quest "Weapons of Choice") are no longer considered junk by default.
 * __All__: Hardened the merchant, junk-detection, learning and visualizer paths against errors from uncached or missing item data, plus  fixes in ItemSearch, SecureTabs and Sushi (by _TronWoWGamer_).
