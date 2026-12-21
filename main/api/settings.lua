@@ -119,6 +119,8 @@ Sets.Defaults = {
 --[[ Startup ]]--
 
 function Sets:OnLoad()
+	self:Migrate()
+
 	for id, tag in pairs(self.BaseTags) do
 		local r,g,b,a = unpack(tag.color)
 
@@ -154,13 +156,6 @@ function Sets:OnLoad()
 			_G['BINDING_NAME_SCRAP_TAG_' .. id] = L.TagBinding:format(Scrap2:GetTagName(id, 14))
 		end
 	end
-
-	--- migrate settings from Scrap1
-	for _, key in ipairs{GetBindingKey('SCRAP_TOGGLE')} do
-		if SetBinding(key, 'SCRAP_TAG_5') then
-			return SaveBindings(GetCurrentBindingSet())
-		end
-	end
 end
 
 function Sets:IsPlayerEnchanter()
@@ -169,5 +164,82 @@ function Sets:IsPlayerEnchanter()
 		if lineID == 333 then
 			return true
 		end
+	end
+end
+
+
+--[[ Scrap1 Migration. Will be deprecated eventually ]]--
+
+local function import(target, key, value)
+	if target[key] == nil then
+		target[key] = value
+	end
+end
+
+local function importList(list, old)
+	if type(old) ~= 'table' then return end
+
+	for id, junk in pairs(old) do
+		if type(id) == 'number' and type(junk) == 'boolean' then
+			import(list, id, junk and 5 or 0)
+		end
+	end
+end
+
+function Sets:Migrate()
+	local account, character = Scrap_Sets, Scrap_CharSets
+	if type(account) ~= 'table' and type(character) ~= 'table' then return end
+
+	Scrap2Account = Scrap2Account or {}
+	Scrap2Character = Scrap2Character or {}
+	Scrap2Account.lists = Scrap2Account.lists or {}
+	local lists, filters = Scrap2Account.lists, Scrap2Character
+	local migrated
+
+	if type(account) == 'table' and not account.migratedToScrap2 then
+		Scrap2Account.tags = Scrap2Account.tags or {}
+		Scrap2Account.tags[5] = Scrap2Account.tags[5] or {}
+		lists[DEFAULT] = lists[DEFAULT] or {}
+
+		local merchant = Scrap2Account.tags[5]
+		import(merchant, 'auto', account.sell)
+		import(merchant, 'repair', account.repair)
+		import(merchant, 'guildRepair', account.guild)
+		import(merchant, 'safe', account.safe)
+		import(merchant, 'stamp', account.icons)
+		import(merchant, 'glow', account.glow)
+		importList(lists[DEFAULT], account.list)
+		account.migratedToScrap2 = true
+		migrated = true
+	end
+
+	if type(character) == 'table' and not character.migratedToScrap2 then
+		import(filters, 'soulboundGear', character.equip and 5 or 0)
+		import(filters, 'unusable', character.unusable and 5 or 0)
+		import(filters, 'consumables', character.consumable and 5 or 0)
+		import(filters, 'gearLvl', character.equipLvl or 0.15)
+		import(filters, 'iLvl', character.consumableLvl or 0.15)
+
+		local list = {}
+		importList(list, character.list)
+		if next(list) then
+			local base = UnitName('player') .. '-' .. GetRealmName()
+			local name, suffix = base, 2
+			while lists[name] do
+				name, suffix = base .. ' (' .. suffix .. ')', suffix + 1
+			end
+
+			lists[name] = list
+			if not character.share then
+				import(filters, 'list', name)
+			end
+		end
+
+		character.migratedToScrap2 = true
+		migrated = true
+	end
+
+	if migrated then
+		Scrap2:Print('SYSTEM', L.SettingsConverted)
 	end
 end
