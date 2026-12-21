@@ -4,7 +4,6 @@
 --]]
 
 local Tab = Scrap2:NewModule('MerchantTab', LibStub('SecureTabs-2.0'):Add(MerchantFrame, nil, 'Scrap2'))
-local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local W,H = MerchantFrame:GetSize()
 
 function Tab:OnSelect()
