@@ -147,7 +147,7 @@ end
 
 function Frame:OnItemData(id, success)
 	if success then
-		self:Delay(0.5, 'UpdateItems', true)
+		self:Delay(0.5, 'UpdateItems')
 		self:CacheItem(id)
 	end
 end
