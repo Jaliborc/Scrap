@@ -9,12 +9,14 @@ local Sushi = LibStub('Sushi-3.3')
 
 local WINDOW_FLIPBOOK = {
 	flipbook = 'Interface/AddOns/Scrap2/art/window-tutorial',
-	columns = 8, rows = 8, fps = 8
+	columns = 8, rows = 8, fps = 8,
+	width = 288, height = 288
 }
 
 local TAGGING_FLIPBOOK = {
 	flipbook = 'Interface/AddOns/Scrap2/art/tagging-tutorial',
-	columns = 8, rows = 16, frames = 96, fps = 8
+	columns = 8, rows = 16, frames = 96, fps = 8,
+	width = 288, height = 192
 }
 
 
@@ -100,14 +102,14 @@ function Welcome:WindowPage(group)
 		self:Instruction(text, L.ChangeOptions, L.ChangeOptionsText, 12)
 		self:Instruction(text, L.AutomaticTagging, L.AutomaticTaggingText, 12)
 		self:Instruction(text, L.OpenAnytime, L.OpenAnytimeText, 12)
-	end, WINDOW_FLIPBOOK, 288,288)
+	end, WINDOW_FLIPBOOK)
 end
 
 function Welcome:TaggingPage(group)
 	self:VideoColumns(group, function(text)
 		self:Instruction(text, L.TryKeybinding, L.TryKeybindingText)
 		self:Instruction(text, L.DropItem, L.DropItemText:format(Scrap2:GetTagName(5, 14), Scrap2:GetTagName(25, 14)), 12)
-	end, TAGGING_FLIPBOOK, 192,288)
+	end, TAGGING_FLIPBOOK)
 
 	group:Add('Header', KEY_BINDINGS, GameFontNormalLarge):SetKeys {top = 20, bottom = 18, left = 30}
 	for index = 1, GetNumBindings() do
@@ -144,7 +146,7 @@ function Welcome:Column(row, title, populate)
 		end, true)
 end
 
-function Welcome:VideoColumns(group, populate, flipbook, height, width)
+function Welcome:VideoColumns(group, populate, flipbook)
 	group:Add('Group')
 	     :SetKeys {centerX = true}
 	     :SetFlow('HORIZONTAL', 'BOTH')
@@ -154,7 +156,7 @@ function Welcome:VideoColumns(group, populate, flipbook, height, width)
 				canvas:Rect(-2, -2, -2, -2):SetColorTexture(.06, .04, .03)
 				canvas:Rect(-1, -1, -1, -1):SetColorTexture(.58, .43, .23)
 				canvas:Draw(flipbook)
-			end, width, height):SetKeys {left = 12, right = 12, top = 8}
+			end, flipbook.width, flipbook.height):SetKeys {left = 12, right = 12, top = 8}
 		end, true)
 end
 
