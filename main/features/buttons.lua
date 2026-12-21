@@ -153,8 +153,8 @@ function Buttons:OnEnter()
 
 	if held == 'item' or stats.stacks > 0 then
 		if held == 'item' then
-			local label = Scrap2:GetTag(id) == tag.id and L.UntagItem or L.TagItem
-			tip:SetText(format(label, Scrap2:GetItemName(id, 14), Scrap2:GetTagName(tag.id, 14)))
+			local result = Scrap2:GetTag(id) ~= tag.id and Scrap2:GetTagName(tag.id, 14) or NONE
+			tip:SetText(format(L.TagItem, Scrap2:GetItemName(id, 14), result))
 		else
 			for i, count in pairs(stats.qualities) do
 				local r,g,b = ITEM_QUALITY_COLORS[i].color:GetRGB()
