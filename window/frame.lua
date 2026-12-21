@@ -211,6 +211,10 @@ function Frame:UpdateTags()
 		tAppendAll(enabled, disabled)
 	end
 
+	if not Scrap2.Tags[self.activeTag] then
+		self.activeTag = 0
+	end
+
 	self.TagsBox:SetDataProvider(CreateDataProvider(enabled))
 	self:UpdateItems(true)
 end

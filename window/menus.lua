@@ -204,8 +204,25 @@ function Menus:TagOptions(tag)
 			drop:CreateButton(DELETE_ICON, function()
 				Sushi.Popup {
 					text = format(L.DeleteTag, Scrap2:GetTagName(tag.id, 14)), button1 = OKAY, button2 = CANCEL,
-					OnAccept = function() Scrap2.Frame.EditPopup:SaveTag(tag.id, nil) end,
-					whileDead = 1, exclusive = 1, hideOnEscape = 1 }
+					whileDead = 1, exclusive = 1, hideOnEscape = 1,
+					OnAccept = function()
+						for _, list in pairs(Scrap2Account.lists) do
+							for item, id in pairs(list) do
+								if id == tag.id then
+									list[item] = nil
+								end
+							end
+						end
+
+						for key, id in pairs(Scrap2.Filters) do
+							if id == tag.id then
+								Scrap2.Filters[key] = 0
+							end
+						end
+
+						Scrap2.Frame.EditPopup:SaveTag(tag.id)
+						Scrap2:SendSignal('LIST_CHANGED')
+					end}
 			end)
 		end
 	end

@@ -36,13 +36,13 @@ function Popup:OkayButton_OnClick()
 	self.tag.id = self.tag.id or self:NextAvailableID()
 	self.tag.name = self.BorderBox.IconSelectorEditBox:GetText()
 	self.tag.atlas = self.BorderBox.SelectedIconArea.SelectedIconButton.Icon:GetAtlas()
-	self:SaveTag(self.tag.id, self.tag)
+	self:SaveTag(self.tag.id, self.tag, true)
 	self:Hide()
 end
 
-function Popup:SaveTag(id, tag)
-	Scrap2.Tags[id] = tag
-	Scrap2.Filters[id] = true
+function Popup:SaveTag(id, data, enabled)
+	Scrap2.Tags[id] = data
+	Scrap2.Filters[id] = enabled
 	Scrap2:SendSignal('TAGS_CHANGED')
 end
 
