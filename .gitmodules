@@ -22,8 +22,8 @@
 [submodule "libs/Poncho-2.0"]
 	path = libs/Poncho-2.0
 	url = https://github.com/Jaliborc/Poncho-2.0.git
-[submodule "libs/Sushi-3.2"]
-	path = libs/Sushi-3.2
+[submodule "libs/Sushi-3.3"]
+	path = libs/Sushi-3.3
 	url = https://github.com/Jaliborc/Sushi-3.2.git
 [submodule "libs/StaleCheck-1.0"]
 	path = libs/StaleCheck-1.0
