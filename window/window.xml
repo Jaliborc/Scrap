@@ -1,0 +1,261 @@
+<Ui>
+	<!-- All Rights Reserved -->
+	<Include file="localization/localization.xml"/>
+
+	<Frame name="Scrap2Container" parent="UIParent" hidden="true">
+		<Frames>
+			<Frame parentKey="Frame" inherits="PortraitFrameTemplate, Scrap2FrameSize" toplevel="true" enableMouse="true">
+				<Frames>
+					<Frame parentKey="LeftInset" useParentLevel="true" inherits="Scrap2LeftInset">
+						<Size x="144"/>
+						<Anchors>
+							<Anchor point="TOPLEFT" x="4" y="-60"/>
+						</Anchors>
+					</Frame>
+
+					<Frame parentKey="RightInset" useParentLevel="true" inherits="Scrap2RightInset">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeKey="$parent.LeftInset" relativePoint="TOPRIGHT"/>
+						</Anchors>
+					</Frame>
+
+					<EventFrame parentKey="ScrollBar" inherits="Scrap2ScrollBar"/>
+
+					<DropdownButton parentKey="FiltersDropdown" inherits="WowStyle1FilterDropdownTemplate">
+						<Anchors>
+							<Anchor point="RIGHT" relativeKey="$parent.RightInset" relativePoint="TOPRIGHT" x="-8" y="17"/>
+						</Anchors>
+					</DropdownButton>
+					<Button parentKey="ProfileButton" inherits="IconButtonTemplate" alpha="0.8">
+						<KeyValues>
+							<KeyValue key="icon" value="Interface\Addons\Scrap\art\person" type="string"/>
+							<KeyValue key="useIconAsHighlight" value="true" type="boolean"/>
+							<KeyValue key="iconSize" value="20" type="number"/>
+						</KeyValues>
+						<Anchors>
+							<Anchor point="RIGHT" relativeKey="$parent.FiltersDropdown" relativePoint="LEFT" x="-10"/>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								MenuUtil.CreateContextMenu(self, Scrap2.Menus.ListManagement)
+							</OnClick>
+						</Scripts>
+					</Button>
+
+					<EditBox parentKey="SearchBox" inherits="SearchBoxTemplate" letters="50">
+						<Size x="300" y="20"/>
+						<Anchors>
+							<Anchor point="TOPLEFT" x="80" y="-35"/>
+						</Anchors>
+					</EditBox>
+
+					<Frame parentKey="TagsBox" inherits="WowScrollBoxList">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeKey="$parent.LeftInset" x="4" y="-5"/>
+							<Anchor point="BOTTOMRIGHT" relativeKey="$parent.LeftInset" x="-4" y="5"/>
+						</Anchors>
+					</Frame>
+
+					<Frame parentKey="ItemsBox" inherits="WowScrollBoxList">
+						<Anchors>
+							<Anchor point="BOTTOMRIGHT" relativeKey="$parent.RightInset" y="4"/>
+							<Anchor point="TOPLEFT" relativeKey="$parent.RightInset" y="-4"/>
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString parentKey="EmptyTitle" inherits="GameFontNormalLarge" maxLines="1">
+									<Size x="400"/>
+									<Anchors> <Anchor point="CENTER" y="16"/> </Anchors>
+								</FontString>
+								<FontString parentKey="EmptyHint" inherits="GameFontHighlight" alpha="0.8">
+									<Size x="340"/>
+									<Anchors> <Anchor point="TOP" relativeKey="$parent.EmptyTitle" relativePoint="BOTTOM" y="-8"/> </Anchors>
+								</FontString>
+							</Layer>
+						</Layers>
+						<Frames>
+							<Frame parentKey="DropOverlay" enableMouse="false" hidden="true">
+								<Anchors>
+									<Anchor point="TOPLEFT" x="3" y="1"/>
+									<Anchor point="BOTTOMRIGHT" x="-3" y="-1"/>
+								</Anchors>
+								<Layers>
+									<Layer level="OVERLAY">
+										<Texture file="Interface\Buttons\ButtonHilight-Square" alphaMode="ADD" setAllPoints="true">
+											<TextureSliceMargins left="10" right="10" top="10" bottom="10"/>
+										</Texture>
+									</Layer>
+								</Layers>
+							</Frame>
+						</Frames>
+					</Frame>
+
+					<Button parentKey="NewTag" inherits="MagicButtonTemplate">
+						<Size x="142" y="22"/>
+						<Anchors> <Anchor point="BOTTOMLEFT"/> </Anchors>
+						<Scripts>
+							<OnClick> self:GetParent().EditPopup:Display() </OnClick>
+						</Scripts>
+					</Button>
+
+					<Frame parentKey="EditPopup" inherits='IconSelectorPopupFrameTemplate' hidden="true">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativePoint="TOPRIGHT"/>
+						</Anchors>
+					</Frame>
+				</Frames>
+			</Frame>
+		</Frames>
+	</Frame>
+
+	<Button name="Scrap2TagButtonTemplate" registerForClicks="anyUp" virtual="true">
+		<Size y="32"/>
+		<Layers>
+			<Layer level="BORDER">
+				<Texture parentKey="Ring" inherits="Scrap2RingTexture"/>
+			</Layer>
+			<Layer level="HIGHLIGHT">
+				<Texture parentKey="RingGlow" inherits="Scrap2RingTexture" alphaMode="ADD"/>
+			</Layer>
+			<Layer level="BACKGROUND" textureSubLevel="-2">
+				<Texture parentKey="Selection" atlas="Options_List_Active" alphaMode="ADD" alpha="0.55" setAllPoints="true"/>
+			</Layer>
+			<Layer level="BACKGROUND" textureSubLevel="-1">
+				<Texture parentKey="Bg" setAllPoints="true">
+					<Color r="0" g="0" b="0" a="0.4"/>
+				</Texture>
+			</Layer>
+			<Layer level="BACKGROUND">
+				<Texture parentKey="Icon">
+					<Size x="20" y="20"/>
+					<Anchors>
+						<Anchor point="LEFT" x="8"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="BORDER">
+				<Texture parentKey="Checked" atlas="Lighttrait-glow" alphaMode="ADD" alpha="0.7">
+				 	<Size x="30" y="30"/>
+					<Anchors>
+						<Anchor point="LEFT" x="3.5"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="HIGHLIGHT">
+				<Texture parentKey="IconGlow" alphaMode="ADD" alpha="0.4">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.Icon"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.Icon"/>
+					</Anchors>
+				</Texture>
+				<MaskTexture parentKey="Mask" atlas="CircleMaskScalable">
+					<Size x="20" y="20"/>
+					<Anchors>
+						<Anchor point="CENTER" relativeKey="$parent.Ring"/>
+					</Anchors>
+					<MaskedTextures>
+						<MaskedTexture childKey="Bg"/>
+						<MaskedTexture childKey="Icon"/>
+						<MaskedTexture childKey="IconGlow"/>
+					</MaskedTextures>
+				</MaskTexture>
+			</Layer>
+		</Layers>
+		<HighlightTexture atlas="Options_List_Active" alphaMode="ADD" alpha="0.45"/>
+		<ButtonText maxLines="1">
+			<Anchors>
+				<Anchor point="LEFT" x="36"/>
+				<Anchor point="RIGHT" x="-5"/>
+			</Anchors>
+		</ButtonText>
+		<Scripts>
+			<OnClick> Scrap2.Frame.OnTagClick(self, button) </OnClick>
+			<OnEnter>
+				if self.tag.id > 0 then
+					GameTooltip:SetOwner(self, 'ANCHOR_RIGHT')
+					GameTooltip:AddLine(self.tag.name, 1,1,1)
+					GameTooltip:AddLine('|A:NPE_RightClick:14:14|a' .. OPTIONS)
+					GameTooltip:Show()
+				end
+				PlaySound(286132)
+			</OnEnter>
+			<OnLeave function="GameTooltip_Hide"/>
+		</Scripts>
+	</Button>
+	
+	<Frame name="Scrap2TagSeparatorTemplate" virtual="true">
+		<Size y="10"/>
+		<Layers>
+			<Layer level="ARTWORK">
+				<Texture atlas="Options_HorizontalDivider" useAtlasSize="true">
+					<Anchors>
+						<Anchor point="LEFT" x="4"/>
+						<Anchor point="RIGHT" x="-4"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+		</Layers>
+	</Frame>
+
+	<Button name="Scrap2ItemButtonTemplate" inherits="Scrap2ItemSize" registerForClicks="anyUp" virtual="true">
+		<Layers>
+			<Layer level="BORDER">
+				<Texture parentKey="Icon" inherits="Scrap2ItemIcon">
+					<Anchors> <Anchor point="LEFT" x="4"/> </Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="BACKGROUND">
+				<Texture parentKey="Bg" atlas="GarrMission_FollowerListButton" setAllPoints="true"/>
+			</Layer>
+			<Layer level="HIGHLIGHT">
+				<Texture parentKey="BgHighlight" atlas="PetList-ButtonHighlight" alphaMode="ADD">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.Bg"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.Bg"/>
+					</Anchors>
+				</Texture>
+				<Texture parentKey="IconHighlight" file="Interface\Buttons\ButtonHilight-Square" alphaMode="ADD">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativeKey="$parent.Icon"/>
+						<Anchor point="BOTTOMRIGHT" relativeKey="$parent.Icon"/>
+					</Anchors>
+				</Texture>
+			</Layer>
+		</Layers>
+		<ButtonText maxLines="3">
+			<Anchors>
+				<Anchor point="LEFT" relativePoint="RIGHT" relativeKey="$parent.Icon" x="7"/>
+				<Anchor point="RIGHT" x="-6"/>
+			</Anchors>
+		</ButtonText>
+		<NormalFont style="GameFontHighlightSmallLeft"/>
+		<Scripts>
+			<OnClick> Scrap2.Picker:Open() </OnClick>
+			<OnEnter>
+				GameTooltip:SetOwner(self, 'ANCHOR_RIGHT')
+				GameTooltip:SetItemByID(self.id)
+				GameTooltip:Show()
+				PlaySound(286119)
+			</OnEnter>
+			<OnLeave function="GameTooltip_Hide"/>
+		</Scripts>
+	</Button>
+
+	<Frame name="Scrap2SliderTemplate" virtual="true">
+		<Size x="100" y="20"/>
+		<Frames>
+			<Slider parentKey="Slider" inherits="UnitPopupSliderTemplate" minValue="0" maxValue="100">
+				<Size x="0" y="17"/>
+				<Anchors>
+					<Anchor point="RIGHT" x="-40" y="0"/>
+					<Anchor point="LEFT"/>
+				</Anchors>
+			</Slider>
+		</Frames>
+	</Frame>
+
+	<Script file="frame.lua"/>
+	<Script file="editPopup.lua"/>
+	<Script file="menus.lua"/>
+	<Script file="icons.lua"/>
+</Ui>

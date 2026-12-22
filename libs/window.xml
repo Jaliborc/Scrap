@@ -1,0 +1,6 @@
+<Ui>
+	<Script file="Sushi-3.3\classes\core\Labeled.lua"/>
+	<Script file="Sushi-3.3\classes\edits\Editable.lua"/>
+	<Script file="Sushi-3.3\classes\edits\Box.lua"/>
+	<Script file="Sushi-3.3\classes\edits\Dark.lua"/>
+</Ui>

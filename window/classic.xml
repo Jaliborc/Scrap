@@ -1,0 +1,46 @@
+<Ui>
+	<!-- All Rights Reserved -->
+
+	<Frame name="Scrap2FrameSize" virtual="true">
+		<Size x="677" y="444"/>
+	</Frame>
+
+	<Frame name="Scrap2LeftInset" virtual="true" inherits="InsetFrameTemplate">
+		<Anchors>
+			<Anchor point="BOTTOMLEFT" x="4" y="26"/>
+		</Anchors>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture parentKey="Bg" atlas="ClassHall_StoneFrame-BackgroundTile" vertTile="true" horizTile="true"/>
+			</Layer>
+		</Layers>
+	</Frame>
+
+	<Frame name="Scrap2RightInset" virtual="true" inherits="InsetFrameTemplate">
+		<Anchors>
+			<Anchor point="BOTTOMRIGHT" x="-28" y="7"/>
+		</Anchors>
+	</Frame>
+
+	<EventFrame name="Scrap2ScrollBar" virtual="true" inherits="WowTrimScrollBar">
+		<Anchors>
+			<Anchor point="TOPLEFT" relativeKey="$parent.RightInset" relativePoint="TOPRIGHT" x="-1"/>
+			<Anchor point="BOTTOMLEFT" relativeKey="$parent.RightInset" relativePoint="BOTTOMRIGHT" x="-1"/>
+		</Anchors>
+	</EventFrame>
+
+	<Texture name="Scrap2RingTexture" virtual="true" atlas="Garr_BuildingIconRing_">
+		<Size x="26" y="26"/>
+		<Anchors>
+			<Anchor point="LEFT" x="5"/>
+		</Anchors>
+	</Texture>
+
+	<Button name="Scrap2ItemSize" virtual="true">
+		<Size x="157" y="42"/>
+	</Button>
+
+	<Texture name="Scrap2ItemIcon" virtual="true">
+		<Size x="34" y="34"/>
+	</Texture>
+</Ui>

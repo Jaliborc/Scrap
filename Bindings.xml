@@ -1,19 +1,30 @@
 <Bindings>
-	<Binding name="SCRAP_TOGGLE" category="Scrap">
-		local item = GameTooltip:IsVisible() and select(2, GameTooltip:GetItem())
-		if item then
-			Scrap:ToggleJunk(tonumber(item:match('item:(%d+)')))
-		end
+	<Binding name="SCRAP_WINDOW" category="Scrap2">
+		Scrap2:ToggleWindow()
 	</Binding>
-		<Binding name="SCRAP_DESTROY_ONE" category="Scrap">
-		Scrap:DestroyCheapest()
+	<Binding name="SCRAP_PICKER" category="Scrap2">
+		Scrap2.Picker:Open()
 	</Binding>
-	<Binding name="SCRAP_DESTROY_ALL" category="Scrap">
-		Scrap:DestroyJunk()
+	<Binding name="SCRAP_TAG_5" category="Scrap2">
+		Scrap2.Picker:Toggle(5)
 	</Binding>
-	<Binding name="SCRAP_SELL" category="Scrap">
-		if MerchantFrame:IsShown() and LibStub('C_Everywhere').AddOns.LoadAddOn('Scrap_Merchant') then
-			Scrap.Merchant:Sell()
-		end
+	<Binding name="SCRAP_TAG_10" category="Scrap2">
+		Scrap2.Picker:Toggle(10)
+	</Binding>
+	<Binding name="SCRAP_TAG_15" category="Scrap2">
+		Scrap2.Picker:Toggle(15)
+	</Binding>
+	<Binding name="SCRAP_TAG_20" category="Scrap2">
+		Scrap2.Picker:Toggle(20)
+	</Binding>
+	<Binding name="SCRAP_TAG_25" category="Scrap2">
+		Scrap2.Picker:Toggle(25)
+	</Binding>
+	<Binding name="SCRAP_TAG_35" category="Scrap2">
+		Scrap2.Picker:Toggle(35)
+	</Binding>
+	<Binding name="SCRAP_DESTROY_ONE" category="Scrap2"></Binding>
+	<Binding name="SCRAP_TOGGLE" hidden="true">
+		Scrap2.Picker:Toggle(5)
 	</Binding>
 </Bindings>
