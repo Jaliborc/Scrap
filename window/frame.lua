@@ -69,24 +69,16 @@ function Frame:OnLoad()
 	end)
 
 	local itemGrid = CreateScrollBoxListGridView(3, 6,6,10,10, 5,5)
-	itemGrid:SetElementInitializer('Scrap2ItemButtonTemplate', function(button, id)
+	itemGrid:SetElementInitializer('Scrap2ItemButtonTemplate', function(button, item)
+		local id = item.id
 		button.Icon:SetTexture(C.Item.GetItemIconByID(id))
 		button:SetText(Scrap2:GetItemName(id))
 		button.id = id
 	end)
 
 	self.searchCondition, self.activeTag = self.Yup, 5
-	self.Container, self.Tab = Scrap2Container, Scrap2.MerchantTab
-	self.ItemsPriority = TableUtil.CreatePriorityTable(function(a,b)
-		if a.quality ~= b.quality then
-			return a.quality > b.quality
-		elseif a.class ~= b.class then
-			return a.class > b.class
-		elseif a.subclass ~= b.subclass then
-			return a.subclass > b.subclass
-		end
-		return a.name < b.name
-	end, true)
+	self.Container, self.Tab, self.Items = Scrap2Container, Scrap2.MerchantTab, CreateDataProvider()
+	self.ProfileButton.tooltipTitle = L.Profiles
 
 	self:SetScript('OnShow', self.OnShow)
 	self:SetScript('OnUpdate', self.OnUpdate)
@@ -95,15 +87,17 @@ function Frame:OnLoad()
 	self.ItemsBox:SetScript('OnMouseDown', self.OnDropItem)
 	self.ItemsBox:SetScript('OnReceiveDrag', self.OnDropItem)
 	self.SearchBox:HookScript('OnTextChanged', self.OnSearchChanged)
-	self.ProfileButton.tooltipTitle = L.Profiles
 	self.FiltersDropdown:SetupMenu(Scrap2.Menus.ItemFilters)
 	self.FiltersDropdown:SetText(L.ItemFilters)
-	self.NewTag:SetText(L.NewTag)
 	self.Container:SetSize(self:GetSize())
-	self.TagsBox:Init(tagList)
+	self.NewTag:SetText(L.NewTag)
 
 	ScrollUtil.InitScrollBoxListWithScrollBar(self.ItemsBox, self.ScrollBar, itemGrid)
 	RegisterUIPanel(self.Container, {area = 'left', pushable = 3, whileDead = 1})
+
+	self.TagsBox:Init(tagList)
+	self.Items:SetSortComparator(self.ItemComparator, true)
+	self.ItemsBox:SetDataProvider(self.Items)
 end
 
 
@@ -148,7 +142,6 @@ end
 function Frame:OnItemData(id, success)
 	if success then
 		self:Delay(0.5, 'UpdateItems')
-		self:CacheItem(id)
 	end
 end
 
@@ -220,41 +213,59 @@ function Frame:UpdateTags()
 end
 
 function Frame:UpdateItems(resetScroll)
-	local items = CreateDataProvider()
+	local removed, added = {}, {}
 	local loading = false
+
+	for _, item in self.Items:Enumerate() do
+		removed[item.id] = true
+	end
 
 	for id, tag in pairs(Scrap2.List) do
 		if tag == self.activeTag then
-			if not C.Item.IsItemDataCachedByID(id) then
+			local name, link, quality, _,_,_,_,_,_,_,_, class, subclass = self:GetItemInfo(id)
+			if not link then
 				C.Item.RequestLoadItemDataByID(id)
 				loading = true
-			else
-				self:CacheItem(id)
+			elseif self.searchCondition(link) then
+				if removed[id] then
+					removed[id] = nil
+				else
+					tinsert(added, {id = id, name = name, quality = quality, class = class, subclass = subclass})
+				end
 			end
 		end
 	end
 
-	self.ItemsPriority:Iterate(function(id, info)
-		local tag = rawget(Scrap2.List, id)
-		if tag == self.activeTag and C.Item.IsItemDataCachedByID(id) and self.searchCondition(info.link) then
-			items:InsertInternal(id)
-		end
-	end)
+	self.Items:RemoveAllByPredicate(function(item) return removed[item.id] end)
+	self.Items:InsertTable(added)
 
-	local empty = items:GetSize() == 0 and not loading
+	local empty = self.Items:IsEmpty() and not loading
 	if empty then
 		self.ItemsBox.EmptyTitle:SetText(Scrap2:GetTagName(self.activeTag, 22, true))
 		self.ItemsBox.EmptyHint:SetText(self.SearchBox:GetText() == '' and L.DropHint or L.NoMatches)
 	end
 
-	self.ItemsBox:SetDataProvider(items, not resetScroll)
 	self.ItemsBox.EmptyTitle:SetShown(empty)
 	self.ItemsBox.EmptyHint:SetShown(empty)
+
+	if resetScroll then
+		self.ItemsBox:ScrollToBegin(ScrollBoxConstants.NoScrollInterpolation)
+	end
 end
 
-function Frame:CacheItem(id)
-	if not self.ItemsPriority[id] then
-		local name, link , quality, _,_,_,_,_,_,_,_, class, subclass = C.Item.GetItemInfo(id)
-		self.ItemsPriority[id] = {name = name, link = link, quality = quality, class = class, subclass = subclass}
+function Frame:GetItemInfo(id)
+	if C.Item.IsItemDataCachedByID(id) then
+		return C.Item.GetItemInfo(id)
 	end
+end
+
+function Frame.ItemComparator(a,b)
+	if a.quality ~= b.quality then
+		return a.quality > b.quality
+	elseif a.class ~= b.class then
+		return a.class > b.class
+	elseif a.subclass ~= b.subclass then
+		return a.subclass > b.subclass
+	end
+	return a.name < b.name
 end
