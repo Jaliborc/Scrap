@@ -8,13 +8,13 @@ local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Config')
 local Sushi = LibStub('Sushi-3.3')
 
 local WINDOW_FLIPBOOK = {
-	flipbook = 'Interface/AddOns/Scrap2/art/window-tutorial',
+	flipbook = 'Interface/AddOns/Scrap/art/window-tutorial',
 	columns = 8, rows = 8, fps = 8,
 	width = 288, height = 288
 }
 
 local TAGGING_FLIPBOOK = {
-	flipbook = 'Interface/AddOns/Scrap2/art/tagging-tutorial',
+	flipbook = 'Interface/AddOns/Scrap/art/tagging-tutorial',
 	columns = 8, rows = 16, frames = 96, fps = 8,
 	width = 288, height = 192
 }
@@ -27,7 +27,7 @@ function Welcome:Open()
 		return
 	elseif not self:GetTutorials() then
 		self:RegisterTutorials {
-			savedvariable = {}, key = 'page', flat = true,
+			savedvariable = Scrap2Account, key = 'welcome', flat = true,
 			onShow = function(tutorial, index)
 				local page = tutorial[index]
 				if index == 2 then

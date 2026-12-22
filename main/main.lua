@@ -10,6 +10,7 @@ local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local Scrap2 = LibStub('WildAddon-1.1'):NewAddon('Scrap2', Addon, 'StaleCheck-1.0', 'MutexDelay-1.0')
 Scrap2.NUM_BAGS = NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS
 Scrap2.ON_RETAIL = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE
+Scrap2.ON_FOREVER = WOW_PROJECT_ID == 18
 Scrap2.CUSTOM_TAG_START = 1000
 
 
@@ -24,11 +25,11 @@ function Scrap2:OnLoad()
 	BINDING_NAME_SCRAP_WINDOW = L.ToggleWindow
 	BINDING_NAME_SCRAP_DESTROY_ONE = L.DestroyCheapestJunk
 	
-	SettingsPanel.CategoryList:HookScript('OnShow', function() C.AddOns.LoadAddOn('Scrap2_Config') end)
+	SettingsPanel.CategoryList:HookScript('OnShow', function() C.AddOns.LoadAddOn('Scrap_Config') end)
 	if AddonCompartmentFrame then
 		AddonCompartmentFrame:RegisterAddon {
 			text = 'Scrap2', keepShownOnClick = true, notCheckable = true,
-			icon = 'Interface/Addons/Scrap2/art/scrap-small',
+			icon = 'Interface/Addons/Scrap/art/scrap-small',
 			func = SlashCmdList.Scrap
 		}
 	end
@@ -43,7 +44,7 @@ function Scrap2:ToggleWindow()
 end
 
 function Scrap2:LoadWindow()
-	if not AddOnUtil.LoadAddOn('Scrap2_Window') then
+	if not AddOnUtil.LoadAddOn('Scrap_Window') then
 		return self:Print('SYSTEM', L.MissingAddon:format('Scrap Window'))
 	end
 	return true

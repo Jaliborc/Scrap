@@ -14,7 +14,7 @@ local function isOurSection(element)
 end
 
 local expanded = {}
-local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap2/art/scrap-small:16:16:2:0|t Scrap2'):SetChildren(function(panel)
+local panel = Sushi.ScrollingOptions('|Tinterface/addons/Scrap/art/scrap-small:16:16:2:0|t Scrap2'):SetChildren(function(panel)
 	panel:Add('Group')
 	     :SetKeys {centerX = 1, top = 22, left = 12, right = 12}
 	     :SetBackdrop {template = 'Scrap2BackdropTemplate', padding = {top = 2, bottom = 3, right = 2, left = 2}}
@@ -25,13 +25,13 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap2/art/scrap-small:
 					HideUIPanel(SettingsPanel)
 					Scrap2.Welcome:Open()
 			     end)
-			group:Add('Card', L.Window, L.WindowDescription, 'Interface/AddOns/Scrap2/art/scrap-big', 'VERTICAL')
+			group:Add('Card', L.Window, L.WindowDescription, 'Interface/AddOns/Scrap/art/scrap-big', 'VERTICAL')
 			     :SetCall('OnClick', function()
 					HideUIPanel(SettingsPanel)
 					Scrap2:ToggleWindow()
 			     end)
 
-			group:Add('Card', KEY_BINDINGS, L.KeybindingsDescription, 'Interface/AddOns/Scrap2/art/keyboard', 'VERTICAL')
+			group:Add('Card', KEY_BINDINGS, L.KeybindingsDescription, 'Interface/AddOns/Scrap/art/keyboard', 'VERTICAL')
 			     :SetCall('OnClick', function()
 					Settings.OpenToCategory(Settings.KEYBINDINGS_CATEGORY_ID)
 
@@ -70,7 +70,7 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap2/art/scrap-small:
 			for _, link in ipairs(LINKS) do
 				local card = group:Add('Card', link.title, link.text, function(art)
 					art:SetSize(28, 28)
-					art:Texture('Interface/AddOns/Scrap2/art/' .. link.icon)
+					art:Texture('Interface/AddOns/Scrap/art/' .. link.icon)
 				end, 'HORIZONTAL', false)
 
 				card:SetWidth(1)
@@ -102,7 +102,7 @@ local panel = Sushi.ScrollingOptions('|Tinterface/addons/scrap2/art/scrap-small:
 		 end)
 end)
 
-local version = C.AddOns.GetAddOnMetadata('Scrap2', 'Version')
+local version = C.AddOns.GetAddOnMetadata('Scrap', 'Version')
 local about = Sushi.Header(panel, L.About:format(version), 'GameFontDisableSmall')
 about:SetPoint('RIGHT', panel.Title)
 about:SetJustifyH('RIGHT')

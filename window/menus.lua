@@ -7,8 +7,8 @@ local Menus = Scrap2:NewModule('Menus', 'MutexDelay-1.0')
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2_Window')
 local Sushi = LibStub('Sushi-3.3')
 
-local EDIT_ICON =  '|TInterface/Addons/Scrap2/art/t:14:14:0:0:32:32:0:32:0:32:255:209:0|t ' .. EDIT
-local DELETE_ICON = '|TInterface/Addons/Scrap2/art/bin:14|t ' .. DELETE
+local EDIT_ICON =  '|TInterface/Addons/Scrap/art/t:14:14:0:0:32:32:0:32:0:32:255:209:0|t ' .. EDIT
+local DELETE_ICON = '|TInterface/Addons/Scrap/art/bin:14|t ' .. DELETE
 local NONE = Menus.None
 
 

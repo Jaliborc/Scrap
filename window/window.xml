@@ -28,7 +28,7 @@
 					</DropdownButton>
 					<Button parentKey="ProfileButton" inherits="IconButtonTemplate" alpha="0.8">
 						<KeyValues>
-							<KeyValue key="icon" value="Interface\Addons\Scrap2\art\person" type="string"/>
+							<KeyValue key="icon" value="Interface\Addons\Scrap\art\person" type="string"/>
 							<KeyValue key="useIconAsHighlight" value="true" type="boolean"/>
 							<KeyValue key="iconSize" value="20" type="number"/>
 						</KeyValues>

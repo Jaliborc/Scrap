@@ -21,7 +21,7 @@ function Frame:OnLoad()
 	backdrop:SetDrawLayer('BORDER')
 
 	local portrait = backdrop:GetParent():CreateTexture(nil, 'OVERLAY')
-	portrait:SetTexture('Interface\\Addons\\Scrap2\\art\\scrap-big')
+	portrait:SetTexture('Interface\\Addons\\Scrap\\art\\scrap-big')
 	portrait:SetPoint('BOTTOMLEFT', backdrop, 3, 3)
 	portrait:SetPoint('TOPRIGHT', backdrop, -3,-3)
 
@@ -34,7 +34,7 @@ function Frame:OnLoad()
 
 	if not self.portrait then
 		local decal = self.RightInset:CreateTexture(nil, 'BACKGROUND', nil, 1)
-		decal:SetTexture('Interface\\Addons\\Scrap2\\art\\decal')
+		decal:SetTexture('Interface\\Addons\\Scrap\\art\\decal')
 		decal:SetPoint('BOTTOMRIGHT', -4, 4)
 		decal:SetSize(320, 320)
 		decal:SetAlpha(0.1)
