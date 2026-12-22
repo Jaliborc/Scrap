@@ -32,9 +32,9 @@ function Classifier:Run(id, location)
 		return
 	end
 
-	local location = location or self:GuessLocation(id)
+	local location = self:ResolveLocation(id, location)
 	local bound = location and C.Item.IsBound(location)
-
+	
 	if class == MISC and bound then
 		if subclass == MOUNT then
 			return self:IsOwnedMount(id) and 5
@@ -81,8 +81,10 @@ function Classifier:Run(id, location)
 	end
 end
 
-function Classifier:GuessLocation(id)
-	if C.Item.GetItemCount(id) > 0 then
+function Classifier:ResolveLocation(id, location)
+	if location then
+		return C.Item.DoesItemExist(location) and C.Item.GetItemID(location) == id and location
+	elseif C.Item.GetItemCount(id) > 0 then
 		for bag = BACKPACK_CONTAINER, Scrap2.NUM_BAGS do
 		  	 for slot = 1, C.Container.GetContainerNumSlots(bag) do
 		  	 	if id == C.Container.GetContainerItemID(bag, slot) then
