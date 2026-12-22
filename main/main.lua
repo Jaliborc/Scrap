@@ -122,7 +122,7 @@ function Scrap2:PrintDifference(tag, before)
 	if stacks > 0 then
 		if tag.id ~= 5 then
 			self:Print('LOOT', L.Banked:format(stacks, markup))
-		elseif not MerchantSellAllJunkButton then
+		else
 			self:Print('MONEY', L.SoldJunk:format(markup, GetMoneyString(before.price - after.price, true)))
 		end
 	end

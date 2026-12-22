@@ -64,7 +64,7 @@ function Automation:Repair()
 
 		if useGuild or GetMoney() >= cost then
 			RepairAllItems(useGuild)
-			Scrap2:Print('MONEY', useGuild and L.GuildRepaired or L.Repaired, GetMoneyString(cost, true))
+			Scrap2:Print('MONEY', format(useGuild and L.GuildRepaired or L.Repaired, GetMoneyString(cost, true)))
 		end
 	end
 end
