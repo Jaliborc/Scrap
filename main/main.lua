@@ -1,5 +1,5 @@
 --[[
-	Copyright 2008-2025 João Cardoso, All Rights Reserved
+	Copyright 2008-2026 João Cardoso, All Rights Reserved
 	Addon primary API, to be used by features.
 --]]
 
