@@ -187,6 +187,7 @@ Scrap2.IconChoices = tFilter({
 	'PlayerNeutral',
 	'PlayerPartyBlip',
 	'PlayerRaidBlip',
+	'warbands-icon',
 	'poi-abundance',
 	'poi-alliance',
 	'poi-bountyplayer-alliance',
@@ -369,5 +370,5 @@ Scrap2.IconChoices = tFilter({
 	'UI-LFG-RoleIcon-Healer-Micro'
 	
 }, function(icon)
-	return LibStub('C_Everywhere').Texture.GetAtlasExists(icon)
+	return (icon ~= 'warbands-icon' or Scrap2.ON_FOREVER) and LibStub('C_Everywhere').Texture.GetAtlasExists(icon)
 end, true)
