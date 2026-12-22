@@ -12,11 +12,11 @@ local C = LibStub('C_Everywhere')
 
 Sets.BaseTags = {
 	[0] = {name = NONE, color = {1,1,1,0}, stamp = false, enabled = true},
-	[5] = {name = MERCHANT, icon = 'Interface/Addons/Scrap2/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, glow = true, enabled = true},
-	[10] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap2/art/disenchant', color = {0.67, 0.439, 0.89}, glow = true, event = 'SKILL_LINES_CHANGED', enabled = function() return Sets:IsPlayerEnchanter() end},
-	[15] = {name = AUCTIONS, icon = 'Interface/Addons/Scrap2/art/tag', color = {0, 0.54, 0.84}, glow = true, enabled = true},
+	[5] = {name = MERCHANT, icon = 'Interface/Addons/Scrap/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, glow = true, enabled = true},
+	[10] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap/art/disenchant', color = {0.67, 0.439, 0.89}, glow = true, event = 'SKILL_LINES_CHANGED', enabled = function() return Sets:IsPlayerEnchanter() end},
+	[15] = {name = AUCTIONS, icon = 'Interface/Addons/Scrap/art/tag', color = {0, 0.54, 0.84}, glow = true, enabled = true},
 	[20] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, glow = true, enabled = not Scrap2.ON_RETAIL},
-	[25] = {name = BANK, icon = 'Interface/Addons/Scrap2/art/crate', color = {0.45, 0.32, 0.15}, type = 0, glow = not Scrap2.ON_RETAIL, enabled = true}
+	[25] = {name = BANK, icon = 'Interface/Addons/Scrap/art/crate', color = {0.45, 0.32, 0.15}, type = 0, glow = not Scrap2.ON_RETAIL, enabled = true}
 }
 
 if Scrap2.ON_RETAIL then
@@ -24,7 +24,7 @@ if Scrap2.ON_RETAIL then
 end
 
 if GuildBankFrame_LoadUI then
-	Sets.BaseTags[35] = {name = GUILD, icon = 'Interface/Addons/Scrap2/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1, glow = true,
+	Sets.BaseTags[35] = {name = GUILD, icon = 'Interface/Addons/Scrap/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1, glow = true,
 	                     event = 'PLAYER_GUILD_UPDATE', enabled = C.GuildInfo.IsGuildOfficer}
 end
 
@@ -155,6 +155,10 @@ function Sets:OnLoad()
 		if tag.atlas or tag.icon then
 			_G['BINDING_NAME_SCRAP_TAG_' .. id] = L.TagBinding:format(Scrap2:GetTagName(id, 14))
 		end
+	end
+
+	if not Scrap2Account.welcome and AddOnUtil.LoadAddOn('Scrap_Config') then
+		Scrap2.Welcome:Open()
 	end
 end
 
