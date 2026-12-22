@@ -1,12 +1,20 @@
+[project]
+  5422
+[modules]
+  Scrap_Window
+  Scrap_Config
 [ignore]
-  BagBrother/libs/C_Everywhere/Tests.lua
-  BagBrother/libs/Unfit-1.0/Tests.lua
-  BagBrother/libs/ItemSearch-1.3/Tests.lua
-  BagBrother/libs/Poncho-2.0/Tests.lua
-  BagBrother/libs/Sushi-3.3/classes/buttons/Gray.lua
-  BagBrother/libs/Sushi-3.3/classes/buttons/Help.lua
-  BagBrother/libs/Sushi-3.3/classes/drops
-  BagBrother/libs/Sushi-3.3/classes/edits/Box.lua
-  BagBrother/libs/Sushi-3.3/classes/groups/FauxScroll.lua
-  BagBrother/libs/Sushi-3.3/classes/misc
-  BagBrother/libs/Sushi-3.3/tests
+  Scrap/libs/*/Tests.lua
+  Scrap/libs/Sushi-3.3/Sushi-3.3.xml
+  Scrap/libs/Sushi-3.3/tests
+  Scrap/libs/Sushi-3.3/classes/classes.xml
+  Scrap/libs/Sushi-3.3/classes/buttons/Gray.lua
+  Scrap/libs/Sushi-3.3/classes/buttons/Help.lua
+  Scrap/libs/Sushi-3.3/classes/checks/Card.lua
+  Scrap/libs/Sushi-3.3/classes/checks/Expand.lua
+  Scrap/libs/Sushi-3.3/classes/drops
+  Scrap/libs/Sushi-3.3/classes/edits/Money.lua
+  Scrap/libs/Sushi-3.3/classes/groups/FauxScroll.lua
+  Scrap/libs/Sushi-3.3/classes/misc/Color.lua
+  Scrap/libs/Sushi-3.3/classes/misc/GlowBox.lua
+  Scrap/libs/Sushi-3.3/classes/misc/Slider.lua
