@@ -19,27 +19,27 @@ local POOR, COMMON, EPIC = 0,1,4 -- game constants inconsistent between game ver
 local ACTUAL_SLOTS = {
 	ROBE = 'CHEST', CLOAK = 'BACK',
 	RANGEDRIGHT = 'RANGED', THROWN = 'RANGED', RELIC = 'RANGED',
-	WEAPONMAINHAND = 'MAINHAND', WEAPONOFFHAND = 'OFFHANwD', HOLDABLE = 'OFFHAND', SHIELD = 'OFFHAND'}
+	WEAPONMAINHAND = 'MAINHAND', WEAPONOFFHAND = 'OFFHAND', HOLDABLE = 'OFFHAND', SHIELD = 'OFFHAND'}
 
 
 --[[ Public API ]]--
 
 function Classifier:Run(id, location)
-	local _, link, quality, level,_,_,_,_, slot, _, value, class, subclass, bindType, _,_, isReagent = C.Item.GetItemInfo(id)
+	local location = self:ResolveLocation(id, location)
+	local link = location and C.Item.GetItemLink(location)
+	local _, baseLink, quality, level,_,_,_,_, slot, _, value, class, subclass, bindType, _,_, isReagent = C.Item.GetItemInfo(link or id)
 	if isReagent and Scrap2.Filters.reagents then
 		return Scrap2.Filters.reagents
 	elseif Search:IsQuestItem(id) then
 		return
 	end
 
-	local location = self:ResolveLocation(id, location)
 	local bound = location and C.Item.IsBound(location)
-	
 	if class == MISC and bound then
 		if subclass == MOUNT then
-			return self:IsOwnedMount(id) and 5
+			return self:IsOwnedMount(id)
 		elseif subclass == COMPANION then
-			return self:IsOwnedCompanion(id) and 5
+			return self:IsOwnedCompanion(id)
 		elseif (C.ToyBox.GetToyInfo or nop)(id) then
 			return PlayerHasToy(id) and 5
 		end
@@ -56,7 +56,7 @@ function Classifier:Run(id, location)
 				local lowLevel = self:IsLowEquip(slot, level)
 				local useless = valuable and (lowLevel or unusable)
 
-				if link and Search:IsUncollected(id, link) then
+				if Search:IsUncollected(id, link or baseLink) then
 					return Scrap2.Filters.uncollected
 				elseif quality == POOR then
 					return valuable and bind ~= BIND_EQUIP and
@@ -140,13 +140,15 @@ end
 
 function Classifier:IsOwnedMount(id)
 	local mount = (C.MountJournal.GetMountFromItem or nop)(id)
-	return mount and select(11, C.MountJournal.GetMountInfoByID(mount))
+	return mount and select(11, C.MountJournal.GetMountInfoByID(mount)) and 5
 end
 
 function Classifier:IsOwnedCompanion(id)
-	local species = select(13, (C.PetJournal.GetPetInfoByItemID or nop)(id))
+	local tradeable, _, _, _, species = select(9, (C.PetJournal.GetPetInfoByItemID or nop)(id))
 	if species then
 		local numCollected, limit = C.PetJournal.GetNumCollectedInfo(species)
-		return numCollected == limit
+		if (limit or 0) > 0 and (numCollected or 0) >= limit then
+			return tradeable and 15 or 5
+		end
 	end
 end
