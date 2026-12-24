@@ -103,7 +103,7 @@ function Scrap2:UseItems(tag, stats)
 	local count = 0
 
 	for item, location in self:IterateInventory(tag.id) do
-		if count < tag.limit then
+		if count < tag.limit and (not item.hasNoValue or tag.id ~= 5) then
 			C.Container.UseContainerItem(location.bagID, location.slotIndex, nil, tag.type)
 			count = count + 1
 		end
