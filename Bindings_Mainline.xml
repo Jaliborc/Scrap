@@ -23,7 +23,9 @@
 	<Binding name="SCRAP_TAG_35" category="Scrap2">
 		Scrap2.Picker:Toggle(35)
 	</Binding>
-	<Binding name="SCRAP_DESTROY_ONE" category="Scrap2"></Binding>
+	<Binding name="SCRAP_DESTROY_ONE" category="Scrap2">
+		Scrap2.Automation:Destroy()
+	</Binding>
 	<Binding name="SCRAP_TOGGLE" hidden="true">
 		Scrap2.Picker:Toggle(5)
 	</Binding>

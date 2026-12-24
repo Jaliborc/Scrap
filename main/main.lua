@@ -102,9 +102,9 @@ function Scrap2:UseItems(tag, stats)
 	local tag = self.Tags[tag]
 	local count = 0
 
-	for bag, slot, item in self:IterateInventory(tag.id) do
+	for item, location in self:IterateInventory(tag.id) do
 		if count < tag.limit then
-			C.Container.UseContainerItem(bag, slot, nil, tag.type)
+			C.Container.UseContainerItem(location.bagID, location.slotIndex, nil, tag.type)
 			count = count + 1
 		end
 	end
@@ -133,28 +133,15 @@ function Scrap2:PreviewItems(tag)
 	local stacks, price = 0, 0
 	local qualities = {}
 
-	for bag, slot, item in self:IterateInventory(tag) do
+	for item in self:IterateInventory(tag) do
 		if item.quality then
 			stacks = stacks + 1
-			price = price + item.stackCount * (select(11, C.Item.GetItemInfo(item.itemID)) or 0)
+			price = price + (select(11, C.Item.GetItemInfo(item.hyperlink or item.itemID)) or 0) * (item.stackCount or 1)
 			qualities[item.quality] = (qualities[item.quality] or 0) + item.stackCount
 		end
 	end
 
 	return {stacks = stacks, price = price, qualities = qualities}
-end
-
-function Scrap2:FindCheapest(tag)
-	local cheapest = {value = math.huge}
-	for bag, slot, item in self:IterateInventory(tag) do
-		local price = select(11, C.Item.GetItemInfo(item.itemID))
-		local value = (price or 0) * (item.stackCount or 1)
-		if value < cheapest.value then
-			cheapest = item
-			cheapest.bag, cheapest.slot, cheapest.value = bag, slot, value
-		end
-	end
-	return cheapest
 end
 
 function Scrap2:IterateInventory(tag)
@@ -167,8 +154,9 @@ function Scrap2:IterateInventory(tag)
 				slot = slot + 1
 
 				local item = C.Container.GetContainerItemInfo(bag, slot)
-				if item and not item.isLocked and self:GetTag(item.itemID) == tag then
-					return bag, slot, item
+				local location = ItemLocation:CreateFromBagAndSlot(bag, slot)
+				if item and not item.isLocked and self:GetTag(item.itemID, location) == tag then
+					return item, location
 				end
 			elseif bag < self.NUM_BAGS then
 				bag, slot = bag + 1, 0

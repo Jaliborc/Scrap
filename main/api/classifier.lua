@@ -35,12 +35,12 @@ function Classifier:Run(id, location)
 	end
 
 	local bound = location and C.Item.IsBound(location)
-	if class == MISC and bound then
-		if subclass == MOUNT then
-			return self:IsOwnedMount(id)
-		elseif subclass == COMPANION then
-			return self:IsOwnedCompanion(id)
-		elseif (C.ToyBox.GetToyInfo or nop)(id) then
+	if class == MISC then
+		if subclass == COMPANION then
+			return self:IsOwnedCompanion(id, bound)
+		elseif bound and subclass == MOUNT then
+			return self:IsOwnedMount(id) and 5
+		elseif bound and (C.ToyBox.GetToyInfo or nop)(id) then
 			return PlayerHasToy(id) and 5
 		end
 	end
@@ -140,15 +140,15 @@ end
 
 function Classifier:IsOwnedMount(id)
 	local mount = (C.MountJournal.GetMountFromItem or nop)(id)
-	return mount and select(11, C.MountJournal.GetMountInfoByID(mount)) and 5
+	return mount and select(11, C.MountJournal.GetMountInfoByID(mount)) 
 end
 
-function Classifier:IsOwnedCompanion(id)
+function Classifier:IsOwnedCompanion(id, bound)
 	local tradeable, _, _, _, species = select(9, (C.PetJournal.GetPetInfoByItemID or nop)(id))
 	if species then
 		local numCollected, limit = C.PetJournal.GetNumCollectedInfo(species)
 		if (limit or 0) > 0 and (numCollected or 0) >= limit then
-			return tradeable and 15 or 5
+			return tradeable and not bound and 15 or 5
 		end
 	end
 end

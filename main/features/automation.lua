@@ -73,24 +73,43 @@ function Automation:Clean()
 	if self:HasInventorySpace() then
 		Sushi.Popup:Cancel('Scrap2_Clean')
 	elseif not Sushi.Popup:GetActive('Scrap2_Clean') then
-		local cheapest = Scrap2:FindCheapest(5)
-		if cheapest.hyperlink then
+		local cheapest = self:FindCheapest(5)
+		if cheapest then
 			Sushi.Popup {
 				id = 'Scrap2_Clean',
 				text = L.ConfirmDestroy:format(GetMoneyString(cheapest.value, true)),
 				item = cheapest.hyperlink, stackCount = cheapest.stackCount,
 				button1 = DELETE, button2 = CANCEL,
 				OnAccept = function()
-					local item = C.Container.GetContainerItemInfo(cheapest.bag, cheapest.slot)
-					local same = item and not item.isLocked and item.hyperlink == cheapest.hyperlink and item.stackCount == cheapest.stackCount
-					if same and Scrap2.Tags[5].autoClean and Scrap2:GetTag(item.itemID) == 5 and not self:HasInventorySpace() and not GetCursorInfo() then
-						C.Container.PickupContainerItem(cheapest.bag, cheapest.slot)
-						DeleteCursorItem()
+					local item = C.Container.GetContainerItemInfo(cheapest.location:GetBagAndSlot())
+					if item and not item.isLocked and item.hyperlink == cheapest.hyperlink and item.stackCount == cheapest.stackCount then
+						self:Destroy(cheapest)
 					end
 				end
 			}
 		end
 	end
+end
+
+function Automation:Destroy(item)
+	local item = item or self:FindCheapest(5)
+	if item and item.hyperlink then
+		ClearCursor()
+		C.Container.PickupContainerItem(item.location:GetBagAndSlot())
+		DeleteCursorItem()
+	end
+end
+
+function Automation:FindCheapest(tag)
+	local cheapest
+	for item, location in Scrap2:IterateInventory(tag) do
+		local value = (select(11, C.Item.GetItemInfo(item.hyperlink or item.itemID)) or 0) * (item.stackCount or 1)
+		if item.hyperlink and (not cheapest or value < cheapest.value) then
+			cheapest = item
+			cheapest.location, cheapest.value = location, value
+		end
+	end
+	return cheapest
 end
 
 function Automation:HasInventorySpace()
