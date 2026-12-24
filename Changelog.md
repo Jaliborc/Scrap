@@ -1,3 +1,8 @@
+## 0.2 (beta)
+* Scrap2 now skips items with no vendor value when selling junk.
+* The low-level bound equipment filters no longer apply to raid/dungeon loot while a trade timer is active.
+* Optimized tooltip scans when checking for quest items, unusable equipment and uncollected transmog appearances.
+
 ## 0.1 (beta)
 * Had forgotten to implement the delete cheapest junk key! (^_^;)
 * Fixed automatic tagging of off-hand weapons.

@@ -12,6 +12,7 @@ local COMPANION, MOUNT = Enum.ItemMiscellaneousSubclass.CompanionPet, Enum.ItemM
 local FISHING_POLE = Enum.ItemWeaponSubclass.Fishingpole
 local BIND_EQUIP = Enum.ItemBind.OnEquip
 
+local TRADE_TIME = BIND_TRADE_TIME_REMAINING:gsub('%%1%$s', '%%s'):gsub('(%p)', '%%%1'):gsub('%%%%s', '.+')
 local SHOULDER_BREAKPOINT = LE_EXPANSION_LEVEL_CURRENT > 2 and 15 or 20
 local INTRO_BREAKPOINT = LE_EXPANSION_LEVEL_CURRENT > 2 and 5 or 10
 
@@ -67,7 +68,9 @@ function Classifier:Run(id, location)
 					elseif unusable then
 						return Scrap2.Filters.unusable
 					elseif lowLevel then
-						return (warbound and Scrap2.Filters.warboundGear) or (bound and Scrap2.Filters.soulboundGear) or Scrap2.Filters.otherGear
+						return not self:IsTemporaryTradable(location) and (
+							(warbound and Scrap2.Filters.warboundGear) or
+							(bound and Scrap2.Filters.soulboundGear)) or Scrap2.Filters.otherGear
 					end
 				end
 			end
@@ -96,7 +99,19 @@ function Classifier:ResolveLocation(id, location)
 end
 
 
---[[ Low Level ]]--
+--[[ Item Properties ]]--
+
+function Classifier:IsTemporaryTradable(location)
+	local bag, slot = location:GetBagAndSlot()
+	local data = bag and slot and C.TooltipInfo.GetBagItem(bag, slot)
+	if data then
+		for _, line in ipairs(data.lines) do
+			if line.leftText and line.leftText:find(TRADE_TIME) then
+				return true
+			end
+		end
+	end
+end
 
 function Classifier:IsLowEquip(slot, level)
 	if slot == ''  then
