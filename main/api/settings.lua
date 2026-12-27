@@ -3,7 +3,7 @@
 	Initalization of tags, lists and general settings.
 --]]
 
-local Sets = Scrap2:NewModule('Settings')
+local Sets = Scrap2:NewModule('Settings', 'StaleCheck-1.0')
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local C = LibStub('C_Everywhere')
 
@@ -101,7 +101,9 @@ function Sets:OnLoad()
 		end
 	end
 
-	if not Scrap2Account.welcome and AddOnUtil.LoadAddOn('Scrap_Config') then
+	if Scrap2Account.welcome then
+		self:CheckForUpdates('Scrap', Scrap2Account, 'interface/addons/scrap/art/scrap-big')
+	elseif AddOnUtil.LoadAddOn('Scrap_Config') then
 		Scrap2.Welcome:Open()
 	end
 end
