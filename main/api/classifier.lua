@@ -65,7 +65,7 @@ function Classifier:Run(id, location)
 				elseif quality <= EPIC and not Search:BelongsToSet(id) then
 					if quality == COMMON then
 						return useless and 5
-					elseif unusable then
+					elseif unusable and bound and not self:IsTemporaryTradable(location) then
 						return Scrap2.Filters.unusable
 					elseif lowLevel then
 						return not self:IsTemporaryTradable(location) and (

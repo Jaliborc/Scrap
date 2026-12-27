@@ -1,7 +1,10 @@
 ## 0.2 (beta)
+* A chat message now appears whenever you change an item's tag.
 * Scrap2 now skips items with no vendor value when selling junk.
 * The low-level bound equipment filters no longer apply to raid/dungeon loot while a trade timer is active.
 * Optimized tooltip scans when checking for quest items, unusable equipment and uncollected transmog appearances.
+* Fixed issue detecting "binds on equip" gray items.
+* Added the missing StaleChecks.
 
 ## 0.1 (beta)
 * Had forgotten to implement the delete cheapest junk key! (^_^;)
