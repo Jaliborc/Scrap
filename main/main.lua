@@ -55,6 +55,7 @@ end
 
 function Scrap2:SetTag(id, tag)
 	self.List[id] = tag
+	self:Print('LOOT', L.TagItem:format(self:GetItemName(id, 14), self:GetTagName(tag, 14)))
 	self:SendSignal('LIST_CHANGED')
 end
 
