@@ -4,6 +4,7 @@ if not L then return end
 L.Banked = 'Guardaste %d |4pilha:pilhas; de objetos em %s'
 L.ConfirmDestroy = 'O teu inventário está cheio. Queres destruir esta pilha no valor de %s?'
 L.DestroyCheapestJunk = 'Destruir a sucata de menor valor'
+L.Destroyed = 'Destruíste %s'
 L.GuildRepaired = 'A tua guilda reparou a tua armadura por %s'
 L.MissingAddon = 'Não foi possível encontrar o addon |cffffffff%s|r. Confirma que está instalado e ativo na lista de addons.'
 L.Repaired = 'Reparaste a tua armadura por %s'

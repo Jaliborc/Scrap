@@ -7,6 +7,7 @@ local L = LibStub('AceLocale-3.0'):NewLocale('Scrap2', 'enUS', true, true)
 L.Banked = 'You stored %d item |4stack:stacks; in the %s'
 L.ConfirmDestroy = 'Your inventory is full. Delete this stack worth %s?'
 L.DestroyCheapestJunk = 'Destroy Cheapest Junk'
+L.Destroyed = 'You destroyed %s'
 L.GuildRepaired = 'Your guild repaired your armor for %s'
 L.MissingAddon = 'Could not find |cffffffff%s|r addon. Make sure it is installed and enabled in the AddOns list.'
 L.Repaired = 'You repaired your armor for %s'

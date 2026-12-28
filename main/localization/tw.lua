@@ -4,6 +4,7 @@ if not L then return end
 L.Banked = '你存入了%d疊物品，存放位置：%s'
 L.ConfirmDestroy = '你的背包已滿。要摧毀這疊價值%s的物品嗎？'
 L.DestroyCheapestJunk = '摧毀價值最低的垃圾'
+L.Destroyed = '你摧毀了%s'
 L.GuildRepaired = '你的公會花費%s修理了你的護甲'
 L.MissingAddon = '找不到插件|cffffffff%s|r。請確認該插件已安裝，並在插件列表中啟用。'
 L.Repaired = '你花費%s修理了護甲'

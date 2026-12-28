@@ -4,6 +4,7 @@ if not L then return end
 L.Banked = '아이템 %d묶음을 보관했습니다. 보관 장소: %s'
 L.ConfirmDestroy = '소지품이 가득 찼습니다. %s 가치의 이 아이템 묶음을 삭제하시겠습니까?'
 L.DestroyCheapestJunk = '가장 저렴한 잡동사니 파괴'
+L.Destroyed = '%s을(를) 파괴했습니다'
 L.GuildRepaired = '길드가 %s을(를) 지불하여 방어구를 수리했습니다'
 L.MissingAddon = '|cffffffff%s|r 애드온을 찾을 수 없습니다. 설치되어 있고 애드온 목록에서 활성화되어 있는지 확인하세요.'
 L.Repaired = '%s을(를) 지불하여 방어구를 수리했습니다'
