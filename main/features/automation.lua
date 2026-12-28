@@ -97,6 +97,10 @@ function Automation:Destroy(item)
 		ClearCursor()
 		C.Container.PickupContainerItem(item.location:GetBagAndSlot())
 		DeleteCursorItem()
+
+		local count = (item.stackCount or 1) > 1 and format(' x%d', item.stackCount) or ''
+		local icon = item.iconFileID and format('|T%s:12:12|t ', item.iconFileID) or ''
+		Scrap2:Print('LOOT', L.Destroyed:format(icon .. item.hyperlink .. count))
 	end
 end
 

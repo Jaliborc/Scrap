@@ -55,7 +55,7 @@ end
 
 function Scrap2:SetTag(id, tag)
 	self.List[id] = tag
-	self:Print('LOOT', L.TagItem:format(self:GetItemName(id, 14), self:GetTagName(tag, 14)))
+	self:Print('LOOT', L.TagItem:format(self:GetItemName(id, 12), self:GetTagName(tag, 12)))
 	self:SendSignal('LIST_CHANGED')
 end
 
@@ -118,7 +118,7 @@ function Scrap2:UseItems(tag, stats)
 end
 
 function Scrap2:PrintDifference(tag, before)
-	local markup = format('|cffffffff%s|r', self:GetTagName(tag.id, 14, true))
+	local markup = format('|cffffffff%s|r', self:GetTagName(tag.id, 12, true))
 	local after = Scrap2:PreviewItems(tag.id)
 	local stacks = before.stacks - after.stacks
 	if stacks > 0 then
