@@ -1,3 +1,18 @@
+## 1.0
+* Tagging release!
+* Weapons used in professions should no longer ever be considered as junk by default or any filter.
+* Scrap2 now reports destroyed items in chat. If the item stays on your cursor, Scrap2 skips the message.
+* Destroy Cheapest Junk and cleanup prompts now safely skip items whose vendor prices haven't loaded yet.
+* Clarified how the low-level consumables filter compares item level with your character level.
+* Made chat message icons slightly smaller.
+* Bug fixes:
+  * Fixed false update warnings caused by players running the original Scrap.
+  * Fixed a bug that could occur if one character deleted another character's item list.
+  * Fixed a bug that could cause low-level Warbound gear to be tagged as junk when only the Soulbound filter was set to Merchant.
+  * Fixed a bug when checking low-level gear outside your bags.
+  * Fixed an issue making StaleCheck look at Scrap1 versions.
+  * Fixed a bank memory leak.
+
 ## 0.2 (beta)
 * A chat message now appears whenever you change an item's tag.
 * Scrap2 now skips items with no vendor value when selling junk.

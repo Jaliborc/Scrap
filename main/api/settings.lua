@@ -54,7 +54,8 @@ Sets.BaseList = {
 
 Sets.Defaults = {
 	list = DEFAULT,
-	reagents = Scrap2.ON_RETAIL and E.Bank or E.None,
+	soulboundGear = 0, warboundGear = 0, otherGear = 0,
+	reagents = Scrap2.ON_RETAIL and E.Bank or 0,
 	warbound = E.Warband,
 	gearLvl = 0.9,
 	iLvl = 0.9
@@ -73,7 +74,7 @@ function Sets:OnLoad()
 	})
 
 	Scrap2.Filters = Scrap2Character
-	Scrap2.List = Scrap2Account.lists[Scrap2.Filters.list]
+	Scrap2.List = Scrap2Account.lists[Scrap2.Filters.list] or Scrap2Account.lists[DEFAULT]
 	Scrap2.Tags = Scrap2Account.tags
 
 	for _, list in pairs(Scrap2Account.lists) do

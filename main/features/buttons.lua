@@ -115,11 +115,11 @@ function Buttons:Setup(button, tag, refresh)
 	button:SetScript('OnReceiveDrag', self.OnReceiveDrag)
 	button:RegisterForClicks('anyUp')
 
-	tinsert(GetOrCreateTableEntry(self, 'buttons'), button)
+	GetOrCreateTableEntry(self, 'buttons')[button] = true
 end
 
 function Buttons:UpdateAll()
-	for _, button in pairs(self.buttons) do
+	for button in pairs(self.buttons) do
 		if button:IsVisible() then
 			button.Update()
 

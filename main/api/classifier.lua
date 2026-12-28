@@ -69,9 +69,8 @@ function Classifier:Run(id, location)
 				elseif unusable and bound and not self:IsTemporaryTradable(location) then
 					return Scrap2.Filters.unusable
 				elseif lowLevel then
-					return not self:IsTemporaryTradable(location) and (
-						(warbound and Scrap2.Filters.warboundGear) or
-						(bound and Scrap2.Filters.soulboundGear)) or Scrap2.Filters.otherGear
+					return bound and not self:IsTemporaryTradable(location) and
+						(warbound and Scrap2.Filters.warboundGear or Scrap2.Filters.soulboundGear) or Scrap2.Filters.otherGear
 				end
 			end
 		end
