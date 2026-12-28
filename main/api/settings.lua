@@ -6,32 +6,32 @@
 local Sets = Scrap2:NewModule('Settings', 'StaleCheck-1.0')
 local L = LibStub('AceLocale-3.0'):GetLocale('Scrap2')
 local C = LibStub('C_Everywhere')
+local E = Scrap2.Enum
 
 
 --[[ Defaults ]]--
 
 Sets.BaseTags = {
-	[0] = {name = NONE, color = {1,1,1,0}, stamp = false, enabled = true},
-	[5] = {name = MERCHANT, icon = 'Interface/Addons/Scrap/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, glow = true, enabled = true},
-	[10] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap/art/disenchant', color = {0.67, 0.439, 0.89}, glow = true, event = 'SKILL_LINES_CHANGED', enabled = function() return Sets:IsPlayerEnchanter() end},
-	[15] = {name = AUCTIONS, icon = 'Interface/Addons/Scrap/art/tag', color = {0, 0.54, 0.84}, glow = true, enabled = true},
-	[20] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, glow = true, enabled = not Scrap2.ON_RETAIL},
-	[25] = {name = BANK, icon = 'Interface/Addons/Scrap/art/crate', color = {0.45, 0.32, 0.15}, type = 0, glow = not Scrap2.ON_RETAIL, enabled = true}
+	[E.None] = {name = NONE, color = {1,1,1,0}, stamp = false, enabled = true},
+	[E.Merchant] = {name = MERCHANT, icon = 'Interface/Addons/Scrap/art/coin', color = {ITEM_QUALITY_COLORS[0].color:GetRGB()}, limit = 12, safe = true, repair = true, glow = true, enabled = true},
+	[E.Disenchant] = {name = ROLL_DISENCHANT, icon = 'Interface/Addons/Scrap/art/disenchant', color = {0.67, 0.439, 0.89}, glow = true, event = 'SKILL_LINES_CHANGED', enabled = function() return Sets:IsPlayerEnchanter() end},
+	[E.Auctions] = {name = AUCTIONS, icon = 'Interface/Addons/Scrap/art/tag', color = {0, 0.54, 0.84}, glow = true, enabled = true},
+	[E.Mail] = {name = MAIL_LABEL, atlas = 'mailbox', color = {0.64, 0.54, 0.43}, glow = true, enabled = not Scrap2.ON_RETAIL},
+	[E.Bank] = {name = BANK, icon = 'Interface/Addons/Scrap/art/crate', color = {0.45, 0.32, 0.15}, type = 0, glow = not Scrap2.ON_RETAIL, enabled = true}
 }
 
 if Scrap2.ON_RETAIL then
-	Sets.BaseTags[30] = {name = ACCOUNT_QUEST_LABEL, atlas = 'warbands-icon', color = {0.45, 0.32, 0.15}, type = 2, enabled = true}
+	Sets.BaseTags[E.Warband] = {name = ACCOUNT_QUEST_LABEL, atlas = 'warbands-icon', color = {0.45, 0.32, 0.15}, type = 2, enabled = true}
 end
 
 if GuildBankFrame_LoadUI then
-	Sets.BaseTags[35] = {name = GUILD, icon = 'Interface/Addons/Scrap/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1, glow = true,
-	                     event = 'PLAYER_GUILD_UPDATE', enabled = C.GuildInfo.IsGuildOfficer}
+	Sets.BaseTags[E.Guild] = {name = GUILD, icon = 'Interface/Addons/Scrap/art/banner', color = {0.13, 0.18, 0.32}, limit = 1, type = 1, glow = true,
+	                             event = 'PLAYER_GUILD_UPDATE', enabled = C.GuildInfo.IsGuildOfficer}
 end
 
 Sets.BaseList = {
 	[2459] = 0,    [3300] = 0,    [3670] = 0,    [5040] = 0,
-	[5092] = 0,    [5093] = 0,    [5094] = 0,    [6150] = 0,
-	[6529] = 0,
+	[5092] = 0,    [5093] = 0,    [5094] = 0,    [6150] = 0, [6529] = 0,
 	[11406] = 0,   [11944] = 0,   [12709] = 0,   [19969] = 0,
 	[24368] = 0,   [25402] = 0,   [29530] = 0,   [29532] = 0,
 	[33820] = 0,   [36812] = 0,   [39878] = 0,   [40585] = 0,
@@ -54,8 +54,8 @@ Sets.BaseList = {
 
 Sets.Defaults = {
 	list = DEFAULT,
-	reagents = Scrap2.ON_RETAIL and 25 or 0,
-	warbound = 30,
+	reagents = Scrap2.ON_RETAIL and E.Bank or E.None,
+	warbound = E.Warband,
 	gearLvl = 0.9,
 	iLvl = 0.9
 }
@@ -132,7 +132,7 @@ local function importList(list, old)
 
 	for id, junk in pairs(old) do
 		if type(id) == 'number' and type(junk) == 'boolean' then
-			import(list, id, junk and 5 or 0)
+			import(list, id, junk and E.Merchant or E.None)
 		end
 	end
 end
@@ -149,10 +149,10 @@ function Sets:Migrate()
 
 	if type(account) == 'table' and not account.migratedToScrap2 then
 		Scrap2Account.tags = Scrap2Account.tags or {}
-		Scrap2Account.tags[5] = Scrap2Account.tags[5] or {}
+		Scrap2Account.tags[E.Merchant] = Scrap2Account.tags[E.Merchant] or {}
 		lists[DEFAULT] = lists[DEFAULT] or {}
 
-		local merchant = Scrap2Account.tags[5]
+		local merchant = Scrap2Account.tags[E.Merchant]
 		import(merchant, 'auto', account.sell)
 		import(merchant, 'repair', account.repair)
 		import(merchant, 'guildRepair', account.guild)
@@ -165,9 +165,9 @@ function Sets:Migrate()
 	end
 
 	if type(character) == 'table' and not character.migratedToScrap2 then
-		import(filters, 'soulboundGear', character.equip and 5 or 0)
-		import(filters, 'unusable', character.unusable and 5 or 0)
-		import(filters, 'consumables', character.consumable and 5 or 0)
+		import(filters, 'soulboundGear', character.equip and E.Merchant or E.None)
+		import(filters, 'unusable', character.unusable and E.Merchant or E.None)
+		import(filters, 'consumables', character.consumable and E.Merchant or E.None)
 		import(filters, 'gearLvl', character.equipLvl or 0.15)
 		import(filters, 'iLvl', character.consumableLvl or 0.15)
 

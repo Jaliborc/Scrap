@@ -12,6 +12,16 @@ Scrap2.NUM_BAGS = NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS
 Scrap2.ON_RETAIL = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE
 Scrap2.ON_FOREVER = WOW_PROJECT_ID == 18
 Scrap2.CUSTOM_TAG_START = 1000
+Scrap2.Enum = {
+	None = 0,
+	Merchant = 5,
+	Disenchant = 10,
+	Auctions = 15,
+	Mail = 20,
+	Bank = 25,
+	Warband = 30,
+	Guild = 35
+}
 
 
 --[[ Startup ]]--
