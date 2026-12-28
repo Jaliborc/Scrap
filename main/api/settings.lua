@@ -64,23 +64,7 @@ Sets.Defaults = {
 --[[ Startup ]]--
 
 function Sets:OnLoad()
-	self:Migrate()
-
-	for id, tag in pairs(self.BaseTags) do
-		local r,g,b,a = unpack(tag.color)
-
-		tag.id, tag.color = id, {r=r, g=g, b=b, a=a or 1}
-		tag.stamp, tag.auto = tag.stamp ~= false, true
-		tag.limit = tag.limit or math.huge
-
-		if tag.event then
-			local updater = function() self.Defaults[tag.id] = tag:enabled() end
-			self:RegisterEvent(tag.event, updater)
-			updater()
-		else
-			self.Defaults[tag.id] = tag.enabled
-		end
-	end
+	self:Migrate() -- temporary
 
 	Scrap2Character = self:SetDefaults(Scrap2Character or {}, self.Defaults)
 	Scrap2Account = self:SetDefaults(Scrap2Account or {}, {
@@ -97,8 +81,26 @@ function Sets:OnLoad()
 	end
 
 	for id, tag in pairs(self.BaseTags) do
-		if tag.atlas or tag.icon then
-			_G['BINDING_NAME_SCRAP_TAG_' .. id] = L.TagBinding:format(Scrap2:GetTagName(id, 14))
+		if type(id) == 'number' then
+			local color = tag.color
+			color.r, color.g, color.b, color.a = unpack(color)
+			color.a, color[1], color[2], color[3], color[4] = color.a or 1
+
+			tag.id = id
+			tag.stamp, tag.auto = tag.stamp ~= false, true
+			tag.limit = tag.limit or math.huge
+
+			if tag.event then
+				local updater = function() self.Defaults[id] = tag:enabled() end
+				self:RegisterEvent(tag.event, updater)
+				updater()
+			else
+				self.Defaults[id] = tag.enabled
+			end
+
+			if tag.atlas or tag.icon then
+				_G['BINDING_NAME_SCRAP_TAG_' .. id] = L.TagBinding:format(Scrap2:GetTagName(id, 14))
+			end
 		end
 	end
 
