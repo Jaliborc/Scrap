@@ -9,7 +9,7 @@ local C = LibStub('C_Everywhere')
 
 local WEAPON, ARMOR, CONSUMABLES, MISC = Enum.ItemClass.Weapon, Enum.ItemClass.Armor, Enum.ItemClass.Consumable, Enum.ItemClass.Miscellaneous
 local COMPANION, MOUNT = Enum.ItemMiscellaneousSubclass.CompanionPet, Enum.ItemMiscellaneousSubclass.Mount
-local FISHING_POLE = Enum.ItemWeaponSubclass.Fishingpole
+local FISHING_POLE, GENERIC = Enum.ItemWeaponSubclass.Fishingpole, Enum.ItemWeaponSubclass.Generic
 local BIND_EQUIP = Enum.ItemBind.OnEquip
 
 local TRADE_TIME = BIND_TRADE_TIME_REMAINING:gsub('%%1%$s', '%%s'):gsub('(%p)', '%%%1'):gsub('%%%%s', '.+')
@@ -51,27 +51,27 @@ function Classifier:Run(id, location)
 	local valuable = (value or 0) > 0
 
 	if class == ARMOR or class == WEAPON then
-		if slot ~= 'INVTYPE_TABARD' and slot ~= 'INVTYPE_BODY' and subclass ~= FISHING_POLE then
-			if C.Item.IsEquippableItem(id) and C.Item.GetItemFamily(id) == 0 then
-				local unusable = Search:IsUnusable(id)
-				local lowLevel = self:IsLowEquip(slot, level)
-				local useless = valuable and (lowLevel or unusable)
+		if subclass ~= FISHING_POLE and subclass ~= GENERIC and
+		   slot ~= 'INVTYPE_TABARD' and slot ~= 'INVTYPE_BODY' and
+		   C.Item.IsEquippableItem(id) and C.Item.GetItemFamily(id) == 0 then
+			local unusable = Search:IsUnusable(id)
+			local lowLevel = self:IsLowEquip(slot, level)
+			local useless = valuable and (lowLevel or unusable)
 
-				if Search:IsUncollected(id, link or baseLink) then
-					return Scrap2.Filters.uncollected
-				elseif quality == POOR then
-					return valuable and bindType ~= BIND_EQUIP and
-						(useless or level > SHOULDER_BREAKPOINT or (slot ~= 'INVTYPE_SHOULDER' and level > INTRO_BREAKPOINT)) and 5
-				elseif quality <= EPIC and not Search:BelongsToSet(id) then
-					if quality == COMMON then
-						return useless and 5
-					elseif unusable and bound and not self:IsTemporaryTradable(location) then
-						return Scrap2.Filters.unusable
-					elseif lowLevel then
-						return not self:IsTemporaryTradable(location) and (
-							(warbound and Scrap2.Filters.warboundGear) or
-							(bound and Scrap2.Filters.soulboundGear)) or Scrap2.Filters.otherGear
-					end
+			if Search:IsUncollected(id, link or baseLink) then
+				return Scrap2.Filters.uncollected
+			elseif quality == POOR then
+				return valuable and bindType ~= BIND_EQUIP and
+					(useless or level > SHOULDER_BREAKPOINT or (slot ~= 'INVTYPE_SHOULDER' and level > INTRO_BREAKPOINT)) and 5
+			elseif quality <= EPIC and not Search:BelongsToSet(id) then
+				if quality == COMMON then
+					return useless and 5
+				elseif unusable and bound and not self:IsTemporaryTradable(location) then
+					return Scrap2.Filters.unusable
+				elseif lowLevel then
+					return not self:IsTemporaryTradable(location) and (
+						(warbound and Scrap2.Filters.warboundGear) or
+						(bound and Scrap2.Filters.soulboundGear)) or Scrap2.Filters.otherGear
 				end
 			end
 		end
