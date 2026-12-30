@@ -79,7 +79,11 @@ function Spotlight:CreateTextures(button)
 end
 
 function Spotlight:GetItem(button)
-	local location = button.GetItemLocation and button:GetItemLocation() or ItemLocation:CreateFromBagAndSlot(button:GetParent():GetID(), button:GetID())
-	local id = C.Item.DoesItemExist(location) and C.Item.GetItemID(location)
-	return id, location
+	local location = button.GetItemLocation and button:GetItemLocation()
+	if not location then
+		local parent = button:GetParent()
+		location = parent and ItemLocation:CreateFromBagAndSlot(parent:GetID(), button:GetID())
+	end
+
+	return location and C.Item.DoesItemExist(location) and C.Item.GetItemID(location), location
 end

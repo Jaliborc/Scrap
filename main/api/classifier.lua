@@ -61,7 +61,7 @@ function Classifier:Run(id, location)
 			if Search:IsUncollected(id, link or baseLink) then
 				return Scrap2.Filters.uncollected
 			elseif quality == POOR then
-				return valuable and bindType ~= BIND_EQUIP and
+				return valuable and
 					(useless or level > SHOULDER_BREAKPOINT or (slot ~= 'INVTYPE_SHOULDER' and level > INTRO_BREAKPOINT)) and 5
 			elseif quality <= EPIC and not Search:BelongsToSet(id) then
 				if quality == COMMON then

@@ -58,8 +58,13 @@ function Buttons:OnLoad()
 	button.Art:SetSize(33, 33)
 
 	if MerchantSellAllJunkButton then
-		hooksecurefunc('MerchantFrame_Update', function() button:Update(); button:Enable() end)
 		hooksecurefunc('MerchantFrame_UpdateMerchantInfo', function() button:Show() end)
+		hooksecurefunc('MerchantFrame_Update', function()
+			if button:IsVisible() then
+				button:Update()
+				button:Enable()
+			end
+		end)
 	else
 		button:SetHighlightTexture('Interface/Buttons/ButtonHilight-Square', 'ADD')
 		button:SetPushedTexture('Interface/Buttons/UI-Quickslot-Depress')

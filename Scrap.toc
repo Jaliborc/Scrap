@@ -11,7 +11,7 @@
 ## SavedVariablesPerCharacter: Scrap2Character, Scrap_CharSets
 ## Interface: 120107, 50504, 40402, 30404, 20506, 16001, 11509
 ## X-StaleCheck: Scrap2
-## Version: 1.0
+## Version: 1.1
 
 libs\main.xml
 main\main.xml

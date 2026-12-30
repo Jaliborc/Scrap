@@ -1,3 +1,8 @@
+### 1.1
+* Turns out that Blizzard's Merchant window updates many times (unecessarily) at login. This could greatly slow down login by making Scrap2 repeatedly scan bags while the merchant window was closed. Added an workaround.
+* Removed the BOE gray protection filter, as all gray items in Retail are BOE if appearance wasn't collected - the filter was too broad.
+* Fixed an error that could occur when changing an item's tag after a bag button was detached.
+
 ## 1.0
 * Tagging release!
 * Weapons used in professions should no longer ever be considered as junk by default or any filter.
